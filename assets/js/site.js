@@ -72,8 +72,96 @@
     });
     h.addEventListener('mouseleave', function () { setOpen(null); });
     h.addEventListener('click', function (e) { if (e.target.closest('[data-on-click="close"]')) setOpen(null); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(null); });
-    document.addEventListener('click', function (e) { if (open && !h.contains(e.target)) setOpen(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(null); setMobileOpen(false); } });
+    document.addEventListener('click', function (e) {
+      if (open && !h.contains(e.target)) setOpen(null);
+      if (mobileOpen && !h.contains(e.target)) setMobileOpen(false);
+    });
+
+    /* Mobile navigation drawer (shown <= 959px via CSS) */
+    var nav = $('nav[aria-label="Main"]', h);
+    var mobileOpen = false;
+    var BURGER_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
+    var CLOSE_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+    var CHEV_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="transition:transform .2s"><path d="M6 9l6 6 6-6"></path></svg>';
+    var burger = null, mnav = null;
+
+    function buildMobileNav() {
+      if (mnav || !H.ORDER || !H.MENUS) return;
+      mnav = document.createElement('div');
+      mnav.className = 'td-mnav';
+      mnav.hidden = true;
+      var html = '';
+      H.ORDER.forEach(function (key) {
+        var m = H.MENUS[key]; if (!m) return;
+        var tmp = document.createElement('div');
+        tmp.innerHTML = tpl('td-mega-' + key);
+        var overview = $('a[href]', tmp);
+        var groups = $$('[data-slot="g.items"]', tmp);
+        html += '<div class="td-mnav-group">';
+        html += '<button type="button" class="td-mnav-btn" aria-expanded="false" data-mnav-cat="' + key + '">';
+        html += '<span class="td-mnav-btn-left"><span class="td-mnav-dot" style="background:' + m.color + '"></span>' + m.label + '</span>';
+        html += CHEV_SVG + '</button>';
+        html += '<div class="td-mnav-panel" hidden>';
+        if (overview) {
+          var bg = overview.style.background || m.color;
+          html += '<a class="td-mnav-overview" href="' + overview.getAttribute('href') + '" style="background:' + bg + '">' + overview.textContent + '</a>';
+        }
+        groups.forEach(function (g) {
+          var label = g.querySelector('span');
+          if (label) html += '<span class="td-mnav-sublabel">' + label.textContent + '</span>';
+          $$('a.td-mlink', g).forEach(function (a) {
+            html += '<a class="td-mnav-link" href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
+          });
+        });
+        html += '</div></div>';
+      });
+      html += '<a class="td-mnav-cta" href="contact.html">Talk to an expert</a>';
+      mnav.innerHTML = html;
+      h.appendChild(mnav);
+
+      mnav.addEventListener('click', function (e) {
+        var btn = e.target.closest('.td-mnav-btn');
+        if (btn) {
+          var panel = btn.nextElementSibling;
+          var willOpen = panel.hidden;
+          $$('.td-mnav-panel', mnav).forEach(function (p) { p.hidden = true; });
+          $$('.td-mnav-btn', mnav).forEach(function (b) {
+            b.setAttribute('aria-expanded', 'false');
+            var s = b.querySelector('svg'); if (s) s.style.transform = 'none';
+          });
+          if (willOpen) {
+            panel.hidden = false;
+            btn.setAttribute('aria-expanded', 'true');
+            var svg = btn.querySelector('svg'); if (svg) svg.style.transform = 'rotate(180deg)';
+          }
+          return;
+        }
+        if (e.target.closest('a')) setMobileOpen(false);
+      });
+    }
+
+    function setMobileOpen(on) {
+      mobileOpen = !!on;
+      if (mobileOpen && !mnav) buildMobileNav();
+      if (mnav) mnav.hidden = !mobileOpen;
+      if (burger) {
+        burger.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
+        burger.setAttribute('aria-label', mobileOpen ? 'Close menu' : 'Open menu');
+        burger.innerHTML = mobileOpen ? CLOSE_SVG : BURGER_SVG;
+      }
+    }
+
+    if (nav) {
+      burger = document.createElement('button');
+      burger.type = 'button';
+      burger.className = 'td-burger';
+      burger.setAttribute('aria-label', 'Open menu');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.innerHTML = BURGER_SVG;
+      burger.addEventListener('click', function () { setMobileOpen(!mobileOpen); });
+      nav.appendChild(burger);
+    }
   }
 
   /* ---------------- Home: team switching ---------------- */
