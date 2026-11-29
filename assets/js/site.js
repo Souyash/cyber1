@@ -5,6 +5,18 @@
   var D = window.TD_DATA || {};
   var CFG = window.TD_CONFIG || {};
   var TD = (window.TD = window.TD || {});
+  TD.WA_NUMBER = '918918187659';
+  TD.waUrl = function (msg) {
+    return 'https://wa.me/' + TD.WA_NUMBER + '?text=' + encodeURIComponent(msg || 'Hello TrapsDetect Team, I would like to discuss your cybersecurity services.');
+  };
+  TD.waQuoteUrl = function (serviceName, teamName, extra) {
+    var lines = ['Hello TrapsDetect Team,', 'I would like to get a quote for:'];
+    if (serviceName) lines.push('Service: ' + serviceName);
+    if (teamName) lines.push('Team: ' + teamName);
+    if (extra) lines.push('Details: ' + extra);
+    lines.push('Please share scope, timeline, and pricing.');
+    return TD.waUrl(lines.join('\n'));
+  };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -65,10 +77,17 @@
         var svg = b.querySelector('svg'); if (svg) svg.style.transform = isOpen ? 'rotate(180deg)' : 'none';
       });
     }
+    var touchMoved = false;
     buttons.forEach(function (b) {
       var key = H.ORDER[+b.getAttribute('data-i')];
-      b.addEventListener('mouseenter', function () { setOpen(key); });
-      b.addEventListener('click', function () { setOpen(open === key && !b.matches(':hover') ? null : key); });
+      b.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') setOpen(key);
+      });
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(open === key ? null : key);
+      });
     });
     h.addEventListener('mouseleave', function () { setOpen(null); });
     h.addEventListener('click', function (e) { if (e.target.closest('[data-on-click="close"]')) setOpen(null); });
@@ -253,6 +272,21 @@
     }
     function setSent(on) { show(root, 'sent', on); show(root, 'notSent', !on); }
 
+    function buildWaMessage() {
+      var fields = form ? formFields(form) : {};
+      var svcs = selected();
+      var lines = ['Hello TrapsDetect Team,', 'I would like to request a quote / consultation.'];
+      lines.push('Team: ' + C.C[cat].label);
+      if (svcs.length) lines.push('Services: ' + svcs.join(', '));
+      if (fields.name) lines.push('Name: ' + fields.name);
+      if (fields.email) lines.push('Email: ' + fields.email);
+      if (fields.phone) lines.push('Phone: ' + fields.phone);
+      if (fields.company) lines.push('Company: ' + fields.company);
+      if (fields.urgency) lines.push('Urgency: ' + fields.urgency);
+      if (fields.message) lines.push('Details: ' + fields.message);
+      return lines.join('\n');
+    }
+
     root.addEventListener('click', function (e) {
       var el = e.target.closest('[data-on-click]'); if (!el) return;
       var a = el.getAttribute('data-on-click');
@@ -261,6 +295,8 @@
         var key = cat + ':' + list()[+el.getAttribute('data-i')];
         picked[key] = !picked[key];
         paintChip(el, picked[key]);
+      } else if (a === 'wa.send') {
+        window.open(TD.waUrl(buildWaMessage()), '_blank', 'noopener');
       } else if (a === 'reset') {
         picked = {}; if (form) form.reset(); paintServices(); setSent(false);
       }
@@ -272,11 +308,16 @@
       var fields = formFields(form);
       fields.team = C.C[cat].label;
       fields.services = selected();
+      var waLink = $('[data-ba-href="waSent"]', root);
+      if (waLink) waLink.setAttribute('href', TD.waUrl(buildWaMessage()));
       sendLead(CFG.contactEndpoint, 'contact-form', fields).then(function (ok) {
         if (btn) { btn.disabled = false; btn.style.opacity = ''; }
         if (!ok) { if (btn) { btn.innerHTML = 'Could not send. Please try again'; setTimeout(function () { btn.innerHTML = original; }, 4000); } return; }
         setText('pickedCount', String(fields.services.length), root);
         setSent(true);
+        if (fields.contact_method === 'WhatsApp') {
+          window.open(TD.waUrl(buildWaMessage()), '_blank', 'noopener');
+        }
         window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.scrollY - 20), behavior: 'smooth' });
       });
     });
@@ -352,10 +393,72 @@
     paint();
   }
 
+  /* ---------------- Dedicated Service Page ---------------- */
+  function initServicePage(root) {
+    var S = window.TD_SERVICES || {};
+    var keys = Object.keys(S);
+    if (!keys.length) return;
+    var params = new URLSearchParams(location.search);
+    var slug = params.get('s');
+    var svc = (slug && S[slug]) ? S[slug] : S[keys[0]];
+
+    if (svc.theme) {
+      setVars({
+        '--t-btn': svc.theme.btn,
+        '--t-text': svc.theme.text,
+        '--t-soft': svc.theme.soft,
+        '--t-line': svc.theme.line
+      });
+    }
+    document.title = 'TrapsDetect — ' + svc.title;
+    if (TD.setStrip) TD.setStrip(svc.cat);
+
+    var teamLink = $('#svc-team-link', root);
+    if (teamLink) { teamLink.textContent = svc.team; teamLink.setAttribute('href', svc.page); }
+    var crumb = $('#svc-crumb', root); if (crumb) crumb.textContent = svc.title;
+    var badge = $('#svc-badge', root); if (badge) badge.textContent = svc.team.toUpperCase() + ' · ' + svc.teamFull.toUpperCase();
+    var titleEl = $('#svc-title', root); if (titleEl) titleEl.textContent = svc.title;
+    var descEl = $('#svc-desc', root); if (descEl) descEl.textContent = svc.desc;
+    var moreTeam = $('#svc-more-team', root); if (moreTeam) moreTeam.textContent = svc.team;
+
+    var tagsEl = $('#svc-tags', root);
+    if (tagsEl && svc.tags) {
+      tagsEl.innerHTML = svc.tags.map(function (t) {
+        return '<span style="padding:6px 12px;border-radius:8px;background:#141A23;border:1px solid rgba(255,255,255,0.08);font-size:13px;font-weight:600;color:#C3CBD6">' + t + '</span>';
+      }).join('');
+    }
+
+    var waCta = $('#svc-wa-cta', root);
+    if (waCta) waCta.setAttribute('href', TD.waQuoteUrl(svc.title, svc.team));
+
+    var relEl = $('#svc-related', root);
+    if (relEl) {
+      var related = keys.filter(function (k) { return S[k].cat === svc.cat && k !== svc.slug; });
+      relEl.innerHTML = related.map(function (k) {
+        var r = S[k];
+        return '<a href="service.html?s=' + r.slug + '" style="padding:14px 16px;border-radius:12px;background:#10151D;border:1px solid rgba(255,255,255,0.08);color:#E8ECF2;font-size:14.5px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px">' + r.title + '<span style="color:var(--t-text)">→</span></a>';
+      }).join('');
+    }
+
+    var qForm = $('#svc-quote-form', root);
+    if (qForm) {
+      qForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = formFields(qForm);
+        var extraParts = [];
+        if (f.name) extraParts.push('Name: ' + f.name);
+        if (f.company) extraParts.push('Company: ' + f.company);
+        if (f.notes) extraParts.push(f.notes);
+        window.open(TD.waQuoteUrl(svc.title, svc.team, extraParts.join(' | ')), '_blank', 'noopener');
+      });
+    }
+  }
+
   function boot() {
     $$('[data-dc="Header"]').forEach(initHeader);
     var home = $('[data-dc="Main"]'); if (home) initHome(home);
     var contact = $('[data-dc="Contact"]'); if (contact) initContact(contact);
+    var svcPage = $('[data-dc="ServicePage"]'); if (svcPage) initServicePage(svcPage);
     $$('[data-dc="CookieBot"]').forEach(initCookieBot);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
