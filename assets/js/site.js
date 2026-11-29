@@ -78,20 +78,29 @@
       if (mobileOpen && !h.contains(e.target)) setMobileOpen(false);
     });
 
-    /* Mobile navigation drawer (shown <= 959px via CSS) */
+    /* Mobile navigation right-sliding drawer (shown <= 959px via CSS) */
     var nav = $('nav[aria-label="Main"]', h);
     var mobileOpen = false;
     var BURGER_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
-    var CLOSE_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
-    var CHEV_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="transition:transform .2s"><path d="M6 9l6 6 6-6"></path></svg>';
-    var burger = null, mnav = null;
+    var CLOSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+    var CHEV_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
+    var burger = null, mnav = null, backdrop = null;
 
     function buildMobileNav() {
       if (mnav || !H.ORDER || !H.MENUS) return;
-      mnav = document.createElement('div');
+      backdrop = document.createElement('div');
+      backdrop.className = 'td-mnav-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.addEventListener('click', function () { setMobileOpen(false); });
+      document.body.appendChild(backdrop);
+
+      mnav = document.createElement('aside');
       mnav.className = 'td-mnav';
-      mnav.hidden = true;
-      var html = '';
+      mnav.setAttribute('aria-label', 'Mobile navigation');
+      mnav.setAttribute('aria-hidden', 'true');
+      var html = '<div class="td-mnav-head"><span class="td-mnav-title">Traps<span style="color:#9AA4B2">Detect</span></span>';
+      html += '<button type="button" class="td-mnav-close" aria-label="Close menu">' + CLOSE_SVG + '</button></div>';
+      html += '<div class="td-mnav-body">';
       H.ORDER.forEach(function (key) {
         var m = H.MENUS[key]; if (!m) return;
         var tmp = document.createElement('div');
@@ -102,7 +111,7 @@
         html += '<button type="button" class="td-mnav-btn" aria-expanded="false" data-mnav-cat="' + key + '">';
         html += '<span class="td-mnav-btn-left"><span class="td-mnav-dot" style="background:' + m.color + '"></span>' + m.label + '</span>';
         html += CHEV_SVG + '</button>';
-        html += '<div class="td-mnav-panel" hidden>';
+        html += '<div class="td-mnav-panel"><div class="td-mnav-panel-inner">';
         if (overview) {
           var bg = overview.style.background || m.color;
           html += '<a class="td-mnav-overview" href="' + overview.getAttribute('href') + '" style="background:' + bg + '">' + overview.textContent + '</a>';
@@ -114,26 +123,24 @@
             html += '<a class="td-mnav-link" href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
           });
         });
-        html += '</div></div>';
+        html += '</div></div></div>';
       });
-      html += '<a class="td-mnav-cta" href="contact.html">Talk to an expert</a>';
+      html += '</div>';
+      html += '<div class="td-mnav-foot"><a class="td-mnav-cta" href="contact.html">Talk to an expert →</a></div>';
       mnav.innerHTML = html;
-      h.appendChild(mnav);
+      document.body.appendChild(mnav);
 
       mnav.addEventListener('click', function (e) {
+        if (e.target.closest('.td-mnav-close')) { setMobileOpen(false); return; }
         var btn = e.target.closest('.td-mnav-btn');
         if (btn) {
           var panel = btn.nextElementSibling;
-          var willOpen = panel.hidden;
-          $$('.td-mnav-panel', mnav).forEach(function (p) { p.hidden = true; });
-          $$('.td-mnav-btn', mnav).forEach(function (b) {
-            b.setAttribute('aria-expanded', 'false');
-            var s = b.querySelector('svg'); if (s) s.style.transform = 'none';
-          });
+          var willOpen = !panel.classList.contains('is-open');
+          $$('.td-mnav-panel', mnav).forEach(function (p) { p.classList.remove('is-open'); });
+          $$('.td-mnav-btn', mnav).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
           if (willOpen) {
-            panel.hidden = false;
+            panel.classList.add('is-open');
             btn.setAttribute('aria-expanded', 'true');
-            var svg = btn.querySelector('svg'); if (svg) svg.style.transform = 'rotate(180deg)';
           }
           return;
         }
@@ -143,13 +150,27 @@
 
     function setMobileOpen(on) {
       mobileOpen = !!on;
-      if (mobileOpen && !mnav) buildMobileNav();
-      if (mnav) mnav.hidden = !mobileOpen;
+      if (mobileOpen && !mnav) {
+        buildMobileNav();
+        if (mnav) void mnav.offsetWidth;
+      }
+      if (mnav) {
+        mnav.classList.toggle('is-open', mobileOpen);
+        mnav.setAttribute('aria-hidden', mobileOpen ? 'false' : 'true');
+      }
+      if (backdrop) backdrop.classList.toggle('is-open', mobileOpen);
+      document.documentElement.style.overflow = mobileOpen ? 'hidden' : '';
       if (burger) {
         burger.setAttribute('aria-expanded', mobileOpen ? 'true' : 'false');
         burger.setAttribute('aria-label', mobileOpen ? 'Close menu' : 'Open menu');
         burger.innerHTML = mobileOpen ? CLOSE_SVG : BURGER_SVG;
       }
+    }
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(min-width: 960px)');
+      var onMq = function (e) { if (e.matches && mobileOpen) setMobileOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq);
     }
 
     if (nav) {
