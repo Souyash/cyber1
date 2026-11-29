@@ -43,14 +43,20 @@
     return out;
   }
 
-  /* ---------------- Header: rotating strip + mega menu ---------------- */
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------------- Header: rotating strip + mega menu + mobile drawer ---------------- */
   function initHeader(h) {
     var H = D.header; if (!H) return;
     var props = {}; try { props = JSON.parse(h.getAttribute('data-props') || '{}'); } catch (e) {}
     var active = props.active || 'home';
     var strip = props.strip || active;
-    var tick = 0;
+    var tick = 0, stripPaused = false;
     var lineEl = $('[data-b="hdr-line"]', h), ctaEl = $('[data-b="hdr-cta"]', h), linkEl = $('[data-ba-href="hdr-href"]', h);
+    var stripBar = h.firstElementChild;
 
     function paintStrip() {
       var st = H.STRIP[strip] || H.STRIP.home;
@@ -58,46 +64,101 @@
       if (ctaEl) ctaEl.textContent = st.cta;
       if (linkEl) linkEl.setAttribute('href', st.href);
     }
-    setInterval(function () { tick++; paintStrip(); }, 4500);
+    setInterval(function () { if (!stripPaused) { tick++; paintStrip(); } }, 4500);
+    if (stripBar) {
+      stripBar.addEventListener('mouseenter', function () { stripPaused = true; });
+      stripBar.addEventListener('mouseleave', function () { stripPaused = false; });
+    }
     TD.setStrip = function (k) { strip = k; tick = 0; paintStrip(); };
 
+    /* --- Desktop Mega-Menu Controller --- */
     var buttons = $$('[data-on-click="n.toggle"]', h);
-    var open = null;
-    function setOpen(k) {
-      if (open === k) return;
-      open = k;
-      var old = $('.td-drop', h); if (old) old.remove();
-      if (k) h.insertAdjacentHTML('beforeend', tpl('td-mega-' + k));
+    var open = null, pinned = false, closeTimer = null;
+
+    function clearCloseTimer() {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    }
+
+    function paintButtons() {
       buttons.forEach(function (b) {
         var key = H.ORDER[+b.getAttribute('data-i')], m = H.MENUS[key];
         var isOpen = open === key;
         b.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         b.style.color = (isOpen || active === key) ? '#FFFFFF' : '#B7C0CC';
         b.style.borderBottomColor = active === key ? m.color : (isOpen ? 'rgba(255,255,255,0.25)' : 'transparent');
-        var svg = b.querySelector('svg'); if (svg) svg.style.transform = isOpen ? 'rotate(180deg)' : 'none';
+        var svg = b.querySelector('svg');
+        if (svg) svg.style.transform = isOpen ? 'rotate(180deg)' : 'none';
       });
     }
-    var touchMoved = false;
-    buttons.forEach(function (b) {
+
+    function setOpen(k, isPinned) {
+      clearCloseTimer();
+      if (k === null) pinned = false;
+      else if (typeof isPinned === 'boolean') pinned = isPinned;
+
+      if (open === k) { paintButtons(); return; }
+      open = k;
+      var old = $('.td-drop', h); if (old) old.remove();
+      if (k) {
+        h.insertAdjacentHTML('beforeend', tpl('td-mega-' + k));
+        var drop = $('.td-drop', h);
+        if (drop) {
+          drop.addEventListener('pointerenter', clearCloseTimer);
+        }
+      }
+      paintButtons();
+    }
+
+    function scheduleClose() {
+      clearCloseTimer();
+      closeTimer = setTimeout(function () {
+        if (!pinned) setOpen(null);
+      }, 140);
+    }
+
+    buttons.forEach(function (b, idx) {
       var key = H.ORDER[+b.getAttribute('data-i')];
       b.addEventListener('pointerenter', function (e) {
-        if (e.pointerType === 'mouse') setOpen(key);
+        if (e.pointerType !== 'mouse') return;
+        clearCloseTimer();
+        if (!pinned) setOpen(key, false);
+      });
+      b.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'mouse' && !pinned) scheduleClose();
       });
       b.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        setOpen(open === key ? null : key);
+        if (open === key && pinned) {
+          setOpen(null);
+        } else {
+          setOpen(key, true);
+        }
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          buttons[(idx + 1) % buttons.length].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          buttons[(idx - 1 + buttons.length) % buttons.length].focus();
+        } else if (e.key === 'ArrowDown' && open === key) {
+          var firstLink = $('.td-drop a', h);
+          if (firstLink) { e.preventDefault(); firstLink.focus(); }
+        }
       });
     });
-    h.addEventListener('mouseleave', function () { setOpen(null); });
-    h.addEventListener('click', function (e) { if (e.target.closest('[data-on-click="close"]')) setOpen(null); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(null); setMobileOpen(false); } });
-    document.addEventListener('click', function (e) {
-      if (open && !h.contains(e.target)) setOpen(null);
-      if (mobileOpen && !h.contains(e.target)) setMobileOpen(false);
+
+    h.addEventListener('mouseleave', function () {
+      pinned = false;
+      scheduleClose();
+    });
+    h.addEventListener('mouseenter', clearCloseTimer);
+    h.addEventListener('click', function (e) {
+      if (e.target.closest('[data-on-click="close"]')) setOpen(null);
     });
 
-    /* Mobile navigation right-sliding drawer (shown <= 959px via CSS) */
+    /* --- Mobile Right-Sliding Drawer Controller (<= 959px) --- */
     var nav = $('nav[aria-label="Main"]', h);
     var mobileOpen = false;
     var BURGER_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
@@ -117,29 +178,31 @@
       mnav.className = 'td-mnav';
       mnav.setAttribute('aria-label', 'Mobile navigation');
       mnav.setAttribute('aria-hidden', 'true');
+
       var html = '<div class="td-mnav-head"><span class="td-mnav-title">Traps<span style="color:#9AA4B2">Detect</span></span>';
       html += '<button type="button" class="td-mnav-close" aria-label="Close menu">' + CLOSE_SVG + '</button></div>';
       html += '<div class="td-mnav-body">';
       H.ORDER.forEach(function (key) {
         var m = H.MENUS[key]; if (!m) return;
+        var isCurrent = active === key;
         var tmp = document.createElement('div');
         tmp.innerHTML = tpl('td-mega-' + key);
         var overview = $('a[href]', tmp);
         var groups = $$('[data-slot="g.items"]', tmp);
         html += '<div class="td-mnav-group">';
-        html += '<button type="button" class="td-mnav-btn" aria-expanded="false" data-mnav-cat="' + key + '">';
-        html += '<span class="td-mnav-btn-left"><span class="td-mnav-dot" style="background:' + m.color + '"></span>' + m.label + '</span>';
+        html += '<button type="button" class="td-mnav-btn" aria-expanded="' + (isCurrent ? 'true' : 'false') + '" data-mnav-cat="' + esc(key) + '">';
+        html += '<span class="td-mnav-btn-left"><span class="td-mnav-dot" style="background:' + esc(m.color) + '"></span>' + esc(m.label) + '</span>';
         html += CHEV_SVG + '</button>';
-        html += '<div class="td-mnav-panel"><div class="td-mnav-panel-inner">';
+        html += '<div class="td-mnav-panel' + (isCurrent ? ' is-open' : '') + '"><div class="td-mnav-panel-inner">';
         if (overview) {
           var bg = overview.style.background || m.color;
-          html += '<a class="td-mnav-overview" href="' + overview.getAttribute('href') + '" style="background:' + bg + '">' + overview.textContent + '</a>';
+          html += '<a class="td-mnav-overview" href="' + esc(overview.getAttribute('href')) + '" style="background:' + esc(bg) + '">' + esc(overview.textContent) + '</a>';
         }
         groups.forEach(function (g) {
           var label = g.querySelector('span');
-          if (label) html += '<span class="td-mnav-sublabel">' + label.textContent + '</span>';
+          if (label) html += '<span class="td-mnav-sublabel">' + esc(label.textContent) + '</span>';
           $$('a.td-mlink', g).forEach(function (a) {
-            html += '<a class="td-mnav-link" href="' + a.getAttribute('href') + '">' + a.textContent + '</a>';
+            html += '<a class="td-mnav-link" href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent) + '</a>';
           });
         });
         html += '</div></div></div>';
@@ -165,6 +228,20 @@
         }
         if (e.target.closest('a')) setMobileOpen(false);
       });
+
+      /* Swipe right to close drawer */
+      var startX = 0, startY = 0;
+      mnav.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      mnav.addEventListener('touchend', function (e) {
+        if (!mobileOpen || e.changedTouches.length !== 1) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if (dx > 64 && dy < 48) setMobileOpen(false);
+      }, { passive: true });
     }
 
     function setMobileOpen(on) {
@@ -184,7 +261,27 @@
         burger.setAttribute('aria-label', mobileOpen ? 'Close menu' : 'Open menu');
         burger.innerHTML = mobileOpen ? CLOSE_SVG : BURGER_SVG;
       }
+      if (mobileOpen && mnav) {
+        var closeBtn = $('.td-mnav-close', mnav);
+        if (closeBtn) closeBtn.focus();
+      } else if (!mobileOpen && burger && document.activeElement && mnav && mnav.contains(document.activeElement)) {
+        burger.focus();
+      }
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (open) {
+        var prevBtn = buttons.filter(function (b) { return H.ORDER[+b.getAttribute('data-i')] === open; })[0];
+        setOpen(null);
+        if (prevBtn) prevBtn.focus();
+      }
+      if (mobileOpen) setMobileOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (open && !h.contains(e.target)) setOpen(null);
+      if (mobileOpen && !h.contains(e.target) && (!mnav || !mnav.contains(e.target))) setMobileOpen(false);
+    });
 
     if (window.matchMedia) {
       var mq = window.matchMedia('(min-width: 960px)');
@@ -199,7 +296,10 @@
       burger.setAttribute('aria-label', 'Open menu');
       burger.setAttribute('aria-expanded', 'false');
       burger.innerHTML = BURGER_SVG;
-      burger.addEventListener('click', function () { setMobileOpen(!mobileOpen); });
+      burger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMobileOpen(!mobileOpen);
+      });
       nav.appendChild(burger);
     }
   }
