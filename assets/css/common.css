@@ -1,0 +1,21 @@
+/* TrapsDetect shared styles */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#06080C}
+[data-if]{display:contents}
+[data-if][hidden]{display:none}
+
+/* Header */
+body{margin:0}
+.td-mlink{transition:color .15s ease,background .15s ease}
+.td-mlink:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
+@keyframes td-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.td-drop{animation:td-drop .18s ease-out}
+
+/* Footer */
+body{margin:0}
+
+/* CookieBot */
+body{margin:0}
+@keyframes td-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.td-up{animation:td-up .3s ease-out}
+.td-qr:hover{background:rgba(77,141,255,0.16);border-color:#4D8DFF}

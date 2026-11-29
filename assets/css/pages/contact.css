@@ -1,0 +1,6 @@
+/* contact.html: page styles (from Contact.dc.html) */
+body{margin:0;background:#06080C}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#6F7A89}
+.td-f:focus{outline:2px solid #FFFFFF;outline-offset:1px}

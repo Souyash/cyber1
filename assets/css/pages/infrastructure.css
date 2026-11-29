@@ -1,0 +1,7 @@
+/* infrastructure.html: page styles (from Infrastructure.dc.html) */
+body{margin:0;background:#06080C}
+a{color:inherit;text-decoration:none}
+@keyframes td-dash{to{stroke-dashoffset:-40}}
+.td-flow{animation:td-dash 2s linear infinite}
+.td-lift{transition:transform .2s ease,border-color .2s ease}
+.td-lift:hover{transform:translateY(-3px);border-color:rgba(74,222,128,0.6)}

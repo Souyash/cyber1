@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" style="--t-btn: #E11D2E; --t-text: #FF5A64; --t-soft: rgba(255,59,71,0.12); --t-line: rgba(255,90,100,0.40); --tg-red-bg: #E11D2E; --tg-red-fg: #FFFFFF; --tg-blue-bg: transparent; --tg-blue-fg: #C3CBD6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrapsDetect — Home</title>
+<meta name="description" content="TrapsDetect is a services-first cybersecurity partner: Red Team offensive security, Blue Team defense, AI security, secure infrastructure, personal protection and awareness training.">
+<meta name="theme-color" content="#06080C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TrapsDetect — Home">
+<meta property="og:description" content="TrapsDetect is a services-first cybersecurity partner: Red Team offensive security, Blue Team defense, AI security, secure infrastructure, personal protection and awareness training.">
+<meta property="og:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/pages/index.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="home">
+<div data-dc="Main" style="min-height: 100vh; background: #06080C; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; overflow-x: hidden">
+
+<header data-dc="Header" data-props="{&quot;active&quot;:&quot;home&quot;,&quot;strip&quot;:&quot;red&quot;}" data-on-mouseleave="close" style="position: relative; z-index: 60; font-family: Inter, system-ui, sans-serif; color: #E8ECF2; background: #06080C">
+<div style="background: var(--t-btn); color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; font-size: 13px; font-weight: 500">
+<span aria-live="polite" style="font-size: 14px; font-weight: 600; letter-spacing: 0.01em"><span data-b="hdr-line">Think like an attacker. Test like one too.</span></span>
+<a data-ba-href="hdr-href" href="contact.html" style="color: #FFFFFF; font-weight: 700; text-decoration: underline; text-underline-offset: 3px"><span data-b="hdr-cta">Scope a pentest</span> →</a>
+</div>
+</div>
+<div style="border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(6,8,12,0.96)">
+<nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px">
+<a href="index.html" aria-label="TrapsDetect home" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none; min-height: 68px">
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+<path d="M17 4 A13 13 0 0 0 17 30" stroke="#FF5A64" stroke-width="3" stroke-linecap="round"></path>
+<path d="M17 4 A13 13 0 0 1 17 30" stroke="#4D8DFF" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="17" cy="17" r="4.5" fill="#FFFFFF"></circle>
+<path d="M17 0v6M17 28v6M0 17h6M28 17h6" stroke="#FFFFFF" stroke-width="2"></path>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Traps<span style="color: #9AA4B2">Detect</span></span>
+</a>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: stretch" data-slot="nav">
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="0" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5A64"></span>Red Team
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="1" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #4D8DFF"></span>Blue Team
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="2" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #E879F9"></span>AI Security
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="3" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80"></span>Infrastructure
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="4" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #2DD4BF"></span>Shield
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="5" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #FBBF24"></span>Academy
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+<li style="display: flex">
+<button type="button" data-on-click="n.toggle" data-i="6" data-on-mouseenter="n.enter" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px; min-height: 68px; padding: 0 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; font: 500 14.5px Inter, sans-serif; color: #B7C0CC">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #C3CBD6"></span>Company
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="transform: none; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</li>
+
+</ul>
+<a href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 9px; background: var(--t-btn); color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Talk to an expert</a>
+</nav>
+</div>
+
+
+
+</header>
+
+
+<section style="position: relative; border-bottom: 1px solid rgba(255,255,255,0.06); background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 56px 56px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--t-line); background: var(--t-soft); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--t-text)">
+<span class="td-pulse" style="width: 8px; height: 8px; border-radius: 50%; background: var(--t-text)"></span>
+<span><span data-b="label">Red Team</span> · <span data-b="full">Offensive Security</span></span>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700">Detect the trap<br><span style="color: var(--t-text)">before it springs.</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: #A9B3C1">TrapsDetect is a services-first cybersecurity partner. Our Red Team attacks like real adversaries, our Blue Team detects and hardens, and our Shield team protects the people behind the business.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="contact.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 10px; background: var(--t-btn); color: #FFFFFF; font-weight: 600; font-size: 16px">Talk to an expert
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#services" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); color: #E8ECF2; font-weight: 600; font-size: 16px">Explore services</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 8px">
+<span style="font-size: 13px; color: #8C97A6; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600">See it from</span>
+<div role="group" aria-label="Switch perspective" style="display: inline-flex; padding: 4px; border-radius: 12px; background: #0D1118; border: 1px solid rgba(255,255,255,0.08); gap: 4px">
+<button type="button" data-on-click="pickRed" data-ba-aria-pressed="redOn" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 9px; border: 0; cursor: pointer; font: 600 14px Inter, sans-serif; background: var(--tg-red-bg); color: var(--tg-red-fg)">Red Team · Attack</button>
+<button type="button" data-on-click="pickBlue" data-ba-aria-pressed="blueOn" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 9px; border: 0; cursor: pointer; font: 600 14px Inter, sans-serif; background: var(--tg-blue-bg); color: var(--tg-blue-fg)">Blue Team · Defend</button>
+</div>
+</div>
+</div>
+
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 480px; aspect-ratio: 1 / 1">
+<svg viewBox="0 0 480 480" width="100%" height="100%" aria-hidden="true" style="display: block">
+<defs>
+<radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-opacity="0.22" style="stop-color: var(--t-text);"></stop><stop offset="100%" stop-opacity="0" style="stop-color: var(--t-text);"></stop></radialGradient>
+</defs>
+<circle cx="240" cy="240" r="230" fill="url(#hg)"></circle>
+<g fill="none" stroke="rgba(255,255,255,0.10)">
+<circle cx="240" cy="240" r="60"></circle><circle cx="240" cy="240" r="120"></circle><circle cx="240" cy="240" r="180"></circle><circle cx="240" cy="240" r="230"></circle>
+<path d="M240 4v472M4 240h472"></path>
+</g>
+<g class="td-sweep"><path d="M240 240 L240 10 A230 230 0 0 1 402.6 77.4 Z" fill-opacity="0.16" style="fill: var(--t-text);"></path><path d="M240 240 L402.6 77.4" stroke-width="2" style="stroke: var(--t-text);"></path></g>
+<g stroke-width="1.5" stroke-dasharray="4 5" fill="none" opacity="0.8" style="stroke: var(--t-text);"><path d="M118 300 L196 196 L300 168 L352 300"></path></g>
+<g fill="#06080C" stroke-width="2.5" style="stroke: var(--t-text);">
+<circle cx="118" cy="300" r="9"></circle><circle cx="196" cy="196" r="9"></circle><circle cx="300" cy="168" r="9"></circle><circle cx="352" cy="300" r="12"></circle>
+</g>
+<circle cx="352" cy="300" r="4" style="fill: var(--t-text);"></circle>
+<g fill="none" stroke-width="2" style="stroke: var(--t-text);"><circle cx="240" cy="240" r="22"></circle><path d="M240 204v20M240 256v20M204 240h20M256 240h20"></path></g>
+</svg>
+<div style="position: absolute; left: -8px; top: 34px; max-width: 250px; padding: 14px 16px; border-radius: 12px; background: rgba(13,17,24,0.92); border: 1px solid var(--t-line); box-shadow: 0 20px 40px rgba(0,0,0,0.45)">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--t-text)"><span data-b="a1">CRITICAL FINDING</span></div>
+<div style="margin-top: 6px; font-size: 14px; line-height: 1.4; color: #E8ECF2"><span data-b="a1t">Exposed admin API reachable from the internet</span></div>
+</div>
+<div style="position: absolute; right: -8px; bottom: 30px; max-width: 250px; padding: 14px 16px; border-radius: 12px; background: rgba(13,17,24,0.92); border: 1px solid rgba(255,255,255,0.10); box-shadow: 0 20px 40px rgba(0,0,0,0.45)">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #9AA4B2"><span data-b="a2">ATTACK PATH</span></div>
+<div style="margin-top: 6px; font-size: 14px; line-height: 1.4; color: #E8ECF2"><span data-b="a2t">Phishing email to domain admin in 3 hops</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="border-bottom: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px">
+<span style="font-size: 13px; color: #8C97A6; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Methodology aligned to</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 36px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #C3CBD6">
+<span>MITRE ATT&amp;CK</span><span>OWASP</span><span>NIST CSF</span><span>PTES</span><span>CIS Benchmarks</span><span>ISO 27001</span>
+</div>
+</div>
+</section>
+
+
+<section id="services" style="padding: 112px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-text)">What we do</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em">Six teams. One mission: no surprises.</h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: #A9B3C1">Pick a team to see its services. The whole page shifts to match: red when we attack, blue when we defend.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div role="tablist" aria-label="Service categories" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 12px" data-slot="tabs">
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,90,100,0.40); background: rgba(255,59,71,0.12); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px rgba(255,59,71,0.12)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+
+</div>
+
+<div role="tabpanel" style="flex: 999 1 560px; min-width: 0; border-radius: 20px; border: 1px solid var(--t-line); background: #0B0F15; padding: 40px; display: flex; flex-direction: column; gap: 32px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: var(--t-soft); filter: blur(10px)"></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-text)"><span data-b="label">Red Team</span></span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; letter-spacing: -0.02em"><span data-b="full">Offensive Security</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1"><span data-b="blurb">We think, move and strike like real adversaries, so you find the gaps before someone else does.</span></p>
+</div>
+<a data-ba-href="href" href="red-team.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 10px; background: var(--t-btn); color: #FFFFFF; font-weight: 600; font-size: 15px">Explore <span data-b="label">Red Team</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px" data-slot="groups">
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-text)">Penetration Testing</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Vulnerability Assessment &amp; Penetration Testing (VAPT)</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Network Penetration Testing (Internal &amp; External)</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>API Penetration Testing</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Mobile Application Penetration Testing</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-text)">Cloud &amp; AI Offense</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Cloud &amp; Container Security Assessments</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>AI &amp; LLM Security Assessments</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-text)">Human &amp; Attack Surface</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Social Engineering &amp; Phishing Simulations</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px; stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Attack Surface Management (ASM)</span>
+</li>
+
+</ul>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="padding: 0 0 112px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<a href="red-team.html" class="td-lift" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(255,90,100,0.35); background: linear-gradient(160deg, rgba(225,29,46,0.16), #0B0F15 55%)">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16"></circle><circle cx="24" cy="24" r="6"></circle><path d="M24 2v10M24 36v10M2 24h10M36 24h10"></path></svg>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FF5A64">RED TEAM · WE ATTACK</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Find every way in, before attackers do.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Penetration testing for networks, web, APIs, mobile, cloud and AI systems, plus phishing simulations and continuous attack surface monitoring.</p>
+<span style="font-weight: 600; color: #FF5A64">See offensive services →</span>
+</a>
+<a href="blue-team.html" class="td-lift" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(77,141,255,0.35); background: linear-gradient(160deg, rgba(29,95,224,0.18), #0B0F15 55%)">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V10z"></path><path d="M17 24l5 5 9-10"></path></svg>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #4D8DFF">BLUE TEAM · WE DEFEND</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Close the gaps, harden everything, stay ready.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Exposure management, endpoint and cloud hardening, identity and access, plus network and cloud security.</p>
+<span style="font-weight: 600; color: #4D8DFF">See defensive services →</span>
+</a>
+</div>
+<a href="infrastructure.html" class="td-lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 40px; border-radius: 20px; border: 1px solid rgba(74,222,128,0.35); background: linear-gradient(90deg, rgba(34,197,94,0.14), #0B0F15 70%)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: #15803D; color: #FFFFFF">Secure Infrastructure</span>
+<span style="font-size: 18px; color: #E8ECF2">Security architecture, network &amp; datacentre design, firewall configuration and server administration.</span>
+</div>
+<span style="font-weight: 600; color: #4ADE80">Explore infrastructure →</span>
+</a>
+<a href="ai-security.html" class="td-lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 40px; border-radius: 20px; border: 1px solid rgba(232,121,249,0.35); background: linear-gradient(90deg, rgba(192,38,211,0.16), #0B0F15 70%)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: #A21CAF; color: #FFFFFF">AI Security &amp; Agentic</span>
+<span style="font-size: 18px; color: #E8ECF2">Runtime guardrails, agent identity and AI stack reviews, plus custom agents, self-hosted LLMs and AI automation.</span>
+</div>
+<span style="font-weight: 600; color: #E879F9">Explore AI services →</span>
+</a>
+<a href="academy.html" class="td-lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 40px; border-radius: 20px; border: 1px solid rgba(251,191,36,0.35); background: linear-gradient(90deg, rgba(245,158,11,0.14), #0B0F15 70%)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: #B45309; color: #FFFFFF">TrapsDetect Academy</span>
+<span style="font-size: 18px; color: #E8ECF2">Cyber awareness coaching, phishing awareness training and online safety for families.</span>
+</div>
+<span style="font-weight: 600; color: #FBBF24">Explore training →</span>
+</a>
+</div>
+</section>
+
+
+<section style="padding: 112px 0; background: #080B10; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-text)">How an engagement runs</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">From first call to verified fix.</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px" data-slot="steps">
+
+<li style="padding: 28px; border-radius: 16px; background: #0D1118; border: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: var(--t-text)">01</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Scope &amp; rules</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">A free call to understand your environment, goals and limits. You get a clear, fixed scope and quote.</span>
+</li>
+
+<li style="padding: 28px; border-radius: 16px; background: #0D1118; border: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: var(--t-text)">02</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Assess &amp; attack</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Our team tests or reviews against the agreed scope, with live updates the moment something critical turns up.</span>
+</li>
+
+<li style="padding: 28px; border-radius: 16px; background: #0D1118; border: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: var(--t-text)">03</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Report with proof</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">An executive summary for leadership and a technical report with evidence, risk ratings and step-by-step fixes.</span>
+</li>
+
+<li style="padding: 28px; border-radius: 16px; background: #0D1118; border: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: var(--t-text)">04</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Fix &amp; retest</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">We help your team remediate, then retest to confirm every finding is actually closed.</span>
+</li>
+
+</ol>
+</div>
+</section>
+
+
+<section style="padding: 112px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="max-width: 660px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2DD4BF">TrapsDetect Shield</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">Enterprise-grade protection, sized for people.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9B3C1">Homes, small offices, executives and creators are targeted too. Shield brings the same expertise to the people and places businesses forget.</p>
+</div>
+<a href="shield.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid rgba(45,212,191,0.45); color: #2DD4BF; font-weight: 600">View Shield plans →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px" data-slot="shield">
+
+<a href="shield.html" class="td-lift" style="padding: 28px; border-radius: 16px; background: #0B1214; border: 1px solid rgba(45,212,191,0.22); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #E8ECF2">Shield Home</span>
+<span style="font-size: 14px; font-weight: 600; color: #2DD4BF">Families &amp; home networks</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Router, Wi-Fi and device lockdown with antivirus set up properly.</span>
+</a>
+
+<a href="shield.html" class="td-lift" style="padding: 28px; border-radius: 16px; background: #0B1214; border: 1px solid rgba(45,212,191,0.22); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #E8ECF2">Shield Office</span>
+<span style="font-size: 14px; font-weight: 600; color: #2DD4BF">Small offices &amp; startups</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Secure network, hardened devices and staff awareness, without an IT team.</span>
+</a>
+
+<a href="shield.html" class="td-lift" style="padding: 28px; border-radius: 16px; background: #0B1214; border: 1px solid rgba(45,212,191,0.22); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #E8ECF2">Shield Executive</span>
+<span style="font-size: 14px; font-weight: 600; color: #2DD4BF">Leaders &amp; high-profile people</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Personal attack surface reduction, dark web and identity monitoring.</span>
+</a>
+
+<a href="shield.html" class="td-lift" style="padding: 28px; border-radius: 16px; background: #0B1214; border: 1px solid rgba(45,212,191,0.22); display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #E8ECF2">Shield Creator</span>
+<span style="font-size: 14px; font-weight: 600; color: #2DD4BF">Creators &amp; public personalities</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Account takeover protection, impersonation response and breach help.</span>
+</a>
+
+</div>
+</div>
+</section>
+
+
+<section style="padding: 0 0 112px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px" data-slot="why">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-text)">Why TrapsDetect</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Services, not software.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">We don't sell a product. We bring people who break in, defend and rebuild for a living.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--t-line)">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Practitioner-led</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Every engagement is run by hands-on testers and defenders, not account managers.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--t-line)">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Vendor-neutral</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">No product to push. We recommend what fits your risk and budget.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--t-line)">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Fix, not just find</span>
+<span style="font-size: 15px; line-height: 1.6; color: #A9B3C1">Clear remediation steps and a retest, so findings close instead of piling up.</span>
+</div>
+
+</div>
+</section>
+
+
+<section style="padding: 0 24px 112px">
+<div style="max-width: 1200px; margin: 0 auto; border-radius: 24px; padding: 64px 48px; background: linear-gradient(120deg, #0D1118, #0D1118 40%, var(--t-soft)); border: 1px solid var(--t-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">Ready to find your traps?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9B3C1">Tell us what you need protected. We'll scope it, quote it and tell you honestly what's worth testing first.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="contact.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: var(--t-btn); color: #FFFFFF; font-weight: 600">Book a free consultation</a>
+<a href="contact.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); color: #E8ECF2; font-weight: 600">Report an incident</a>
+</div>
+</div>
+</section>
+
+<footer data-dc="Footer" style="font-family: Inter, system-ui, sans-serif; color: #B7C0CC; background: #04060A; border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="height: 3px; background: linear-gradient(90deg, #E11D2E 0 50%, #1D5FE0 50% 100%)"></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 18px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+<path d="M17 4 A13 13 0 0 0 17 30" stroke="#FF5A64" stroke-width="3" stroke-linecap="round"></path>
+<path d="M17 4 A13 13 0 0 1 17 30" stroke="#4D8DFF" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="17" cy="17" r="4.5" fill="#FFFFFF"></circle>
+<path d="M17 0v6M17 28v6M0 17h6M28 17h6" stroke="#FFFFFF" stroke-width="2"></path>
+</svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Traps<span style="color: #9AA4B2">Detect</span></span>
+</a>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Offensive, defensive and personal cybersecurity services. We find the traps before attackers spring them.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<span>[YOUR EMAIL]</span>
+<span>[YOUR PHONE]</span>
+<span>[YOUR ADDRESS]</span>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="https://www.linkedin.com" aria-label="LinkedIn" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; color: #E8ECF2">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a>
+<a href="https://x.com" aria-label="X" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; color: #E8ECF2">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></a>
+<a href="https://github.com" aria-label="GitHub" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; color: #E8ECF2">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.5-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg></a>
+</div>
+</div>
+<div style="flex: 999 1 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px" data-slot="cols">
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5A64"></span>Red Team</span>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">VAPT</a>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Network Pentesting</a>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">API Pentesting</a>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Mobile App Pentesting</a>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">AI &amp; LLM Security</a>
+
+<a href="red-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Phishing Simulations</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4D8DFF"></span>Blue Team</span>
+
+<a href="blue-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Exposure Management</a>
+
+<a href="blue-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Hardening</a>
+
+<a href="blue-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Identity &amp; Access</a>
+
+<a href="blue-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Cloud Security</a>
+
+<a href="blue-team.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Network Security</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E879F9"></span>AI Security</span>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Runtime AI Guardrails</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Enterprise AI &amp; SaaS Security</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Agentic Privilege &amp; IAM</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">AI Stack Assessment</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Build Your Own AI Agent</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Self-Hosted LLMs</a>
+
+<a href="ai-security.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">AI Apps &amp; Automation</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE80"></span>Infrastructure</span>
+
+<a href="infrastructure.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Security Architecture Design</a>
+
+<a href="infrastructure.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Network Design</a>
+
+<a href="infrastructure.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Datacentre Design</a>
+
+<a href="infrastructure.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Firewall Configuration</a>
+
+<a href="infrastructure.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Server Administration</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF"></span>Shield</span>
+
+<a href="shield.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Shield Home</a>
+
+<a href="shield.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Shield Office</a>
+
+<a href="shield.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Shield Executive</a>
+
+<a href="shield.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Shield Creator</a>
+
+<a href="shield.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Breach Remediation</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FBBF24"></span>Academy</span>
+
+<a href="academy.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Cyber Awareness &amp; Coaching</a>
+
+<a href="academy.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Phishing Awareness Training</a>
+
+<a href="academy.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Family &amp; Kids Online Safety</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px" data-slot="c.links">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9AA4B2"></span>Company</span>
+
+<a href="contact.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">About us</a>
+
+<a href="contact.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Careers</a>
+
+<a href="contact.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Contact</a>
+
+<a href="contact.html" style="font-size: 14px; line-height: 1.4; color: #A9B3C1; text-decoration: none">Cookie Policy</a>
+
+</div>
+
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #8C97A6">
+<span>© 2026 TrapsDetect. All rights reserved.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a href="#" style="color: #8C97A6; text-decoration: none">Privacy Policy</a>
+<a href="#" style="color: #8C97A6; text-decoration: none">Terms of Service</a>
+<a href="#" style="color: #8C97A6; text-decoration: none">Responsible Disclosure</a>
+</div>
+</div>
+</div>
+</footer>
+<div data-dc="CookieBot" style="font-family: Inter, system-ui, sans-serif; color: #E8ECF2">
+
+
+<div data-if="showCookie">
+<div role="dialog" aria-label="Cookie consent" class="td-up" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 80; max-width: 1200px; margin: 0 auto; border-radius: 18px; background: #0E131B; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.6); overflow: hidden">
+<div style="height: 3px; background: linear-gradient(90deg, #E11D2E 0 50%, #1D5FE0 50% 100%)"></div>
+<div style="padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; gap: 16px; align-items: flex-start">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C3CBD6" stroke-width="1.6" aria-hidden="true" style="flex: none"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 4 3.5 3 3 0 0 0 5.5 6z"></path><circle cx="8.5" cy="10.5" r="1"></circle><circle cx="13" cy="15" r="1"></circle><circle cx="8" cy="15.5" r="1"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">We value your privacy</span>
+<span style="font-size: 14px; line-height: 1.6; color: #A9B3C1">We use cookies to run this site, understand how it's used and improve your experience. You choose which optional cookies we use. Read our <a href="#" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">Cookie Policy</a>.</span>
+</div>
+</div>
+<div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" data-on-click="toggleSettings" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: transparent; color: #C3CBD6; font: 600 14px Inter, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">Cookie settings</button>
+<button type="button" data-on-click="reject" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #E8ECF2; font: 600 14px Inter, sans-serif; cursor: pointer">Reject optional</button>
+<button type="button" data-on-click="accept" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #FFFFFF; color: #06080C; font: 700 14px Inter, sans-serif; cursor: pointer">Accept all</button>
+</div>
+</div>
+<div data-if="settingsOpen" hidden>
+<div style="padding: 0 24px 22px; display: flex; flex-direction: column; gap: 10px" data-slot="prefs">
+
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #131923; border: 1px solid rgba(255,255,255,0.08); cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">Strictly necessary</span><span style="font-size: 13px; color: #9AA4B2">Needed for the site to work. Always on.</span></span>
+<input type="checkbox" checked disabled data-on-change="p.flip" data-i="0" style="width: 22px; height: 22px; accent-color: #4D8DFF; flex: none">
+</label>
+
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #131923; border: 1px solid rgba(255,255,255,0.08); cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">Functional</span><span style="font-size: 13px; color: #9AA4B2">Remembers your choices, like the chat assistant.</span></span>
+<input type="checkbox" checked data-on-change="p.flip" data-i="1" style="width: 22px; height: 22px; accent-color: #4D8DFF; flex: none">
+</label>
+
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #131923; border: 1px solid rgba(255,255,255,0.08); cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">Analytics</span><span style="font-size: 13px; color: #9AA4B2">Helps us understand how visitors use the site.</span></span>
+<input type="checkbox" checked data-on-change="p.flip" data-i="2" style="width: 22px; height: 22px; accent-color: #4D8DFF; flex: none">
+</label>
+
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #131923; border: 1px solid rgba(255,255,255,0.08); cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">Marketing</span><span style="font-size: 13px; color: #9AA4B2">Used to show relevant content on other sites.</span></span>
+<input type="checkbox" data-on-change="p.flip" data-i="3" style="width: 22px; height: 22px; accent-color: #4D8DFF; flex: none">
+</label>
+
+<button type="button" data-on-click="save" style="align-self: flex-end; min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #1D5FE0; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">Save my choices</button>
+</div>
+</div>
+</div>
+</div>
+
+
+<div data-if="chatOpen" hidden>
+<div role="dialog" aria-label="TrapsDetect help chat" class="td-up" style="position: fixed; right: 20px; bottom: 96px; z-index: 90; width: min(380px, calc(100vw - 40px)); border-radius: 20px; background: #0E131B; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 70px rgba(0,0,0,0.65); overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 18px 18px 16px; background: linear-gradient(120deg, #3A0A10, #0A2257); display: flex; align-items: center; gap: 12px">
+<div style="width: 42px; height: 42px; border-radius: 50%; background: #06080C; border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="24" height="24" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 4 A13 13 0 0 0 17 30" stroke="#FF5A64" stroke-width="3.5" stroke-linecap="round"></path><path d="M17 4 A13 13 0 0 1 17 30" stroke="#4D8DFF" stroke-width="3.5" stroke-linecap="round"></path><circle cx="17" cy="17" r="5" fill="#FFFFFF"></circle></svg>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">TrapsDetect Assistant</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #C3CBD6"><span style="width: 7px; height: 7px; border-radius: 50%; background: #34D399"></span>Online · we usually reply fast</span>
+</div>
+<button type="button" data-on-click="closeChat" aria-label="Close chat" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: rgba(255,255,255,0.08); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto">
+<div style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: #18202B; font-size: 14px; line-height: 1.55">Hi there. Need help? Tell us what you're looking for and we'll connect you with the right team.</div>
+<div data-if="noTopic">
+<div style="display: flex; flex-direction: column; gap: 8px" data-slot="topics">
+
+<button type="button" data-on-click="q.pick" data-i="0" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5A64; flex: none"></span>Get a quote for testing</button>
+
+<button type="button" data-on-click="q.pick" data-i="1" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #F87171; flex: none"></span>I think I have been hacked</button>
+
+<button type="button" data-on-click="q.pick" data-i="2" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #4D8DFF; flex: none"></span>Improve our defenses</button>
+
+<button type="button" data-on-click="q.pick" data-i="3" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #E879F9; flex: none"></span>Secure or build AI and agents</button>
+
+<button type="button" data-on-click="q.pick" data-i="4" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; flex: none"></span>Protect my home, family or profile</button>
+
+<button type="button" data-on-click="q.pick" data-i="5" class="td-qr" style="text-align: left; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #E8ECF2; font: 500 14px Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 10px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; flex: none"></span>Training for my team</button>
+
+</div>
+</div>
+<div data-if="hasTopic" hidden>
+<div style="align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1D5FE0; color: #FFFFFF; font-size: 14px"><span data-b="topicText"></span></div>
+<div style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: #18202B; font-size: 14px; line-height: 1.55"><span data-b="reply"></span></div>
+<div data-if="notDone">
+<form data-on-submit="connect" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: #131923; border: 1px solid rgba(255,255,255,0.08)">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C3CBD6">Your name<input required type="text" name="name" placeholder="Name" style="min-height: 42px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: #0B0F15; color: #E8ECF2; font: 400 14px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #C3CBD6">Email or phone<input required type="text" name="contact" placeholder="How should we reach you?" style="min-height: 42px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: #0B0F15; color: #E8ECF2; font: 400 14px Inter, sans-serif"></label>
+<button type="submit" style="min-height: 44px; border-radius: 10px; border: 0; background: #FFFFFF; color: #06080C; font: 700 14px Inter, sans-serif; cursor: pointer">Connect me</button>
+<button type="button" data-on-click="back" style="min-height: 36px; border: 0; background: transparent; color: #9AA4B2; font: 500 13px Inter, sans-serif; cursor: pointer">Choose a different topic</button>
+</form>
+</div>
+<div data-if="done" hidden>
+<div style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35); font-size: 14px; line-height: 1.55">Thanks. You're connected. A TrapsDetect specialist will reach out shortly.</div>
+</div>
+</div>
+</div>
+<div style="padding: 10px 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #8C97A6; text-align: center">Powered by [YOUR CRM]</div>
+</div>
+</div>
+
+
+<div data-if="showTeaser" hidden>
+<button type="button" data-on-click="openChat" class="td-up" style="position: fixed; right: 96px; bottom: 34px; z-index: 85; padding: 12px 16px; border-radius: 14px 14px 4px 14px; border: 1px solid rgba(255,255,255,0.14); background: #0E131B; color: #E8ECF2; font: 600 14px Inter, sans-serif; box-shadow: 0 16px 40px rgba(0,0,0,0.5); cursor: pointer">Need help? Chat with us</button>
+</div>
+<div data-if="showLauncher" hidden>
+<button type="button" data-on-click="toggleChat" aria-label="Open help chat" data-ba-aria-expanded="chatExp" aria-expanded="false" style="position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer; background: linear-gradient(135deg, #E11D2E 0 50%, #1D5FE0 50% 100%); color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<template id="td-mega-red">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #FF5A64; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(255,59,71,0.10); border: 1px solid rgba(255,90,100,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FF5A64">Red Team</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Offensive Security</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Ethical attackers who find every way in, so you can close it first.</span>
+<a href="red-team.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #E11D2E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">All Red Team services →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FF5A64; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Penetration Testing</span>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Vulnerability Assessment &amp; Penetration Testing</a>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Network Penetration Testing (Internal &amp; External)</a>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">API Penetration Testing</a>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Mobile Application Penetration Testing</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FF5A64; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Cloud &amp; AI Offense</span>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Cloud &amp; Container Security Assessments</a>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">AI &amp; LLM Security Assessments</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FF5A64; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Human &amp; Attack Surface</span>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Social Engineering &amp; Phishing Simulations</a>
+
+<a href="red-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Attack Surface Management (ASM)</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #FF5A64; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-blue">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #4D8DFF; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(47,123,255,0.10); border: 1px solid rgba(77,141,255,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Blue Team</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Defensive Security</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Close your exposures, lock down identities and harden every layer.</span>
+<a href="blue-team.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #1D5FE0; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">All Blue Team services →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4D8DFF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Exposure Management</span>
+
+<a href="blue-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Vulnerability &amp; Exposure Management</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4D8DFF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Hardening</span>
+
+<a href="blue-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Infrastructure, Endpoint &amp; Cloud Hardening</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4D8DFF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Identity &amp; Cloud Defense</span>
+
+<a href="blue-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Identity &amp; Access Management (IAM)</a>
+
+<a href="blue-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Cloud Security</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4D8DFF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Network Defense</span>
+
+<a href="blue-team.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Network Security</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #4D8DFF; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-ai">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #E879F9; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(192,38,211,0.12); border: 1px solid rgba(232,121,249,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E879F9">AI Security</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">AI Security &amp; Agentic</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Secure the AI you run today, and build new agents with guardrails from day one.</span>
+<a href="ai-security.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #A21CAF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">All AI services →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #E879F9; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">AI Security</span>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Runtime AI Guardrails &amp; Anomaly Detection</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Enterprise AI &amp; SaaS Security</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Agentic Privilege &amp; Identity Management</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">AI Stack Security Assessment</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #E879F9; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">AI Engineering</span>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Build Your Own AI Agent</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Self-Hosted LLM Deployment</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Custom AI-Enabled Applications</a>
+
+<a href="ai-security.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">AI-Powered Automation</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #E879F9; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-infra">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #4ADE80; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(34,197,94,0.10); border: 1px solid rgba(74,222,128,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4ADE80">Infrastructure</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Secure Infrastructure</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Red Team insight plus Blue Team experience, built into your design.</span>
+<a href="infrastructure.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #15803D; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">All infrastructure services →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4ADE80; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Secure Design</span>
+
+<a href="infrastructure.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Security Architecture Design</a>
+
+<a href="infrastructure.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Network Design</a>
+
+<a href="infrastructure.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Datacentre Design</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4ADE80; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Build &amp; Manage</span>
+
+<a href="infrastructure.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Firewall Configuration</a>
+
+<a href="infrastructure.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Server Administration</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #4ADE80; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-shield">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #2DD4BF; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(20,184,166,0.10); border: 1px solid rgba(45,212,191,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2DD4BF">Shield</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Personal &amp; Small Office Security</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Protection for homes, small offices, executives and creators.</span>
+<a href="shield.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Compare Shield plans →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2DD4BF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Plans</span>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Shield Home</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Shield Office</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Shield Executive</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Shield Creator</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2DD4BF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Protect</span>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Home Network &amp; Router Security</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Antivirus &amp; Anti-Malware</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Device Hardening &amp; Setup</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2DD4BF; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Monitor &amp; Recover</span>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Identity Theft &amp; Dark Web Monitoring</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Creator &amp; Executive Protection</a>
+
+<a href="shield.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Spyware &amp; Breach Remediation</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #2DD4BF; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-academy">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #FBBF24; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(245,158,11,0.10); border: 1px solid rgba(251,191,36,0.35); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FBBF24">Academy</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Training &amp; Awareness</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">Turn your people into your strongest layer of defense.</span>
+<a href="academy.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #B45309; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Explore the Academy →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FBBF24; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">For Everyone</span>
+
+<a href="academy.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Cyber Awareness &amp; Coaching</a>
+
+<a href="academy.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Phishing Awareness Training</a>
+
+<a href="academy.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Family &amp; Kids Online Safety</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #FBBF24; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template>
+<template id="td-mega-company">
+<div class="td-drop" style="position: absolute; left: 0; right: 0; top: 100%; background: #0A0D13; border-top: 2px solid #C3CBD6; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.55)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 260px; max-width: 300px; padding: 24px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C3CBD6">Company</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">About TrapsDetect</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B7C0CC">A services-first cybersecurity partner. No products to push, just experts.</span>
+<a href="contact.html" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #334155; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Contact us →</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px" data-slot="m.groups">
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C3CBD6; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Company</span>
+
+<a href="index.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">About us</a>
+
+<a href="index.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">How we work</a>
+
+<a href="index.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Careers</a>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px" data-slot="g.items">
+<span style="padding: 0 10px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C3CBD6; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px">Get in touch</span>
+
+<a href="contact.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Contact us</a>
+
+<a href="contact.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Book a free consultation</a>
+
+<a href="contact.html" class="td-mlink" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 15px; line-height: 1.35; color: #D5DBE4; text-decoration: none">Emergency help</a>
+
+</div>
+
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.06); background: #080B10">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #9AA4B2">
+<span style="display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap">Not sure which service you need?
+<a href="contact.html" style="color: #C3CBD6; font-weight: 600; text-decoration: none">Talk to an expert →</a></span>
+<button type="button" data-on-click="close" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #C3CBD6; font: 600 13px Inter, sans-serif; cursor: pointer">Close menu</button>
+</div>
+</div>
+</div>
+</template><template id="td-tabs-red">
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,90,100,0.40); background: rgba(255,59,71,0.12); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px rgba(255,59,71,0.12)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-red">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">Penetration Testing</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Vulnerability Assessment &amp; Penetration Testing (VAPT)</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Network Penetration Testing (Internal &amp; External)</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>API Penetration Testing</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Mobile Application Penetration Testing</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">Cloud &amp; AI Offense</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Cloud &amp; Container Security Assessments</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>AI &amp; LLM Security Assessments</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">Human &amp; Attack Surface</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Social Engineering &amp; Phishing Simulations</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Attack Surface Management (ASM)</span>
+</li>
+
+</ul>
+</div>
+</template>
+<template id="td-tabs-blue">
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(77,141,255,0.40); background: rgba(47,123,255,0.14); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px rgba(47,123,255,0.14)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-blue">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4D8DFF">Exposure Management</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Vulnerability &amp; Exposure Management</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4D8DFF">Hardening</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Infrastructure, Endpoint &amp; Cloud Hardening</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4D8DFF">Identity &amp; Cloud Defense</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Identity &amp; Access Management (IAM)</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Cloud Security</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4D8DFF">Network Defense</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Network Security</span>
+</li>
+
+</ul>
+</div>
+</template>
+<template id="td-tabs-ai">
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(232,121,249,0.40); background: rgba(192,38,211,0.14); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px rgba(192,38,211,0.14)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-ai">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E879F9">AI Security</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Runtime AI Guardrails &amp; Anomaly Detection</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Enterprise AI &amp; SaaS Security</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Agentic Privilege &amp; Identity Management</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>AI Stack Security Assessment</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E879F9">AI Engineering</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Build Your Own AI Agent</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Self-Hosted LLM Deployment</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Custom AI-Enabled Applications</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>AI-Powered Automation</span>
+</li>
+
+</ul>
+</div>
+</template>
+<template id="td-tabs-infra">
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(74,222,128,0.40); background: rgba(34,197,94,0.14); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px rgba(34,197,94,0.14)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-infra">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4ADE80">Secure Design</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Security Architecture Design</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Network Design</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Datacentre Design</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4ADE80">Build &amp; Manage</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Firewall Configuration</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Server Administration</span>
+</li>
+
+</ul>
+</div>
+</template>
+<template id="td-tabs-shield">
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(45,212,191,0.40); background: rgba(20,184,166,0.14); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px rgba(20,184,166,0.14)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-shield">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Home &amp; Office</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Home Network &amp; Router Security</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Device Hardening &amp; Setup</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Antivirus &amp; Anti-Malware</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Executive &amp; Creator</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Creator &amp; Executive Protection</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Identity Theft &amp; Dark Web Monitoring</span>
+</li>
+
+</ul>
+</div>
+
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Breach Help</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Spyware &amp; Breach Remediation</span>
+</li>
+
+</ul>
+</div>
+</template>
+<template id="td-tabs-academy">
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="0" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FF5A64; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Red Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Offensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="1" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4D8DFF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Blue Team</span>
+<span style="font-size: 14px; color: #9AA4B2">Defensive Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="2" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E879F9; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">AI Security</span>
+<span style="font-size: 14px; color: #9AA4B2">AI Security &amp; Agentic</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="3" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4ADE80; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Infrastructure</span>
+<span style="font-size: 14px; color: #9AA4B2">Secure Infrastructure</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="false" data-on-click="tab.pick" data-i="4" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F15; color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2DD4BF; box-shadow: 0 0 0 5px transparent"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Shield</span>
+<span style="font-size: 14px; color: #9AA4B2">Personal &amp; Small Office Security</span>
+</span>
+</button>
+
+<button type="button" role="tab" aria-selected="true" data-on-click="tab.pick" data-i="5" class="td-lift" style="text-align: left; cursor: pointer; min-height: 88px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(251,191,36,0.40); background: rgba(245,158,11,0.14); color: #E8ECF2; display: flex; align-items: center; gap: 16px; font-family: Inter, sans-serif">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FBBF24; box-shadow: 0 0 0 5px rgba(245,158,11,0.14)"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Academy</span>
+<span style="font-size: 14px; color: #9AA4B2">Training &amp; Awareness</span>
+</span>
+</button>
+</template>
+<template id="td-groups-academy">
+<div style="border-radius: 14px; background: #10151D; border: 1px solid rgba(255,255,255,0.07); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FBBF24">For Everyone</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px" data-slot="g.items">
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Cyber Awareness &amp; Coaching</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Phishing Awareness Training</span>
+</li>
+
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #D5DBE4">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg>
+<span>Family &amp; Kids Online Safety</span>
+</li>
+
+</ul>
+</div>
+</template>
+
+</body>
+</html>

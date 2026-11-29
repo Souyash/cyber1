@@ -1,0 +1,9 @@
+/* index.html: page styles (from Main.dc.html) */
+body{margin:0;background:#06080C}
+a{color:inherit;text-decoration:none}
+@keyframes td-sweep{to{transform:rotate(360deg)}}
+@keyframes td-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.td-sweep{transform-origin:240px 240px;animation:td-sweep 6s linear infinite}
+.td-pulse{animation:td-pulse 2s ease-in-out infinite}
+.td-lift{transition:transform .2s ease,border-color .2s ease}
+.td-lift:hover{transform:translateY(-3px)}

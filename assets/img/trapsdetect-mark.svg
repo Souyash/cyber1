@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><g transform="translate(16 16) scale(3.5)">
+<defs>
+<linearGradient id="rmd" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF6B74"/><stop offset="1" stop-color="#D90F22"/></linearGradient>
+<linearGradient id="bmd" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#1A56D6"/></linearGradient>
+</defs>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+<path stroke="url(#rmd)" d="M9.05 24.98 A24 24 0 0 1 24.98 9.05 M24.98 54.95 A24 24 0 0 1 9.05 39.02"/>
+<path stroke="url(#bmd)" d="M39.02 9.05 A24 24 0 0 1 54.95 24.98 M54.95 39.02 A24 24 0 0 1 39.02 54.95"/>
+</g>
+<path d="M32 2.5V15 M32 49V61.5 M2.5 32H15 M49 32H61.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M32 24.5 L39.5 32 L32 39.5 L24.5 32 Z" fill="#FFFFFF"/>
+</g></svg>
