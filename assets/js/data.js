@@ -262,8 +262,7 @@ window.TD_DATA = {
             "name": "For Everyone",
             "items": [
               "Cyber Awareness & Coaching",
-              "Phishing Awareness Training",
-              "Family & Kids Online Safety"
+              "Phishing Awareness Training"
             ]
           }
         ]
@@ -512,8 +511,7 @@ window.TD_DATA = {
             "name": "For Everyone",
             "items": [
               "Cyber Awareness & Coaching",
-              "Phishing Awareness Training",
-              "Family & Kids Online Safety"
+              "Phishing Awareness Training"
             ]
           }
         ]
@@ -631,8 +629,7 @@ window.TD_DATA = {
         "pitch": "Trainers who help teams and families spot scams and phishing before they cause harm.",
         "services": [
           "Cyber Awareness & Coaching",
-          "Phishing Awareness Training",
-          "Family & Kids Online Safety"
+          "Phishing Awareness Training"
         ]
       }
     },

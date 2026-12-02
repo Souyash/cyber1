@@ -627,25 +627,5 @@ window.TD_SERVICES = {
       "soft": "rgba(245,158,11,0.12)",
       "line": "rgba(251,191,36,0.40)"
     }
-  },
-  "family-kids-online-safety": {
-    "slug": "family-kids-online-safety",
-    "title": "Family & Kids Online Safety",
-    "desc": "</path><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5\"></path></svg>\n</div>\n<h3 style=\"margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; line-height: 1.25\">Family & Kids Online Safety</h3>\n<p style=\"margin: 0; font-size: 15px; line-height: 1.6; color: #A9B3C1\">Age-appropriate guidance on social media, gaming, scams and privacy for parents and children.",
-    "tags": [
-      "Parents",
-      "Kids",
-      "Privacy"
-    ],
-    "cat": "academy",
-    "team": "Academy",
-    "teamFull": "Training & Awareness",
-    "page": "academy.html",
-    "theme": {
-      "btn": "#D97706",
-      "text": "#FBBF24",
-      "soft": "rgba(245,158,11,0.12)",
-      "line": "rgba(251,191,36,0.40)"
-    }
   }
 };
