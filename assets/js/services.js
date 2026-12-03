@@ -13,44 +13,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Vulnerability Assessment & Penetration Testing (VAPT)",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "Automated discovery plus manual exploitation of web apps and hosts. Every finding is verified, risk-rated and proven, never just a scanner dump.",
-    "overview": "Automated discovery plus manual exploitation of web apps and hosts. Every finding is verified, risk-rated and proven, never just a scanner dump. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Find every weakness, then prove which ones matter.",
+    "summary": "Automated discovery plus manual exploitation of your web apps and hosts, with every finding verified and risk-rated.",
+    "overview": "Vulnerability scanners return hundreds of issues, and most are noise. Our VAPT pairs broad automated scanning with hands-on testing by an engineer who confirms which findings can actually be exploited. You get a short, verified list ranked by real risk, not a raw scanner export.",
     "tags": [
       "Web apps",
       "Hosts",
       "OWASP Top 10"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Scope and asset confirmation before testing starts",
+      "Authenticated and unauthenticated vulnerability scanning",
+      "Manual testing of web applications against the OWASP Top 10",
+      "Safe exploitation of high-risk findings to confirm real impact, within agreed rules",
+      "False-positive removal and CVSS-based risk rating"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Executive summary for management",
+      "Technical report with proof-of-concept evidence for each finding",
+      "Step-by-step remediation guidance",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Companies that need an independent security test for a client, an audit or compliance requirement, or before a major release.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "What is the difference between a vulnerability assessment and a penetration test?",
+        "a": "An assessment finds and lists weaknesses. A penetration test tries to exploit them to show real impact. VAPT does both."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Will testing disrupt production?",
+        "a": "We agree testing windows and rules of engagement first and avoid destructive tests. We can test a staging environment if you prefer."
       }
     ],
     "related": [
       "network-penetration-testing-internal-external",
       "api-penetration-testing",
-      "mobile-application-penetration-testing",
-      "cloud-container-security-assessments"
+      "attack-surface-management-asm"
     ],
-    "metaDescription": "Automated discovery plus manual exploitation of web apps and hosts. Every finding is verified, risk-rated and proven, never just a scanner dump."
+    "metaDescription": "VAPT services: automated scanning plus manual exploitation of web apps and hosts, with verified, CVSS-rated findings and retesting."
   },
   "network-penetration-testing-internal-external": {
     "slug": "network-penetration-testing-internal-external",
@@ -65,44 +65,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Network Penetration Testing (Internal & External)",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "From your perimeter to an assumed-breach insider: exposed services, Active Directory, segmentation gaps and lateral movement.",
-    "overview": "From your perimeter to an assumed-breach insider: exposed services, Active Directory, segmentation gaps and lateral movement. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "See your network the way an attacker would, from outside and from inside.",
+    "summary": "External and internal testing of exposed services, Active Directory, segmentation and lateral movement paths.",
+    "overview": "External testing shows what anyone on the internet can reach. Internal testing assumes an attacker is already in, through a phishing click or a stolen laptop, and measures how far they get. Together they show whether one mistake stays small or becomes a full breach.",
     "tags": [
       "External",
       "Internal",
       "Active Directory"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "External perimeter: exposed services, VPN and remote access, firewalls, mail gateways",
+      "Internal network: host discovery, weak protocols, unpatched systems",
+      "Active Directory: misconfigurations, weak credentials, Kerberos attacks, privilege escalation paths",
+      "Segmentation testing between user, server and sensitive zones",
+      "Lateral movement toward agreed goals, such as domain admin or a critical data store"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Attack path narrative showing each step from entry to goal",
+      "Findings with evidence, CVSS ratings and fixes",
+      "Prioritised hardening list for Active Directory and the network",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Organisations with on-premise or hybrid networks, Active Directory, or several office sites.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "How do you test internally if you are remote?",
+        "a": "We connect through a secure VPN or a small test machine on your network, or test on-site where needed."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Do we need both external and internal?",
+        "a": "External is the minimum. Internal is where most serious breaches escalate, so we recommend both for any company with an internal network."
       }
     ],
     "related": [
       "vulnerability-assessment-penetration-testing-vapt",
-      "api-penetration-testing",
-      "mobile-application-penetration-testing",
-      "cloud-container-security-assessments"
+      "infrastructure-endpoint-cloud-hardening",
+      "attack-surface-management-asm"
     ],
-    "metaDescription": "From your perimeter to an assumed-breach insider: exposed services, Active Directory, segmentation gaps and lateral movement."
+    "metaDescription": "Internal and external network penetration testing: perimeter, Active Directory, segmentation and lateral movement, with clear attack paths and fixes."
   },
   "api-penetration-testing": {
     "slug": "api-penetration-testing",
