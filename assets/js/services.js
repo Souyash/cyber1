@@ -117,44 +117,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "API Penetration Testing",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "REST, GraphQL and SOAP APIs tested for broken authentication, object-level access flaws, mass assignment and rate-limit abuse.",
-    "overview": "REST, GraphQL and SOAP APIs tested for broken authentication, object-level access flaws, mass assignment and rate-limit abuse. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Your APIs carry your data. We test who else can reach it.",
+    "summary": "Testing REST and GraphQL APIs for broken authentication, object-level access flaws, mass assignment and missing rate limits.",
+    "overview": "Modern apps are thin front ends over APIs, and attackers go straight to the API. We test every endpoint against the OWASP API Security Top 10, with extra focus on authorisation: can one user read or change another user\u2019s data?",
     "tags": [
       "REST",
       "GraphQL",
       "OWASP API Top 10"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Endpoint discovery from OpenAPI specs, Postman collections and live traffic",
+      "Authentication and token handling (JWT, OAuth, API keys)",
+      "Broken object-level and function-level authorisation (BOLA and BFLA)",
+      "Mass assignment, injection and excessive data exposure",
+      "Rate limiting, business-logic abuse and GraphQL-specific issues"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Report with request and response evidence for each finding",
+      "Reproducible test cases your developers can rerun",
+      "Fixes grouped by endpoint",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "SaaS products, fintech and mobile backends, and partner or public APIs.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "What do you need from us?",
+        "a": "An API spec or collection, two test accounts for each user role, and a test environment."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Can you test GraphQL?",
+        "a": "Yes: introspection, query depth and cost abuse, and authorisation on each resolver."
       }
     ],
     "related": [
       "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
       "mobile-application-penetration-testing",
-      "cloud-container-security-assessments"
+      "ai-llm-security-assessments"
     ],
-    "metaDescription": "REST, GraphQL and SOAP APIs tested for broken authentication, object-level access flaws, mass assignment and rate-limit abuse."
+    "metaDescription": "API penetration testing for REST and GraphQL: authentication, BOLA, mass assignment and rate limits, tested against the OWASP API Top 10."
   },
   "mobile-application-penetration-testing": {
     "slug": "mobile-application-penetration-testing",
@@ -169,44 +169,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Mobile Application Penetration Testing",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "Android and iOS apps tested on-device and at the API layer: insecure storage, weak transport, reverse engineering and runtime tampering.",
-    "overview": "Android and iOS apps tested on-device and at the API layer: insecure storage, weak transport, reverse engineering and runtime tampering. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "We test the app on the phone and the API behind it.",
+    "summary": "Android and iOS testing against OWASP MASVS, covering on-device storage, the app\u2019s code and its backend API.",
+    "overview": "A mobile app ships your code to every user\u2019s phone. We test what an attacker can pull out of the app itself, such as stored secrets, weak encryption or bypassable checks, and how the app talks to your servers.",
     "tags": [
       "Android",
       "iOS",
       "OWASP MASVS"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Static analysis of the APK or IPA: hardcoded keys, secrets, insecure configuration",
+      "Dynamic testing on rooted and jailbroken devices",
+      "Local data storage, Keychain and Keystore use, logs and caches",
+      "Certificate pinning, root or jailbreak detection, and tamper bypass",
+      "Testing of the backend API endpoints the app uses"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Findings for each platform, mapped to OWASP MASVS",
+      "Screenshots and evidence for every finding",
+      "Developer-ready fix guidance",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Banking, health, e-commerce and any app that handles logins, payments or personal data.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "Android, iOS or both?",
+        "a": "Either or both. Each platform is quoted separately."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Do you need our source code?",
+        "a": "No, we can test the release build. Source access lets us go deeper in less time."
       }
     ],
     "related": [
-      "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
       "api-penetration-testing",
+      "vulnerability-assessment-penetration-testing-vapt",
       "cloud-container-security-assessments"
     ],
-    "metaDescription": "Android and iOS apps tested on-device and at the API layer: insecure storage, weak transport, reverse engineering and runtime tampering."
+    "metaDescription": "Android and iOS app penetration testing against OWASP MASVS: on-device data, code, pinning bypass and backend APIs."
   },
   "cloud-container-security-assessments": {
     "slug": "cloud-container-security-assessments",
@@ -221,9 +221,9 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Cloud & Container Security Assessments",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "AWS, Azure and GCP misconfiguration reviews, IAM privilege-escalation paths, Kubernetes and container image testing.",
-    "overview": "AWS, Azure and GCP misconfiguration reviews, IAM privilege-escalation paths, Kubernetes and container image testing. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Find the misconfiguration before someone else does.",
+    "summary": "AWS, Azure, GCP and Kubernetes assessments covering misconfigurations, IAM escalation paths and container security.",
+    "overview": "Most cloud breaches come from configuration, not exotic exploits: a public bucket, an over-permissive role, a leaked key. We review your cloud accounts and clusters, then test which misconfigurations an attacker could chain into data access or admin control.",
     "tags": [
       "AWS",
       "Azure",
@@ -231,35 +231,35 @@ window.TD_SERVICES = {
       "Kubernetes"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Configuration review against CIS Benchmarks for AWS, Azure or GCP",
+      "IAM analysis: privilege escalation paths, unused and over-broad permissions",
+      "Storage exposure, network exposure, secrets handling and logging coverage",
+      "Kubernetes: RBAC, pod security, network policies, exposed dashboards",
+      "Container image review and container escape testing"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Prioritised findings with the attack paths they enable",
+      "Fixes written for your console or infrastructure-as-code",
+      "Summary of quick wins versus longer-term changes",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Cloud-native startups, companies mid-migration, and teams running Kubernetes in production.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "What access do you need?",
+        "a": "A read-only audit role is enough for the configuration review. Any exploitation testing stays inside the agreed scope."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "We use more than one cloud. Is that a problem?",
+        "a": "No. We assess each provider and show risks that cross between them."
       }
     ],
     "related": [
-      "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
-      "api-penetration-testing",
-      "mobile-application-penetration-testing"
+      "cloud-security",
+      "ai-llm-security-assessments",
+      "attack-surface-management-asm"
     ],
-    "metaDescription": "AWS, Azure and GCP misconfiguration reviews, IAM privilege-escalation paths, Kubernetes and container image testing."
+    "metaDescription": "Cloud and Kubernetes security assessments for AWS, Azure and GCP: misconfigurations, IAM escalation paths and container testing."
   },
   "ai-llm-security-assessments": {
     "slug": "ai-llm-security-assessments",
@@ -274,44 +274,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "AI & LLM Security Assessments",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "Prompt injection, jailbreaks, sensitive data leakage, unsafe tool and agent actions, and RAG poisoning in your AI-powered products.",
-    "overview": "Prompt injection, jailbreaks, sensitive data leakage, unsafe tool and agent actions, and RAG poisoning in your AI-powered products. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Prompt injection, jailbreaks and agents that do too much, tested before your users find them.",
+    "summary": "Offensive testing of LLM apps and AI agents for prompt injection, jailbreaks, data leakage, unsafe agent actions and RAG poisoning.",
+    "overview": "An LLM app can be talked into things a normal app cannot: leaking its instructions, revealing another user\u2019s data, or calling a tool it should not. We attack your AI features the way real users and attackers will, mapped to the OWASP Top 10 for LLM Applications.",
     "tags": [
       "LLM apps",
       "AI agents",
       "OWASP LLM Top 10"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Direct and indirect prompt injection, including through documents, web pages and emails",
+      "Jailbreaks and guardrail bypass",
+      "System prompt and sensitive data leakage",
+      "Agent and tool abuse: unsafe actions, excessive permissions, missing approvals",
+      "RAG and knowledge-base poisoning, plus the app\u2019s own API and access control"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Findings with the exact prompts and payloads that worked",
+      "Guardrail, permission and design fixes",
+      "Risk rating for each AI feature tested",
+      "Retest of fixed findings"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Teams shipping chatbots, copilots, AI agents or RAG search to staff or customers.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "Which models do you test?",
+        "a": "Any hosted or self-hosted model. We test the application built around it, which is where most risk sits."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Can you fix what you find?",
+        "a": "Yes. Our AI Security team can design and deploy runtime guardrails and agent permission controls."
       }
     ],
     "related": [
-      "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
-      "api-penetration-testing",
-      "mobile-application-penetration-testing"
+      "runtime-ai-guardrails-anomaly-detection",
+      "agentic-privilege-identity-management",
+      "ai-stack-security-assessment"
     ],
-    "metaDescription": "Prompt injection, jailbreaks, sensitive data leakage, unsafe tool and agent actions, and RAG poisoning in your AI-powered products."
+    "metaDescription": "AI and LLM security testing: prompt injection, jailbreaks, data leakage, unsafe agent actions and RAG poisoning, mapped to OWASP LLM Top 10."
   },
   "social-engineering-phishing-simulations": {
     "slug": "social-engineering-phishing-simulations",
@@ -326,44 +326,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Social Engineering & Phishing Simulations",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "Phishing, vishing and pretext campaigns that measure human risk and feed straight into targeted awareness training.",
-    "overview": "Phishing, vishing and pretext campaigns that measure human risk and feed straight into targeted awareness training. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Test the people, not just the systems.",
+    "summary": "Phishing, vishing and pretexting campaigns that measure real-world risk and feed directly into awareness training.",
+    "overview": "Most breaches start with a person being tricked. We run realistic, pre-agreed campaigns across email, SMS and phone to measure how your team responds. Results turn into targeted training, not blame.",
     "tags": [
       "Phishing",
       "Vishing",
       "Pretexting"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Campaign planning with you: audience, scenarios, rules and timing",
+      "Email phishing with lookalike domains and credential-capture pages",
+      "SMS (smishing) and voice (vishing) pretext calls",
+      "Optional on-site pretexting where agreed in writing",
+      "Tracking of clicks, submitted details and, most importantly, reports to IT"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Results by department and role",
+      "Examples of which lures worked and why",
+      "Recommended training plan for the groups most at risk",
+      "Follow-up campaign to measure improvement"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Any organisation that uses email, especially before and after awareness training or for a compliance requirement.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "Will employees be named?",
+        "a": "Results are reported by team and role by default. Individual results are shared only if you request them and your policy allows it."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Do you keep the passwords people type?",
+        "a": "No. The landing page records that details were submitted, not the details themselves."
       }
     ],
     "related": [
-      "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
-      "api-penetration-testing",
-      "mobile-application-penetration-testing"
+      "phishing-awareness-training",
+      "cyber-awareness-coaching",
+      "attack-surface-management-asm"
     ],
-    "metaDescription": "Phishing, vishing and pretext campaigns that measure human risk and feed straight into targeted awareness training."
+    "metaDescription": "Phishing, vishing and social engineering simulations that measure real risk and feed into targeted security awareness training."
   },
   "attack-surface-management-asm": {
     "slug": "attack-surface-management-asm",
@@ -378,44 +378,44 @@ window.TD_SERVICES = {
       "line": "rgba(255,90,100,0.40)"
     },
     "title": "Attack Surface Management (ASM)",
-    "tagline": "Red Team \u00b7 Offensive Security",
-    "summary": "Continuous discovery of internet-facing assets, shadow IT, leaked credentials and exposed services, seen the way attackers see them.",
-    "overview": "Continuous discovery of internet-facing assets, shadow IT, leaked credentials and exposed services, seen the way attackers see them. Our Red Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Know everything you have exposed to the internet, all the time.",
+    "summary": "Continuous discovery of your external assets, shadow IT and leaked credentials, with alerts when new exposure appears.",
+    "overview": "Your attack surface changes every week: a new subdomain, a test server left open, a password in a public paste. ASM keeps a live inventory of what attackers can see. It alerts you when something new appears, instead of waiting for the next annual pentest.",
     "tags": [
       "Continuous",
       "Shadow IT",
       "Exposure alerts"
     ],
     "includes": [
-      "Manual reconnaissance, threat modeling, and attack-path mapping",
-      "Business-logic, authentication, and authorization exploitation",
-      "Chained vulnerability verification with zero automated scanner noise",
-      "Safe, controlled testing within agreed rules of engagement"
+      "Discovery of domains, subdomains, IP ranges, cloud assets and certificates",
+      "Shadow IT: forgotten servers, staging sites, unmanaged SaaS",
+      "Exposed services, outdated software and risky open ports",
+      "Monitoring for leaked credentials and data in breach dumps and public code",
+      "Analyst-triaged alerts for new or changed exposure"
     ],
     "deliverables": [
-      "Executive risk summary for leadership and stakeholders",
-      "Technical report with reproducible proof-of-concept steps",
-      "Prioritized remediation guidance and live engineer walkthrough",
-      "Free retest and validation report after fixes are applied"
+      "Baseline asset inventory and exposure report",
+      "Ongoing alerts as new exposure is found",
+      "Monthly exposure summary",
+      "Quarterly review call"
     ],
-    "idealFor": "Engineering teams, SaaS companies, fintechs, and organizations preparing for enterprise customer audits or compliance.",
+    "idealFor": "Growing companies, multi-brand groups, businesses after an acquisition, and anyone with many development teams.",
     "faq": [
       {
-        "q": "Will testing disrupt our live production systems?",
-        "a": "No. We agree on safe testing windows, rate limits, and non-destructive proof-of-concept rules before starting."
+        "q": "Is this one-off or ongoing?",
+        "a": "Ongoing. It starts with a baseline, then monitors continuously."
       },
       {
-        "q": "Do you include a free retest?",
-        "a": "Yes. Once your team patches the findings, we retest the fixes and issue an updated validation report."
+        "q": "Will discovery affect our systems?",
+        "a": "No. Discovery is passive and light. Active testing is only done on assets you confirm you own."
       }
     ],
     "related": [
       "vulnerability-assessment-penetration-testing-vapt",
-      "network-penetration-testing-internal-external",
-      "api-penetration-testing",
-      "mobile-application-penetration-testing"
+      "vulnerability-exposure-management",
+      "network-penetration-testing-internal-external"
     ],
-    "metaDescription": "Continuous discovery of internet-facing assets, shadow IT, leaked credentials and exposed services, seen the way attackers see them."
+    "metaDescription": "Continuous attack surface management: discover exposed assets, shadow IT and leaked credentials, with analyst-triaged alerts."
   },
   "vulnerability-exposure-management": {
     "slug": "vulnerability-exposure-management",
@@ -430,44 +430,44 @@ window.TD_SERVICES = {
       "line": "rgba(77,141,255,0.40)"
     },
     "title": "Vulnerability & Exposure Management",
-    "tagline": "Blue Team \u00b7 Defensive Security",
-    "summary": "Scan, prioritise by exploitability and business impact, and track every exposure through to a verified fix.",
-    "overview": "Scan, prioritise by exploitability and business impact, and track every exposure through to a verified fix. Our Blue Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Fix what matters first, and prove it is fixed.",
+    "summary": "Ongoing scanning and risk-based prioritisation, with every fix tracked through to verification.",
+    "overview": "Most teams have more vulnerabilities than time. We scan your estate on a schedule, rank findings by exploitability and business impact, and track each fix with your team until it is verified closed. You see real exposure go down month by month.",
     "tags": [
       "Risk-based",
       "Patch tracking",
       "Reporting"
     ],
     "includes": [
-      "Full posture baseline against CIS Benchmarks and NIST CSF",
-      "Configuration review across endpoints, servers, identity, and cloud",
-      "Prioritized closure of high-risk exposures and misconfigurations",
-      "Practical hardening playbooks tailored to your team's stack"
+      "Asset inventory and scan coverage review",
+      "Scheduled internal, external and authenticated scanning",
+      "Prioritisation by exploitability (including known-exploited vulnerabilities) and asset criticality",
+      "Remediation tracking with owners and due dates",
+      "Verification scans to confirm each fix"
     ],
     "deliverables": [
-      "Gap and exposure baseline report ranked by real exploitability",
-      "Step-by-step hardening checklist and configuration templates",
-      "Direct engineering pairing session to implement key controls",
-      "Post-hardening verification summary"
+      "Posture scorecard",
+      "Prioritised remediation backlog",
+      "Monthly report showing the trend",
+      "Risk-acceptance register for items you choose not to fix"
     ],
-    "idealFor": "Growing IT and DevOps teams who want to lock down their environment without buying bloated security software.",
+    "idealFor": "Companies without a dedicated vulnerability management function, or teams buried in scanner output.",
     "faq": [
       {
-        "q": "Do we need to buy new security tools?",
-        "a": "No. We maximize the controls already built into your OS, cloud provider, and identity platform first."
+        "q": "Which scanner do you use?",
+        "a": "We work with the tools you already have, or bring our own."
       },
       {
-        "q": "How long does a typical hardening engagement take?",
-        "a": "Most engagements take 1 to 3 weeks depending on the number of environments and accounts."
+        "q": "How is this different from VAPT?",
+        "a": "VAPT is a point-in-time test. Exposure management is the ongoing work of finding and closing gaps between tests."
       }
     ],
     "related": [
-      "infrastructure-endpoint-cloud-hardening",
-      "identity-access-management-iam",
-      "cloud-security",
-      "network-security"
+      "vulnerability-assessment-penetration-testing-vapt",
+      "attack-surface-management-asm",
+      "infrastructure-endpoint-cloud-hardening"
     ],
-    "metaDescription": "Scan, prioritise by exploitability and business impact, and track every exposure through to a verified fix."
+    "metaDescription": "Risk-based vulnerability and exposure management: scheduled scanning, prioritisation by exploitability, fix tracking and verification."
   },
   "infrastructure-endpoint-cloud-hardening": {
     "slug": "infrastructure-endpoint-cloud-hardening",
@@ -482,9 +482,9 @@ window.TD_SERVICES = {
       "line": "rgba(77,141,255,0.40)"
     },
     "title": "Infrastructure, Endpoint & Cloud Hardening",
-    "tagline": "Blue Team \u00b7 Defensive Security",
-    "summary": "CIS-benchmark baselines for servers, endpoints and cloud workloads: applied, documented and monitored so they never drift.",
-    "overview": "CIS-benchmark baselines for servers, endpoints and cloud workloads: applied, documented and monitored so they never drift. Our Blue Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Secure baselines, applied and kept that way.",
+    "summary": "CIS Benchmark-based hardening for servers, endpoints and cloud workloads, documented and checked for drift.",
+    "overview": "Default settings are built for convenience, not security. We apply CIS-based baselines to your servers, laptops and cloud workloads. Each change is tested so business apps keep working, and documented so your team can maintain it.",
     "tags": [
       "CIS Benchmarks",
       "Servers",
@@ -492,35 +492,35 @@ window.TD_SERVICES = {
       "Cloud"
     ],
     "includes": [
-      "Full posture baseline against CIS Benchmarks and NIST CSF",
-      "Configuration review across endpoints, servers, identity, and cloud",
-      "Prioritized closure of high-risk exposures and misconfigurations",
-      "Practical hardening playbooks tailored to your team's stack"
+      "Gap assessment against CIS Benchmarks",
+      "Windows and Linux server hardening",
+      "Endpoint hardening: disk encryption, local admin removal, application control, USB policy",
+      "Cloud workload and image hardening",
+      "Drift checks to catch settings that change back"
     ],
     "deliverables": [
-      "Gap and exposure baseline report ranked by real exploitability",
-      "Step-by-step hardening checklist and configuration templates",
-      "Direct engineering pairing session to implement key controls",
-      "Post-hardening verification summary"
+      "Hardening runbook for each platform",
+      "Before-and-after configuration evidence",
+      "Exceptions list with the reason for each",
+      "Drift report"
     ],
-    "idealFor": "Growing IT and DevOps teams who want to lock down their environment without buying bloated security software.",
+    "idealFor": "Teams preparing for an audit such as ISO 27001 or SOC 2, following up a pentest, or building a new environment.",
     "faq": [
       {
-        "q": "Do we need to buy new security tools?",
-        "a": "No. We maximize the controls already built into your OS, cloud provider, and identity platform first."
+        "q": "Will hardening break our applications?",
+        "a": "We pilot changes on a small group first and roll back anything that conflicts."
       },
       {
-        "q": "How long does a typical hardening engagement take?",
-        "a": "Most engagements take 1 to 3 weeks depending on the number of environments and accounts."
+        "q": "Can you use our existing tools?",
+        "a": "Yes, including Group Policy, Intune, Ansible and similar."
       }
     ],
     "related": [
       "vulnerability-exposure-management",
-      "identity-access-management-iam",
-      "cloud-security",
-      "network-security"
+      "server-administration",
+      "cloud-security"
     ],
-    "metaDescription": "CIS-benchmark baselines for servers, endpoints and cloud workloads: applied, documented and monitored so they never drift."
+    "metaDescription": "CIS Benchmark hardening for servers, endpoints and cloud workloads, with runbooks, configuration evidence and drift checks."
   },
   "identity-access-management-iam": {
     "slug": "identity-access-management-iam",
@@ -535,9 +535,9 @@ window.TD_SERVICES = {
       "line": "rgba(77,141,255,0.40)"
     },
     "title": "Identity & Access Management (IAM)",
-    "tagline": "Blue Team \u00b7 Defensive Security",
-    "summary": "MFA, single sign-on, least-privilege role design, privileged access controls and clean joiner, mover and leaver processes.",
-    "overview": "MFA, single sign-on, least-privilege role design, privileged access controls and clean joiner, mover and leaver processes. Our Blue Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Identity is the new perimeter. Lock it down.",
+    "summary": "MFA, single sign-on, least-privilege roles, privileged access and joiner-mover-leaver processes.",
+    "overview": "Stolen passwords and over-privileged accounts sit behind a large share of breaches. We review who can access what, close the gaps, and set up controls that keep access tight as people join, move and leave.",
     "tags": [
       "MFA",
       "SSO",
@@ -545,35 +545,35 @@ window.TD_SERVICES = {
       "Least privilege"
     ],
     "includes": [
-      "Full posture baseline against CIS Benchmarks and NIST CSF",
-      "Configuration review across endpoints, servers, identity, and cloud",
-      "Prioritized closure of high-risk exposures and misconfigurations",
-      "Practical hardening playbooks tailored to your team's stack"
+      "Review of users, groups, service accounts and admin rights",
+      "MFA rollout, including phishing-resistant methods for admins",
+      "Single sign-on for key business apps",
+      "Privileged access: admin tiering, just-in-time access, credential vaulting",
+      "Joiner, mover and leaver process design"
     ],
     "deliverables": [
-      "Gap and exposure baseline report ranked by real exploitability",
-      "Step-by-step hardening checklist and configuration templates",
-      "Direct engineering pairing session to implement key controls",
-      "Post-hardening verification summary"
+      "Access risk report",
+      "IAM roadmap",
+      "Configured controls with evidence",
+      "Joiner-mover-leaver process document"
     ],
-    "idealFor": "Growing IT and DevOps teams who want to lock down their environment without buying bloated security software.",
+    "idealFor": "Organisations on Microsoft Entra ID, Active Directory, Google Workspace or Okta, and fast-growing teams.",
     "faq": [
       {
-        "q": "Do we need to buy new security tools?",
-        "a": "No. We maximize the controls already built into your OS, cloud provider, and identity platform first."
+        "q": "Which identity platforms do you support?",
+        "a": "Microsoft Entra ID, Active Directory, Google Workspace, Okta and others."
       },
       {
-        "q": "How long does a typical hardening engagement take?",
-        "a": "Most engagements take 1 to 3 weeks depending on the number of environments and accounts."
+        "q": "Will MFA frustrate staff?",
+        "a": "We roll out in stages, use push or passkey sign-in, and use conditional access to cut unnecessary prompts."
       }
     ],
     "related": [
-      "vulnerability-exposure-management",
-      "infrastructure-endpoint-cloud-hardening",
       "cloud-security",
-      "network-security"
+      "agentic-privilege-identity-management",
+      "network-penetration-testing-internal-external"
     ],
-    "metaDescription": "MFA, single sign-on, least-privilege role design, privileged access controls and clean joiner, mover and leaver processes."
+    "metaDescription": "Identity and access management: MFA, SSO, least privilege, privileged access and joiner-mover-leaver processes."
   },
   "cloud-security": {
     "slug": "cloud-security",
@@ -588,44 +588,44 @@ window.TD_SERVICES = {
       "line": "rgba(77,141,255,0.40)"
     },
     "title": "Cloud Security",
-    "tagline": "Blue Team \u00b7 Defensive Security",
+    "tagline": "Guardrails that stop mistakes before they become breaches.",
     "summary": "Secure landing zones, posture management, logging and guardrails across AWS, Azure and GCP.",
-    "overview": "Secure landing zones, posture management, logging and guardrails across AWS, Azure and GCP. Our Blue Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "overview": "Cloud moves fast, and one click can expose data. We set up the foundations, from account structure and guardrails to logging and posture monitoring. Your teams can build quickly without opening security holes.",
     "tags": [
       "CSPM",
       "Guardrails",
       "Logging"
     ],
     "includes": [
-      "Full posture baseline against CIS Benchmarks and NIST CSF",
-      "Configuration review across endpoints, servers, identity, and cloud",
-      "Prioritized closure of high-risk exposures and misconfigurations",
-      "Practical hardening playbooks tailored to your team's stack"
+      "Landing zone and account structure review or design",
+      "Preventive guardrails such as AWS SCPs, Azure Policy and GCP organisation policies",
+      "Cloud security posture management (CSPM) setup and tuning",
+      "Central logging and alerting for key cloud events",
+      "Standards for secrets, keys and encryption"
     ],
     "deliverables": [
-      "Gap and exposure baseline report ranked by real exploitability",
-      "Step-by-step hardening checklist and configuration templates",
-      "Direct engineering pairing session to implement key controls",
-      "Post-hardening verification summary"
+      "Cloud security baseline",
+      "Guardrail and policy configuration",
+      "Posture dashboard",
+      "Monthly report"
     ],
-    "idealFor": "Growing IT and DevOps teams who want to lock down their environment without buying bloated security software.",
+    "idealFor": "Teams with a growing cloud footprint, or those following up a cloud assessment.",
     "faq": [
       {
-        "q": "Do we need to buy new security tools?",
-        "a": "No. We maximize the controls already built into your OS, cloud provider, and identity platform first."
+        "q": "How is this different from the Cloud & Container Assessment?",
+        "a": "The assessment (Red Team) finds problems. Cloud Security (Blue Team) builds and runs the controls that prevent them."
       },
       {
-        "q": "How long does a typical hardening engagement take?",
-        "a": "Most engagements take 1 to 3 weeks depending on the number of environments and accounts."
+        "q": "Do you need admin access?",
+        "a": "We work under your change control, with least-privilege roles."
       }
     ],
     "related": [
-      "vulnerability-exposure-management",
-      "infrastructure-endpoint-cloud-hardening",
+      "cloud-container-security-assessments",
       "identity-access-management-iam",
-      "network-security"
+      "infrastructure-endpoint-cloud-hardening"
     ],
-    "metaDescription": "Secure landing zones, posture management, logging and guardrails across AWS, Azure and GCP."
+    "metaDescription": "Cloud security for AWS, Azure and GCP: landing zones, guardrails, posture management, logging and encryption standards."
   },
   "network-security": {
     "slug": "network-security",
@@ -640,44 +640,44 @@ window.TD_SERVICES = {
       "line": "rgba(77,141,255,0.40)"
     },
     "title": "Network Security",
-    "tagline": "Blue Team \u00b7 Defensive Security",
-    "summary": "Segmentation, secure remote access, IDS/IPS and traffic visibility that stops attackers moving freely once inside.",
-    "overview": "Segmentation, secure remote access, IDS/IPS and traffic visibility that stops attackers moving freely once inside. Our Blue Team specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Segment it, see it, and stop lateral movement.",
+    "summary": "Segmentation, secure remote access, IDS/IPS and traffic visibility.",
+    "overview": "On a flat network, one compromised laptop can reach everything. We split your network into zones, secure remote access, and add visibility so suspicious traffic is seen and stopped.",
     "tags": [
       "Segmentation",
       "IDS / IPS",
       "Remote access"
     ],
     "includes": [
-      "Full posture baseline against CIS Benchmarks and NIST CSF",
-      "Configuration review across endpoints, servers, identity, and cloud",
-      "Prioritized closure of high-risk exposures and misconfigurations",
-      "Practical hardening playbooks tailored to your team's stack"
+      "Network architecture and segmentation review",
+      "Zone and firewall policy design for users, servers, IoT and guests",
+      "Secure remote access: VPN or zero-trust network access",
+      "IDS/IPS deployment and tuning",
+      "Traffic visibility and log forwarding to your SIEM"
     ],
     "deliverables": [
-      "Gap and exposure baseline report ranked by real exploitability",
-      "Step-by-step hardening checklist and configuration templates",
-      "Direct engineering pairing session to implement key controls",
-      "Post-hardening verification summary"
+      "Segmentation plan and network diagrams",
+      "Firewall rule recommendations",
+      "Tuned IDS/IPS configuration",
+      "Validation results showing the zones hold"
     ],
-    "idealFor": "Growing IT and DevOps teams who want to lock down their environment without buying bloated security software.",
+    "idealFor": "Offices with mixed devices, multi-site businesses, and teams following up an internal pentest.",
     "faq": [
       {
-        "q": "Do we need to buy new security tools?",
-        "a": "No. We maximize the controls already built into your OS, cloud provider, and identity platform first."
+        "q": "Do you need a particular firewall vendor?",
+        "a": "No. We are vendor-neutral and work with what you have."
       },
       {
-        "q": "How long does a typical hardening engagement take?",
-        "a": "Most engagements take 1 to 3 weeks depending on the number of environments and accounts."
+        "q": "Will this cause downtime?",
+        "a": "Changes go into agreed maintenance windows, each with a rollback plan."
       }
     ],
     "related": [
-      "vulnerability-exposure-management",
-      "infrastructure-endpoint-cloud-hardening",
-      "identity-access-management-iam",
-      "cloud-security"
+      "network-design",
+      "firewall-configuration",
+      "network-penetration-testing-internal-external"
     ],
-    "metaDescription": "Segmentation, secure remote access, IDS/IPS and traffic visibility that stops attackers moving freely once inside."
+    "metaDescription": "Network security: segmentation, secure remote access, IDS/IPS and traffic visibility, vendor-neutral."
   },
   "runtime-ai-guardrails-anomaly-detection": {
     "slug": "runtime-ai-guardrails-anomaly-detection",
@@ -692,44 +692,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Runtime AI Guardrails & Anomaly Detection",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Real-time controls that filter prompts and responses, block injection and data leakage, and flag unusual model or agent behaviour.",
-    "overview": "Real-time controls that filter prompts and responses, block injection and data leakage, and flag unusual model or agent behaviour. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Check every prompt and response, and stop the bad ones.",
+    "summary": "Real-time filtering of prompts and outputs, data-leakage prevention, and alerts on unusual AI behaviour.",
+    "overview": "Testing before launch is not enough, because new attacks appear constantly. We deploy runtime guardrails between users and your models. They inspect prompts and responses, block injection attempts and sensitive data, and alert your team when an agent behaves unusually.",
     "tags": [
       "Prompt filtering",
       "Data leakage",
       "Behaviour alerts"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Input filtering for prompt injection and jailbreak attempts",
+      "Output filtering for sensitive data, secrets and policy violations",
+      "Redaction of personal and confidential data",
+      "Behaviour baselines and alerts on anomalies such as unusual tool calls or volume spikes",
+      "Logging of AI interactions to your SIEM for investigation"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Guardrails configured for your use cases",
+      "Policy rule set you can review and change",
+      "Alert response playbooks",
+      "Monthly tuning report"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Production chatbots, copilots and agents, especially customer-facing ones or those with access to internal data.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Will guardrails slow down responses?",
+        "a": "They add some latency. We tune which checks run to fit your latency budget."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Which platforms does this work with?",
+        "a": "Hosted model APIs and self-hosted models, through a gateway or an SDK integration."
       }
     ],
     "related": [
-      "enterprise-ai-saas-security",
+      "ai-llm-security-assessments",
       "agentic-privilege-identity-management",
-      "ai-stack-security-assessment",
-      "build-your-own-ai-agent"
+      "enterprise-ai-saas-security"
     ],
-    "metaDescription": "Real-time controls that filter prompts and responses, block injection and data leakage, and flag unusual model or agent behaviour."
+    "metaDescription": "Runtime AI guardrails: prompt injection filtering, data-leakage prevention and anomaly alerts for LLM apps and AI agents."
   },
   "enterprise-ai-saas-security": {
     "slug": "enterprise-ai-saas-security",
