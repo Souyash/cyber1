@@ -413,8 +413,16 @@
       sendLead(CFG.contactEndpoint, 'contact-form', fields).then(function (ok) {
         if (btn) { btn.disabled = false; btn.style.opacity = ''; }
         if (!ok) { if (btn) { btn.innerHTML = 'Could not send. Please try again'; setTimeout(function () { btn.innerHTML = original; }, 4000); } return; }
-        setText('pickedCount', String(fields.services.length), root);
-        setText('pickedNote', fields.services.length ? ' (' + fields.services.length + ' service(s) selected)' : '', root);
+        var firstName = (fields.name || '').trim().split(/\s+/)[0];
+        var teamLabel = C.C[cat].sentenceLabel || C.C[cat].label;
+        var chosen = fields.services.filter(function (s) { return s !== 'Not sure yet, please advise'; });
+        var servicesClause = chosen.length === 0 ? ', and we\u2019ll help you choose the right services'
+          : ' for ' + (chosen.length === 1 ? chosen[0] : chosen.slice(0, -1).join(', ') + ' and ' + chosen[chosen.length - 1]);
+        var method = (fields.contact_method || 'email');
+        var methodText = method === 'WhatsApp' ? 'WhatsApp' : method.toLowerCase();
+        var msg = 'Thanks' + (firstName ? ', ' + firstName : '') + '. Your request is with ' + teamLabel + servicesClause + '. A specialist will reply within 24 hours by ' + methodText + '.';
+        setText('confirmMsg', msg, root);
+        show(root, 'urgent', fields.urgency === 'Urgent: something is happening now');
         setSent(true);
         if (fields.contact_method === 'WhatsApp') {
           window.open(TD.waUrl(buildWaMessage()), '_blank', 'noopener');

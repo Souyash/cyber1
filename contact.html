@@ -115,7 +115,8 @@
 <div style="padding: 48px 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--t-soft); border: 1px solid var(--t-line); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true" style="stroke: var(--t-text);"><path d="M5 12l5 5L20 7"></path></svg></div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Request received.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Thanks. Your request has been routed to our <span data-b="label">Red Team</span> specialists<span data-b="pickedNote"></span>. We'll reply within 24 hours.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1" data-b="confirmMsg">Thanks. Your request is with the Red Team, and we’ll help you choose the right services. A specialist will reply within 24 hours.</p>
+<p data-if="urgent" hidden style="margin: 0; padding: 12px 16px; border-radius: 10px; background: rgba(225,29,46,0.14); border: 1px solid rgba(255,90,100,0.4); font-size: 14.5px; line-height: 1.5; color: #FFC2C6">Because this is urgent, message us on WhatsApp now so we can start straight away.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a data-ba-href="waSent" href="https://wa.me/918918187659" target="_blank" rel="noopener" style="min-height: 46px; padding: 0 20px; border-radius: 10px; background: #16A34A; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Continue on WhatsApp →</a>
 <button type="button" data-on-click="reset" style="min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #E8ECF2; font-weight: 600; cursor: pointer">Send another request</button>
@@ -235,7 +236,7 @@ Not sure yet, please advise</button>
 <div style="border-radius: 18px; padding: 26px; background: #0C1017; border: 1px solid var(--t-line); display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--t-text)">YOU'RE TALKING TO</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600"><span data-b="label">Red Team</span></span>
-<span style="font-size: 14px; line-height: 1.6; color: #A9B3C1"><span data-b="pitch">Ethical attackers who test your web apps, APIs, mobile apps, networks, cloud and AI systems.</span></span>
+<span style="font-size: 14px; line-height: 1.6; color: #A9B3C1"><span data-b="pitch">Ethical attackers who test your web apps, APIs, mobile apps, networks, cloud and AI.</span></span>
 </div>
 <div style="border-radius: 18px; padding: 26px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">Reach us directly</span>
@@ -1092,7 +1093,7 @@ Shield Office</button>
 <button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 Shield Executive</button>
 
-<button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<button type="button" data-on-click="s.flip" data-i="3" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 Shield Creator</button>
 
 <button type="button" data-on-click="s.flip" data-i="4" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">

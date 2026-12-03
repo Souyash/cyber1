@@ -535,7 +535,7 @@ window.TD_DATA = {
         "text": "#FF5A64",
         "soft": "rgba(255,59,71,0.14)",
         "line": "rgba(255,90,100,0.40)",
-        "pitch": "Ethical attackers who test your web apps, APIs, mobile apps, networks, cloud and AI systems.",
+        "pitch": "Ethical attackers who test your web apps, APIs, mobile apps, networks, cloud and AI.",
         "services": [
           "VAPT",
           "Network Pentest (Internal & External)",
@@ -545,7 +545,8 @@ window.TD_DATA = {
           "AI & LLM Security Assessment",
           "Social Engineering & Phishing Simulation",
           "Attack Surface Management"
-        ]
+        ],
+        "sentenceLabel": "the Red Team"
       },
       "blue": {
         "label": "Blue Team",
@@ -554,14 +555,15 @@ window.TD_DATA = {
         "text": "#4D8DFF",
         "soft": "rgba(47,123,255,0.16)",
         "line": "rgba(77,141,255,0.40)",
-        "pitch": "Defenders who close your exposures and harden identities, endpoints, networks and cloud.",
+        "pitch": "Defenders who close exposures and harden identities, endpoints, networks and cloud.",
         "services": [
           "Vulnerability & Exposure Management",
           "Infrastructure, Endpoint & Cloud Hardening",
           "Identity & Access Management",
           "Cloud Security",
           "Network Security"
-        ]
+        ],
+        "sentenceLabel": "the Blue Team"
       },
       "ai": {
         "label": "AI Security",
@@ -570,7 +572,7 @@ window.TD_DATA = {
         "text": "#E879F9",
         "soft": "rgba(192,38,211,0.16)",
         "line": "rgba(232,121,249,0.40)",
-        "pitch": "Specialists who secure your AI and agents, and build custom agents, self-hosted LLMs and AI applications.",
+        "pitch": "Engineers who secure the AI you run and build new AI with guardrails.",
         "services": [
           "Runtime AI Guardrails & Anomaly Detection",
           "Enterprise AI & SaaS Security",
@@ -580,7 +582,8 @@ window.TD_DATA = {
           "Self-Hosted LLM Deployment",
           "Custom AI-Enabled Applications",
           "AI-Powered Automation"
-        ]
+        ],
+        "sentenceLabel": "our AI Security team"
       },
       "infra": {
         "label": "Infrastructure",
@@ -589,14 +592,15 @@ window.TD_DATA = {
         "text": "#4ADE80",
         "soft": "rgba(34,197,94,0.16)",
         "line": "rgba(74,222,128,0.40)",
-        "pitch": "Engineers who design, build and manage secure networks, datacentres, firewalls and servers.",
+        "pitch": "Engineers who design, build and manage networks, datacentres, firewalls and servers.",
         "services": [
           "Security Architecture Design",
           "Network Design",
           "Datacentre Design",
           "Firewall Configuration",
           "Server Administration"
-        ]
+        ],
+        "sentenceLabel": "our Infrastructure team"
       },
       "shield": {
         "label": "Shield",
@@ -617,7 +621,8 @@ window.TD_DATA = {
           "Identity Theft & Dark Web Monitoring",
           "Creator & Executive Protection",
           "Spyware & Breach Remediation"
-        ]
+        ],
+        "sentenceLabel": "our Shield team"
       },
       "academy": {
         "label": "Academy",
@@ -626,11 +631,12 @@ window.TD_DATA = {
         "text": "#FBBF24",
         "soft": "rgba(245,158,11,0.16)",
         "line": "rgba(251,191,36,0.40)",
-        "pitch": "Trainers who help teams and families spot scams and phishing before they cause harm.",
+        "pitch": "Trainers who teach your people to spot scams and phishing.",
         "services": [
           "Cyber Awareness & Coaching",
           "Phishing Awareness Training"
-        ]
+        ],
+        "sentenceLabel": "our Academy team"
       }
     },
     "KEYS": [

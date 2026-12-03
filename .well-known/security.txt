@@ -1,0 +1,5 @@
+Contact: mailto:contact@trapsdetect.com
+Expires: 2027-12-04T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://trapsdetect.com/.well-known/security.txt
+Policy: https://trapsdetect.com/responsible-disclosure.html
