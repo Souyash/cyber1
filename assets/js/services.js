@@ -744,44 +744,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Enterprise AI & SaaS Security",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Discover shadow AI and AI-enabled SaaS across your business, control what data reaches them, and set usage policies people follow.",
-    "overview": "Discover shadow AI and AI-enabled SaaS across your business, control what data reaches them, and set usage policies people follow. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Let your staff use AI without leaking company data.",
+    "summary": "Discover shadow AI, then set data controls and a usage policy for tools like ChatGPT, Copilot and Gemini.",
+    "overview": "Your staff are already pasting work into AI tools, approved or not. We find which AI tools are in use and set clear rules on what data can go where. Then we add technical controls so the productivity gain does not come with a data leak.",
     "tags": [
       "Shadow AI",
       "Data controls",
       "Usage policy"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Shadow AI discovery across browsers, SaaS and network traffic",
+      "Risk review of each AI tool in use: data retention, training on inputs, access",
+      "AI acceptable-use policy written for your business",
+      "Data loss prevention rules for AI tools",
+      "Secure configuration of approved tools, such as Microsoft 365 Copilot permissions"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "AI usage inventory",
+      "Approved-tool list with a risk rating for each",
+      "AI usage policy",
+      "DLP and configuration changes, plus a short staff briefing"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Any company where staff use AI tools at work.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Should we just block AI tools?",
+        "a": "Blocking usually pushes use onto personal phones and laptops. Approving safe tools with controls works better."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Can Copilot expose files people should not see?",
+        "a": "It can surface anything a user already has access to. We review permissions so each person only sees what they should."
       }
     ],
     "related": [
       "runtime-ai-guardrails-anomaly-detection",
-      "agentic-privilege-identity-management",
-      "ai-stack-security-assessment",
-      "build-your-own-ai-agent"
+      "cyber-awareness-coaching",
+      "identity-access-management-iam"
     ],
-    "metaDescription": "Discover shadow AI and AI-enabled SaaS across your business, control what data reaches them, and set usage policies people follow."
+    "metaDescription": "Enterprise AI security: shadow AI discovery, AI usage policy, DLP and secure configuration of ChatGPT, Copilot and Gemini."
   },
   "agentic-privilege-identity-management": {
     "slug": "agentic-privilege-identity-management",
@@ -796,44 +796,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Agentic Privilege & Identity Management",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Least-privilege identities for AI agents: scoped tool permissions, secure credentials, human approval for risky actions and full audit trails.",
-    "overview": "Least-privilege identities for AI agents: scoped tool permissions, secure credentials, human approval for risky actions and full audit trails. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Give AI agents only the access they need, and record everything they do.",
+    "summary": "Least-privilege access, human approvals and full audit trails for AI agents and the tools they use.",
+    "overview": "AI agents act with real credentials: they read email, query databases and call APIs. We treat each agent as an identity. We scope its permissions tightly, require human approval for risky actions, and log every action it takes.",
     "tags": [
       "Least privilege",
       "Approvals",
       "Audit trail"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Inventory of agents, their tools and the credentials they use",
+      "A separate identity and short-lived credentials for each agent",
+      "Least-privilege permissions for tools and data",
+      "Human approval for high-impact actions such as payments, deletions or external emails",
+      "Audit trail of agent decisions and tool calls"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Agent access map",
+      "Permission model and policies",
+      "Approval workflows",
+      "Audit logging configuration"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Teams deploying agents that connect to business systems through MCP servers, plugins or API integrations.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Does this work with MCP?",
+        "a": "Yes. We scope each MCP server\u2019s tools and credentials per agent."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Will approvals slow our agents down?",
+        "a": "Only high-impact actions need approval. Routine, low-risk actions run without waiting."
       }
     ],
     "related": [
       "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
-      "ai-stack-security-assessment",
+      "identity-access-management-iam",
       "build-your-own-ai-agent"
     ],
-    "metaDescription": "Least-privilege identities for AI agents: scoped tool permissions, secure credentials, human approval for risky actions and full audit trails."
+    "metaDescription": "Agentic AI access control: per-agent identities, least privilege, human approvals and audit trails for AI agents and MCP tools."
   },
   "ai-stack-security-assessment": {
     "slug": "ai-stack-security-assessment",
@@ -848,44 +848,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "AI Stack Security Assessment",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "An end-to-end review of your models, data pipelines, vector stores, APIs and tool integrations, with a prioritised fix plan.",
-    "overview": "An end-to-end review of your models, data pipelines, vector stores, APIs and tool integrations, with a prioritised fix plan. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "A full security review of your AI, from data to deployment.",
+    "summary": "A review of the models, data pipelines and integrations across your AI stack.",
+    "overview": "An AI system is more than a model. Training data, vector databases, pipelines, APIs and third-party plugins all add risk. We review the whole stack, map where data flows and who can touch it, and give you a prioritised plan to close the gaps.",
     "tags": [
       "Models",
       "Pipelines",
       "Integrations"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Architecture and data-flow review of your AI systems",
+      "Model and package supply chain: open-source models, libraries, model files",
+      "Data pipelines, vector databases and RAG sources",
+      "Integrations, API keys and third-party plugins",
+      "Mapping to frameworks such as the OWASP Top 10 for LLM Applications, NIST AI RMF and ISO/IEC 42001"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "AI risk register",
+      "Architecture diagram with risk hotspots marked",
+      "Prioritised remediation roadmap",
+      "Executive briefing"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Organisations with several AI projects, teams before a major launch, and anyone who needs to show customers or a board that their AI is under control.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "How is this different from the AI & LLM Security Assessment?",
+        "a": "This reviews the design and configuration of the whole stack. The Red Team assessment actively attacks your running apps. Many clients do both."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Do you need copies of our training data?",
+        "a": "No. We work from documentation, architecture and read-only access."
       }
     ],
     "related": [
+      "ai-llm-security-assessments",
       "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
-      "agentic-privilege-identity-management",
-      "build-your-own-ai-agent"
+      "self-hosted-llm-deployment"
     ],
-    "metaDescription": "An end-to-end review of your models, data pipelines, vector stores, APIs and tool integrations, with a prioritised fix plan."
+    "metaDescription": "AI stack security assessment: models, data pipelines, vector databases and integrations reviewed against OWASP LLM Top 10 and NIST AI RMF."
   },
   "build-your-own-ai-agent": {
     "slug": "build-your-own-ai-agent",
@@ -900,44 +900,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Build Your Own AI Agent",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Custom AI agents designed around your workflows, with safe tool access, human-in-the-loop steps and guardrails built in.",
-    "overview": "Custom AI agents designed around your workflows, with safe tool access, human-in-the-loop steps and guardrails built in. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Custom AI agents that do real work, with guardrails built in.",
+    "summary": "Custom agents and workflows designed around your processes and secured from day one.",
+    "overview": "We design and build AI agents that take on specific work: triaging tickets, drafting reports, researching, updating systems. Every agent ships with scoped permissions, approvals for risky actions and logging. Our team also attacks AI agents, so we build them knowing how they break.",
     "tags": [
       "Custom agents",
       "Workflows",
       "Guardrails"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Use-case workshop to pick tasks with clear value",
+      "Agent design: tools, data sources, decision points and human checkpoints",
+      "Build and integration with your systems through APIs, databases, SaaS or MCP",
+      "Guardrails, scoped credentials and audit logging",
+      "Testing against prompt injection and misuse before launch"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Working agent in your environment",
+      "Documentation and runbook",
+      "Security test results",
+      "Handover training for your team"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Teams with repetitive, rules-heavy work in support, operations, finance or security operations.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Which AI model will you use?",
+        "a": "We choose by task, cost and your data rules. It can be a hosted model or a self-hosted one."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Who owns the agent and its code?",
+        "a": "You do. Upon final payment, full ownership of the custom agent code and workflows transfers to you."
       }
     ],
     "related": [
-      "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
+      "ai-powered-automation",
       "agentic-privilege-identity-management",
-      "ai-stack-security-assessment"
+      "self-hosted-llm-deployment"
     ],
-    "metaDescription": "Custom AI agents designed around your workflows, with safe tool access, human-in-the-loop steps and guardrails built in."
+    "metaDescription": "Custom AI agent development: agents built around your workflows, with scoped permissions, approvals, logging and security testing."
   },
   "self-hosted-llm-deployment": {
     "slug": "self-hosted-llm-deployment",
@@ -952,44 +952,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Self-Hosted LLM Deployment",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Deploy open-weight language models on your own servers or private cloud, so sensitive data never leaves your control.",
-    "overview": "Deploy open-weight language models on your own servers or private cloud, so sensitive data never leaves your control. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Private AI that keeps your data inside your walls.",
+    "summary": "Open-weight LLMs deployed on-premise or in your private cloud, so you keep full control of your data.",
+    "overview": "Some data cannot go to a public AI service. We deploy open-weight models on your hardware or private cloud, sized to your workload. Your teams get a chat interface or API with access control and logging.",
     "tags": [
       "On-premise",
       "Private cloud",
       "Data privacy"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Model selection by task, language, quality and hardware budget",
+      "Server and GPU sizing, then deployment on-premise or in a private cloud",
+      "Serving stack with an OpenAI-compatible API",
+      "Access control, single sign-on, usage logging and rate limits",
+      "Optional search over your internal documents (RAG)"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Running LLM service",
+      "Admin and user documentation",
+      "Security configuration evidence",
+      "Performance results on your own sample tasks"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Regulated industries, companies with sensitive IP, and anyone with data residency requirements.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Is a self-hosted model as good as the big public ones?",
+        "a": "Often good enough for focused tasks. We test candidate models on your real tasks before you commit to hardware."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "What hardware do we need?",
+        "a": "It depends on model size and number of users. We size it during scoping."
       }
     ],
     "related": [
-      "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
-      "agentic-privilege-identity-management",
+      "build-your-own-ai-agent",
+      "custom-ai-enabled-applications",
       "ai-stack-security-assessment"
     ],
-    "metaDescription": "Deploy open-weight language models on your own servers or private cloud, so sensitive data never leaves your control."
+    "metaDescription": "Self-hosted LLM deployment on-premise or in private cloud: model selection, GPU sizing, secure API, SSO and logging."
   },
   "custom-ai-enabled-applications": {
     "slug": "custom-ai-enabled-applications",
@@ -1004,44 +1004,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "Custom AI-Enabled Applications",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "AI-powered applications built for your exact use case, from internal assistants to customer-facing features.",
-    "overview": "AI-powered applications built for your exact use case, from internal assistants to customer-facing features. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "AI features built around a real use case, not a demo.",
+    "summary": "Internal tools and customer-facing apps with AI built in, each scoped to a clear use case.",
+    "overview": "We build applications where AI solves a specific problem: searching your documents, summarising long reports, drafting replies, pulling data out of forms. We start from the use case and the data, then design the app with security and privacy built in.",
     "tags": [
       "Internal tools",
       "Customer apps",
       "Use-case led"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Use-case discovery and success criteria",
+      "User experience and application design",
+      "Development of web apps, internal tools, or AI features inside your existing product",
+      "Secure data handling, authentication and access control",
+      "Testing for accuracy, misuse and security before launch"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Deployed application",
+      "Source code and documentation",
+      "Security test report",
+      "Handover and support plan"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Businesses with a clear problem to solve, and product teams adding AI features.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "How do projects usually start?",
+        "a": "With a small first version you can try on real work, then we extend it."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "Will our data be used to train AI models?",
+        "a": "We configure providers to exclude your data from training where they allow it, or use a self-hosted model."
       }
     ],
     "related": [
-      "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
-      "agentic-privilege-identity-management",
-      "ai-stack-security-assessment"
+      "self-hosted-llm-deployment",
+      "ai-powered-automation",
+      "ai-llm-security-assessments"
     ],
-    "metaDescription": "AI-powered applications built for your exact use case, from internal assistants to customer-facing features."
+    "metaDescription": "Custom AI-enabled applications: internal tools and customer apps with AI features, built with security and privacy from the start."
   },
   "ai-powered-automation": {
     "slug": "ai-powered-automation",
@@ -1056,44 +1056,44 @@ window.TD_SERVICES = {
       "line": "rgba(232,121,249,0.40)"
     },
     "title": "AI-Powered Automation",
-    "tagline": "AI Security \u00b7 AI Security & Agentic",
-    "summary": "Automate repetitive work with AI, tailored to your processes, with monitoring and oversight from the start.",
-    "overview": "Automate repetitive work with AI, tailored to your processes, with monitoring and oversight from the start. Our AI Security specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Automate the busywork, and keep people in charge.",
+    "summary": "AI-driven process automation and integrations, with human oversight where it matters.",
+    "overview": "Many processes are a mix of reading, deciding and updating systems. We automate them with AI and workflow tools, connect your apps, and add human review at the steps where a mistake would be costly.",
     "tags": [
       "Process automation",
       "Integrations",
       "Oversight"
     ],
     "includes": [
-      "Threat modeling for prompts, RAG pipelines, tools, and agent actions",
-      "Guardrail design against prompt injection, data leakage, and abuse",
-      "Least-privilege identity and permission scoping for AI agents",
-      "Production-ready architecture and deployment hardening"
+      "Process mapping to find automation candidates and their value",
+      "Workflow build with integrations: email, CRM, ticketing, spreadsheets, APIs",
+      "AI steps for sorting, data extraction, summarising and drafting",
+      "Human approval steps and exception handling",
+      "Monitoring, logging and error alerts"
     ],
     "deliverables": [
-      "AI risk & architecture blueprint tailored to your models and data",
-      "Implemented guardrails, policies, or self-hosted deployment configs",
-      "Red-team test results covering jailbreaks and tool-call misuse",
-      "Runbook and handover session for your engineering team"
+      "Running automations",
+      "Process documentation",
+      "Run log or dashboard",
+      "Handover to your team"
     ],
-    "idealFor": "Product teams, startups, and enterprises deploying LLMs, RAG copilots, or autonomous AI agents.",
+    "idealFor": "Operations, finance, HR and support teams with high-volume, repetitive tasks.",
     "faq": [
       {
-        "q": "Do you support both cloud APIs and self-hosted open-weight models?",
-        "a": "Yes. We work with OpenAI, Anthropic, Gemini, and self-hosted stacks like vLLM and Ollama."
+        "q": "Which automation tools do you use?",
+        "a": "The platforms you already have, or we recommend one, such as n8n, Power Automate, Zapier or custom code."
       },
       {
-        "q": "Can you help us build an AI workflow safely from scratch?",
-        "a": "Yes\u2014our AI Engineering services pair architecture, guardrails, and implementation from day one."
+        "q": "What if the AI gets something wrong?",
+        "a": "Low-confidence results go to a person, and high-impact steps always need approval."
       }
     ],
     "related": [
-      "runtime-ai-guardrails-anomaly-detection",
-      "enterprise-ai-saas-security",
-      "agentic-privilege-identity-management",
-      "ai-stack-security-assessment"
+      "build-your-own-ai-agent",
+      "custom-ai-enabled-applications",
+      "agentic-privilege-identity-management"
     ],
-    "metaDescription": "Automate repetitive work with AI, tailored to your processes, with monitoring and oversight from the start."
+    "metaDescription": "AI-powered process automation: workflows and integrations with AI steps, human approvals and monitoring."
   },
   "security-architecture-design": {
     "slug": "security-architecture-design",
@@ -1108,44 +1108,44 @@ window.TD_SERVICES = {
       "line": "rgba(74,222,128,0.40)"
     },
     "title": "Security Architecture Design",
-    "tagline": "Infrastructure \u00b7 Secure Infrastructure",
-    "summary": "Zero-trust aligned reference architectures, threat models and control maps for your environment.",
-    "overview": "Zero-trust aligned reference architectures, threat models and control maps for your environment. Our Infrastructure specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Security planned in from the first diagram.",
+    "summary": "Zero-trust-aligned reference architectures, threat models and control maps.",
+    "overview": "Adding security after a build is expensive. We design your target architecture with it built in: where trust boundaries sit, which controls protect each zone, and how identity, network and data protection fit together. You get one blueprint that engineers and auditors can both work from.",
     "tags": [
       "Zero trust",
       "Threat modelling",
       "Control mapping"
     ],
     "includes": [
-      "Architecture, topology, and segmentation review or greenfield design",
-      "Firewall rule auditing, zero-trust boundaries, and VPN/remote access",
-      "Server, OS, and service hardening with least-privilege access",
-      "Backup, resilience, and recovery validation"
+      "Current-state review and business requirements",
+      "Threat modelling of key systems and data flows",
+      "Zero-trust-aligned reference architecture",
+      "Control mapping to frameworks such as ISO 27001, NIST CSF or CIS Controls",
+      "Vendor-neutral technology recommendations"
     ],
     "deliverables": [
-      "Clean network & infrastructure architecture diagrams",
-      "Hardened firewall, router, and server configuration baselines",
-      "Documented operational runbooks for your IT team",
-      "Post-implementation verification and handover"
+      "Current and target architecture diagrams",
+      "Threat model",
+      "Control map",
+      "Phased implementation roadmap"
     ],
-    "idealFor": "Businesses building new offices, migrating datacenters, or cleaning up years of ad-hoc network and server rules.",
+    "idealFor": "New builds, cloud migrations, mergers and fast-scaling companies.",
     "faq": [
       {
-        "q": "Can you work alongside our existing IT team?",
-        "a": "Yes. We collaborate directly with your internal IT or DevOps engineers and hand over clean documentation."
+        "q": "Is zero trust a product we have to buy?",
+        "a": "No. It is a design approach, and we apply it using the tools you already have where possible."
       },
       {
-        "q": "Do you support on-premise, hybrid, and cloud setups?",
-        "a": "Yes, across Linux/Windows servers, major firewalls, and AWS/GCP/Azure."
+        "q": "Do you also implement the design?",
+        "a": "Yes, through our Build & Manage services, or we hand it to your team with full documentation."
       }
     ],
     "related": [
       "network-design",
-      "datacentre-design",
-      "firewall-configuration",
-      "server-administration"
+      "cloud-security",
+      "identity-access-management-iam"
     ],
-    "metaDescription": "Zero-trust aligned reference architectures, threat models and control maps for your environment."
+    "metaDescription": "Security architecture design: zero-trust reference architectures, threat models and control maps aligned to ISO 27001 and NIST CSF."
   },
   "network-design": {
     "slug": "network-design",
@@ -1160,44 +1160,44 @@ window.TD_SERVICES = {
       "line": "rgba(74,222,128,0.40)"
     },
     "title": "Network Design",
-    "tagline": "Infrastructure \u00b7 Secure Infrastructure",
-    "summary": "Resilient, segmented LAN, WAN and SD-WAN designs with security zones, redundancy and management networks built in.",
-    "overview": "Resilient, segmented LAN, WAN and SD-WAN designs with security zones, redundancy and management networks built in. Our Infrastructure specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Networks built in zones, not one flat floor.",
+    "summary": "Segmented LAN, WAN and SD-WAN designs with security zones, redundancy and management networks.",
+    "overview": "Good network design stops one compromised device from reaching everything, and keeps the business running when a link fails. We design LAN, WAN and SD-WAN with security zones, redundancy and a separate management network from the start.",
     "tags": [
       "Segmentation",
       "LAN / WAN",
       "SD-WAN"
     ],
     "includes": [
-      "Architecture, topology, and segmentation review or greenfield design",
-      "Firewall rule auditing, zero-trust boundaries, and VPN/remote access",
-      "Server, OS, and service hardening with least-privilege access",
-      "Backup, resilience, and recovery validation"
+      "Requirements: sites, users, applications and growth",
+      "LAN design with VLANs and security zones",
+      "WAN and SD-WAN design for branch and cloud connectivity",
+      "Redundancy and failover design",
+      "Out-of-band management network and IP addressing plan"
     ],
     "deliverables": [
-      "Clean network & infrastructure architecture diagrams",
-      "Hardened firewall, router, and server configuration baselines",
-      "Documented operational runbooks for your IT team",
-      "Post-implementation verification and handover"
+      "High-level and low-level design documents",
+      "Network diagrams",
+      "IP and VLAN plan",
+      "Bill of materials for your chosen vendor"
     ],
-    "idealFor": "Businesses building new offices, migrating datacenters, or cleaning up years of ad-hoc network and server rules.",
+    "idealFor": "New offices, expansions, network refreshes and multi-site businesses.",
     "faq": [
       {
-        "q": "Can you work alongside our existing IT team?",
-        "a": "Yes. We collaborate directly with your internal IT or DevOps engineers and hand over clean documentation."
+        "q": "Do you sell hardware?",
+        "a": "No. We are vendor-neutral and recommend what fits your needs and budget."
       },
       {
-        "q": "Do you support on-premise, hybrid, and cloud setups?",
-        "a": "Yes, across Linux/Windows servers, major firewalls, and AWS/GCP/Azure."
+        "q": "Can you design around our existing equipment?",
+        "a": "Yes. We reuse what is sound and flag what needs replacing."
       }
     ],
     "related": [
-      "security-architecture-design",
-      "datacentre-design",
+      "network-security",
       "firewall-configuration",
-      "server-administration"
+      "datacentre-design"
     ],
-    "metaDescription": "Resilient, segmented LAN, WAN and SD-WAN designs with security zones, redundancy and management networks built in."
+    "metaDescription": "Secure network design for LAN, WAN and SD-WAN: segmentation, security zones, redundancy and out-of-band management."
   },
   "datacentre-design": {
     "slug": "datacentre-design",
@@ -1212,44 +1212,44 @@ window.TD_SERVICES = {
       "line": "rgba(74,222,128,0.40)"
     },
     "title": "Datacentre Design",
-    "tagline": "Infrastructure \u00b7 Secure Infrastructure",
+    "tagline": "Physical and logical security for the room your business runs on.",
     "summary": "Rack, power and cooling-aware layouts with physical security, redundancy and isolated out-of-band management.",
-    "overview": "Rack, power and cooling-aware layouts with physical security, redundancy and isolated out-of-band management. Our Infrastructure specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "overview": "In a server room or a full datacentre, layout and physical controls matter as much as firewalls. We design rack layouts, power and cooling, physical access control and isolated management networks. Redundancy is matched to how much downtime you can afford.",
     "tags": [
       "Physical security",
       "Redundancy",
       "OOB management"
     ],
     "includes": [
-      "Architecture, topology, and segmentation review or greenfield design",
-      "Firewall rule auditing, zero-trust boundaries, and VPN/remote access",
-      "Server, OS, and service hardening with least-privilege access",
-      "Backup, resilience, and recovery validation"
+      "Requirements and capacity planning",
+      "Rack layout, cabling standards and labelling",
+      "Power and cooling design with redundancy",
+      "Physical security: access control, CCTV and zoning",
+      "Isolated out-of-band management design"
     ],
     "deliverables": [
-      "Clean network & infrastructure architecture diagrams",
-      "Hardened firewall, router, and server configuration baselines",
-      "Documented operational runbooks for your IT team",
-      "Post-implementation verification and handover"
+      "Layout drawings",
+      "Power and cooling plan",
+      "Physical security plan",
+      "Build and acceptance checklist"
     ],
-    "idealFor": "Businesses building new offices, migrating datacenters, or cleaning up years of ad-hoc network and server rules.",
+    "idealFor": "New server rooms, relocations, consolidations and colocation fit-outs.",
     "faq": [
       {
-        "q": "Can you work alongside our existing IT team?",
-        "a": "Yes. We collaborate directly with your internal IT or DevOps engineers and hand over clean documentation."
+        "q": "We only have a small server room. Is this for us?",
+        "a": "Yes. The design is scoped to the size of the room."
       },
       {
-        "q": "Do you support on-premise, hybrid, and cloud setups?",
-        "a": "Yes, across Linux/Windows servers, major firewalls, and AWS/GCP/Azure."
+        "q": "Do you work with our electrical and civil contractors?",
+        "a": "Yes. We write the specifications and review their work against them."
       }
     ],
     "related": [
-      "security-architecture-design",
       "network-design",
-      "firewall-configuration",
+      "security-architecture-design",
       "server-administration"
     ],
-    "metaDescription": "Rack, power and cooling-aware layouts with physical security, redundancy and isolated out-of-band management."
+    "metaDescription": "Secure datacentre and server room design: rack layout, power and cooling, physical security, redundancy and out-of-band management."
   },
   "firewall-configuration": {
     "slug": "firewall-configuration",
@@ -1264,44 +1264,44 @@ window.TD_SERVICES = {
       "line": "rgba(74,222,128,0.40)"
     },
     "title": "Firewall Configuration",
-    "tagline": "Infrastructure \u00b7 Secure Infrastructure",
-    "summary": "Policy design, rule-base clean-up and reviews for next-generation firewalls, with change control that keeps it clean.",
-    "overview": "Policy design, rule-base clean-up and reviews for next-generation firewalls, with change control that keeps it clean. Our Infrastructure specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Every rule has a reason, and nothing is open by accident.",
+    "summary": "Policy design, rule-base clean-up and reviews for next-generation firewalls, with change control.",
+    "overview": "Firewall rule bases grow for years until nobody knows why half the rules exist. We design clean policies, remove unused and risky rules, and set up change control so the rule base stays tidy.",
     "tags": [
       "NGFW",
       "Rule review",
       "Change control"
     ],
     "includes": [
-      "Architecture, topology, and segmentation review or greenfield design",
-      "Firewall rule auditing, zero-trust boundaries, and VPN/remote access",
-      "Server, OS, and service hardening with least-privilege access",
-      "Backup, resilience, and recovery validation"
+      "Rule-base review: unused, shadowed, over-permissive and any-any rules",
+      "Policy design by zone and application",
+      "Next-generation features: application control, IPS, URL filtering, and TLS inspection where appropriate",
+      "VPN and remote access configuration",
+      "Change-control process and rule documentation"
     ],
     "deliverables": [
-      "Clean network & infrastructure architecture diagrams",
-      "Hardened firewall, router, and server configuration baselines",
-      "Documented operational runbooks for your IT team",
-      "Post-implementation verification and handover"
+      "Rule review report",
+      "Staged clean-up change plan",
+      "Updated configuration with documentation",
+      "Optional periodic rule review"
     ],
-    "idealFor": "Businesses building new offices, migrating datacenters, or cleaning up years of ad-hoc network and server rules.",
+    "idealFor": "Old rule bases, upcoming audits, and migrations between firewall vendors.",
     "faq": [
       {
-        "q": "Can you work alongside our existing IT team?",
-        "a": "Yes. We collaborate directly with your internal IT or DevOps engineers and hand over clean documentation."
+        "q": "Which firewalls do you work with?",
+        "a": "We are vendor-neutral and support major next-generation firewalls including Palo Alto Networks, Fortinet, Check Point, Cisco, and pfSense/OPNsense."
       },
       {
-        "q": "Do you support on-premise, hybrid, and cloud setups?",
-        "a": "Yes, across Linux/Windows servers, major firewalls, and AWS/GCP/Azure."
+        "q": "Will the clean-up break anything?",
+        "a": "We confirm from logs that a rule is unused before removing it, work in stages, and keep a rollback plan."
       }
     ],
     "related": [
-      "security-architecture-design",
+      "network-security",
       "network-design",
-      "datacentre-design",
-      "server-administration"
+      "network-penetration-testing-internal-external"
     ],
-    "metaDescription": "Policy design, rule-base clean-up and reviews for next-generation firewalls, with change control that keeps it clean."
+    "metaDescription": "Firewall configuration and rule-base clean-up for next-generation firewalls: policy design, reviews, VPN and change control."
   },
   "server-administration": {
     "slug": "server-administration",
@@ -1316,9 +1316,9 @@ window.TD_SERVICES = {
       "line": "rgba(74,222,128,0.40)"
     },
     "title": "Server Administration",
-    "tagline": "Infrastructure \u00b7 Secure Infrastructure",
-    "summary": "Windows and Linux server builds, patching, monitoring and backups, managed to a hardened baseline.",
-    "overview": "Windows and Linux server builds, patching, monitoring and backups, managed to a hardened baseline. Our Infrastructure specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Servers that are patched, backed up and hardened, every month.",
+    "summary": "Windows and Linux builds, patching, monitoring and backups, managed to a hardened baseline.",
+    "overview": "Unpatched, unmonitored servers are one of the most common ways in. We build and run your Windows and Linux servers to a hardened baseline. We keep them patched, watch them, and make sure backups actually restore.",
     "tags": [
       "Windows",
       "Linux",
@@ -1326,35 +1326,35 @@ window.TD_SERVICES = {
       "Backups"
     ],
     "includes": [
-      "Architecture, topology, and segmentation review or greenfield design",
-      "Firewall rule auditing, zero-trust boundaries, and VPN/remote access",
-      "Server, OS, and service hardening with least-privilege access",
-      "Backup, resilience, and recovery validation"
+      "Server builds from hardened templates",
+      "Monthly patching with testing and rollback",
+      "Health and security monitoring with alerts",
+      "Backup setup and regular restore tests",
+      "Account, access and log management"
     ],
     "deliverables": [
-      "Clean network & infrastructure architecture diagrams",
-      "Hardened firewall, router, and server configuration baselines",
-      "Documented operational runbooks for your IT team",
-      "Post-implementation verification and handover"
+      "Server inventory and baseline documentation",
+      "Monthly patch and health report",
+      "Restore test results",
+      "Runbooks for common tasks"
     ],
-    "idealFor": "Businesses building new offices, migrating datacenters, or cleaning up years of ad-hoc network and server rules.",
+    "idealFor": "Small and mid-sized businesses without a sysadmin, and teams that want to hand off routine operations.",
     "faq": [
       {
-        "q": "Can you work alongside our existing IT team?",
-        "a": "Yes. We collaborate directly with your internal IT or DevOps engineers and hand over clean documentation."
+        "q": "One-off or ongoing?",
+        "a": "Either: a one-off build or clean-up, or ongoing monthly management."
       },
       {
-        "q": "Do you support on-premise, hybrid, and cloud setups?",
-        "a": "Yes, across Linux/Windows servers, major firewalls, and AWS/GCP/Azure."
+        "q": "Can you manage servers remotely?",
+        "a": "Yes, through secure remote access that you control and can revoke."
       }
     ],
     "related": [
-      "security-architecture-design",
-      "network-design",
-      "datacentre-design",
+      "infrastructure-endpoint-cloud-hardening",
+      "vulnerability-exposure-management",
       "firewall-configuration"
     ],
-    "metaDescription": "Windows and Linux server builds, patching, monitoring and backups, managed to a hardened baseline."
+    "metaDescription": "Managed Windows and Linux server administration: hardened builds, monthly patching, monitoring and tested backups."
   },
   "shield-home": {
     "slug": "shield-home",
