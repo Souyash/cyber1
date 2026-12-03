@@ -1369,40 +1369,44 @@ window.TD_SERVICES = {
       "line": "rgba(45,212,191,0.40)"
     },
     "title": "Shield Home",
-    "tagline": "Shield \u00b7 Personal & Small Office Security",
-    "summary": "A safe home network and protected devices for everyone in the house.",
-    "overview": "A safe home network and protected devices for everyone in the house. Our Shield specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "A safe home network and protected devices for everyone in the house.",
+    "summary": "Router, Wi-Fi and every family device secured by a specialist, with parental and privacy settings set up properly.",
+    "overview": "Most homes run on a router nobody has touched since it was installed, shared passwords, and children\u2019s devices with no protection. A TrapsDetect specialist secures your home network and every device on it, on-site or remotely. We also show your family the few habits that matter most.",
     "tags": [],
     "includes": [
-      "Device hardening across laptops, phones, and home or office routers",
-      "Account lockdown with MFA, password managers, and recovery checks",
-      "Privacy, impersonation, and exposure cleanup",
-      "Calm, confidential 1-on-1 guidance with zero jargon"
+      "Router lockdown: new admin password, firmware update, strong Wi-Fi encryption, remote admin turned off",
+      "Separate Wi-Fi for guests and smart devices such as TVs and cameras",
+      "Safe DNS to block known malicious and adult sites",
+      "Antivirus and anti-malware installed and checked on laptops and phones",
+      "Device hardening: updates, screen locks, encryption and backups",
+      "Parental controls and privacy settings on children\u2019s devices and apps"
     ],
     "deliverables": [
-      "Hardened devices and locked-down primary accounts",
-      "Personal or small-office security checklist tailored to you",
-      "Ongoing monitoring or incident support options",
-      "Direct WhatsApp & phone escalation when something looks suspicious"
+      "Home security check-up report",
+      "List of every device secured",
+      "Simple family safety guide"
     ],
-    "idealFor": "Families, founders, executives, creators, and small offices who want enterprise-grade protection sized for real life.",
+    "idealFor": "Families, people working from home, and anyone setting up devices for elderly parents.",
     "faq": [
       {
-        "q": "Is everything kept strictly confidential?",
-        "a": "Yes. All Shield engagements are private, discreet, and handled directly by senior specialists."
+        "q": "On-site or remote?",
+        "a": "Both. Most setup can be done remotely; on-site visits are available across major Indian cities."
       },
       {
-        "q": "Do I need to be technical to use Shield?",
-        "a": "Not at all. We handle the setup and explain everything in plain language."
+        "q": "How many devices are covered?",
+        "a": "Up to 10 devices are included by default; more can be added as needed."
+      },
+      {
+        "q": "Will you see my photos or messages?",
+        "a": "No. We change settings only and do not open personal files, messages or photos."
       }
     ],
     "related": [
       "shield-office",
-      "shield-executive",
-      "shield-creator",
-      "spyware-breach-remediation"
+      "spyware-breach-remediation",
+      "cyber-awareness-coaching"
     ],
-    "metaDescription": "A safe home network and protected devices for everyone in the house."
+    "metaDescription": "Home cybersecurity: router and Wi-Fi lockdown, antivirus, device hardening and parental controls, set up by a specialist."
   },
   "shield-office": {
     "slug": "shield-office",
@@ -1417,40 +1421,40 @@ window.TD_SERVICES = {
       "line": "rgba(45,212,191,0.40)"
     },
     "title": "Shield Office",
-    "tagline": "Shield \u00b7 Personal & Small Office Security",
-    "summary": "Security for small teams that don\u2019t have an IT department.",
-    "overview": "Security for small teams that don\u2019t have an IT department. Our Shield specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Security for small teams that don\u2019t have an IT department.",
+    "summary": "Secure office router and Wi-Fi, protected staff devices, and a scam-awareness session for your team.",
+    "overview": "Small offices are attacked for the same reasons big companies are: money, data and access. The difference is that nobody is there to stop it. Shield Office sets up the basics properly: a secure network, protected staff devices, and training so your team spots scams.",
     "tags": [],
     "includes": [
-      "Device hardening across laptops, phones, and home or office routers",
-      "Account lockdown with MFA, password managers, and recovery checks",
-      "Privacy, impersonation, and exposure cleanup",
-      "Calm, confidential 1-on-1 guidance with zero jargon"
+      "Office router, firewall and Wi-Fi security, with separate staff and guest networks",
+      "Device hardening and setup for staff laptops and phones",
+      "Antivirus and anti-malware on every device",
+      "Email account protection with multi-factor sign-in",
+      "Staff awareness session from TrapsDetect Academy"
     ],
     "deliverables": [
-      "Hardened devices and locked-down primary accounts",
-      "Personal or small-office security checklist tailored to you",
-      "Ongoing monitoring or incident support options",
-      "Direct WhatsApp & phone escalation when something looks suspicious"
+      "Office security report",
+      "Device inventory",
+      "Staff session and checklist",
+      "Recommended next steps as you grow"
     ],
-    "idealFor": "Families, founders, executives, creators, and small offices who want enterprise-grade protection sized for real life.",
+    "idealFor": "Small offices, clinics, accounting and law practices, retail stores and studios.",
     "faq": [
       {
-        "q": "Is everything kept strictly confidential?",
-        "a": "Yes. All Shield engagements are private, discreet, and handled directly by senior specialists."
+        "q": "Do we need to buy new equipment?",
+        "a": "Usually not. We secure what you have and only suggest replacing devices that no longer get security updates."
       },
       {
-        "q": "Do I need to be technical to use Shield?",
-        "a": "Not at all. We handle the setup and explain everything in plain language."
+        "q": "Is there ongoing support?",
+        "a": "Yes\u2014you can add an optional monthly check-in and priority helpdesk."
       }
     ],
     "related": [
       "shield-home",
-      "shield-executive",
-      "shield-creator",
-      "spyware-breach-remediation"
+      "phishing-awareness-training",
+      "network-security"
     ],
-    "metaDescription": "Security for small teams that don\u2019t have an IT department."
+    "metaDescription": "Small office cybersecurity: secure router and Wi-Fi, protected staff devices, antivirus and staff scam-awareness training."
   },
   "shield-executive": {
     "slug": "shield-executive",
@@ -1465,40 +1469,41 @@ window.TD_SERVICES = {
       "line": "rgba(45,212,191,0.40)"
     },
     "title": "Shield Executive",
-    "tagline": "Shield \u00b7 Personal & Small Office Security",
-    "summary": "Discreet protection for the people attackers most want to impersonate.",
-    "overview": "Discreet protection for the people attackers most want to impersonate. Our Shield specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Discreet protection for the people attackers most want to impersonate.",
+    "summary": "Reduced public exposure, hardened personal devices, identity monitoring and priority response for leaders.",
+    "overview": "Executives, founders and public figures are targeted personally: fake messages in their name, targeted phishing, leaked personal details. Shield Executive reduces what attackers can find about you and hardens your personal devices and accounts. You also get a priority line when something goes wrong.",
     "tags": [],
     "includes": [
-      "Device hardening across laptops, phones, and home or office routers",
-      "Account lockdown with MFA, password managers, and recovery checks",
-      "Privacy, impersonation, and exposure cleanup",
-      "Calm, confidential 1-on-1 guidance with zero jargon"
+      "Review of your public exposure: personal details, family and travel information online",
+      "Personal device hardening for phones, laptops and tablets",
+      "Account security for email, banking, social and messaging: multi-factor sign-in, passkeys, recovery options",
+      "Identity theft and dark web monitoring for your emails, phone numbers and personal data",
+      "Impersonation monitoring and takedown support",
+      "Priority breach response"
     ],
     "deliverables": [
-      "Hardened devices and locked-down primary accounts",
-      "Personal or small-office security checklist tailored to you",
-      "Ongoing monitoring or incident support options",
-      "Direct WhatsApp & phone escalation when something looks suspicious"
+      "Confidential exposure report",
+      "Secured devices and accounts",
+      "Monitoring alerts when your data appears in a leak",
+      "A named contact for priority response"
     ],
-    "idealFor": "Families, founders, executives, creators, and small offices who want enterprise-grade protection sized for real life.",
+    "idealFor": "CXOs, founders, board members, public figures, and their families.",
     "faq": [
       {
-        "q": "Is everything kept strictly confidential?",
-        "a": "Yes. All Shield engagements are private, discreet, and handled directly by senior specialists."
+        "q": "How is confidentiality handled?",
+        "a": "We can work under NDA, and access is limited to the specialists on your engagement."
       },
       {
-        "q": "Do I need to be technical to use Shield?",
-        "a": "Not at all. We handle the setup and explain everything in plain language."
+        "q": "Can my family be covered?",
+        "a": "Yes. Spouses and children can be added to the plan."
       }
     ],
     "related": [
-      "shield-home",
-      "shield-office",
       "shield-creator",
-      "spyware-breach-remediation"
+      "spyware-breach-remediation",
+      "identity-access-management-iam"
     ],
-    "metaDescription": "Discreet protection for the people attackers most want to impersonate."
+    "metaDescription": "Executive cybersecurity: reduce public exposure, harden personal devices, monitor identity leaks and get priority breach response."
   },
   "shield-creator": {
     "slug": "shield-creator",
@@ -1513,40 +1518,41 @@ window.TD_SERVICES = {
       "line": "rgba(45,212,191,0.40)"
     },
     "title": "Shield Creator",
-    "tagline": "Shield \u00b7 Personal & Small Office Security",
-    "summary": "Keep your channels, audience and income safe from takeover and impersonation.",
-    "overview": "Keep your channels, audience and income safe from takeover and impersonation. Our Shield specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Keep your channels, audience and income safe from takeover and impersonation.",
+    "summary": "Locked-down creator accounts, leak and impersonation monitoring, and safety coaching for you and your team.",
+    "overview": "For a creator, the account is the business. Fake sponsorship emails, SIM swaps and session-stealing malware can wipe out years of work overnight. Impersonators also scam your audience in your name. Shield Creator locks down your accounts, watches for leaks and fakes, and helps you respond fast.",
     "tags": [],
     "includes": [
-      "Device hardening across laptops, phones, and home or office routers",
-      "Account lockdown with MFA, password managers, and recovery checks",
-      "Privacy, impersonation, and exposure cleanup",
-      "Calm, confidential 1-on-1 guidance with zero jargon"
+      "Account protection for YouTube, Instagram, X, Facebook and other platforms: multi-factor sign-in, passkeys, recovery options, login alerts",
+      "Review of who on your team can log in, with shared passwords removed",
+      "Identity theft and dark web monitoring",
+      "Impersonation response: reporting fake accounts and scam pages",
+      "Device check for session-stealing malware",
+      "Creator safety coaching from TrapsDetect Academy: fake brand deals, doxxing and safe sharing"
     ],
     "deliverables": [
-      "Hardened devices and locked-down primary accounts",
-      "Personal or small-office security checklist tailored to you",
-      "Ongoing monitoring or incident support options",
-      "Direct WhatsApp & phone escalation when something looks suspicious"
+      "Secured accounts checklist",
+      "Map of who can access each account",
+      "Monitoring alerts",
+      "\u201cIf your channel is hacked\u201d response plan"
     ],
-    "idealFor": "Families, founders, executives, creators, and small offices who want enterprise-grade protection sized for real life.",
+    "idealFor": "YouTubers, influencers, streamers, podcasters, and the managers and editors who work with them.",
     "faq": [
       {
-        "q": "Is everything kept strictly confidential?",
-        "a": "Yes. All Shield engagements are private, discreet, and handled directly by senior specialists."
+        "q": "My channel is already hacked. Can you help?",
+        "a": "Yes. See Spyware & Breach Remediation, or message us now on WhatsApp."
       },
       {
-        "q": "Do I need to be technical to use Shield?",
-        "a": "Not at all. We handle the setup and explain everything in plain language."
+        "q": "Can you guarantee recovery of a hacked account?",
+        "a": "No one can, because the final decision is the platform\u2019s. We guide you through the recovery process and secure the account once it is back."
       }
     ],
     "related": [
-      "shield-home",
-      "shield-office",
       "shield-executive",
-      "spyware-breach-remediation"
+      "spyware-breach-remediation",
+      "cyber-awareness-coaching"
     ],
-    "metaDescription": "Keep your channels, audience and income safe from takeover and impersonation."
+    "metaDescription": "Creator account security: protect YouTube, Instagram and other channels from takeover, monitor leaks and respond to impersonation."
   },
   "cyber-awareness-coaching": {
     "slug": "cyber-awareness-coaching",
@@ -1561,40 +1567,43 @@ window.TD_SERVICES = {
       "line": "rgba(251,191,36,0.40)"
     },
     "title": "Cyber Awareness & Coaching",
-    "tagline": "Academy \u00b7 Training & Awareness",
+    "tagline": "Practical security habits for your team, your family or your audience.",
     "summary": "Engaging sessions on scams, phishing, passwords and safe habits, tailored to your team, family or audience.",
-    "overview": "Engaging sessions on scams, phishing, passwords and safe habits, tailored to your team, family or audience. Our Academy specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "overview": "Most security advice is either too technical or too scary to stick. Our sessions use scams people actually receive, such as fake delivery texts, payment and UPI frauds and account takeovers. Everyone leaves with simple habits they can follow, and each session is tailored to its audience.",
     "tags": [
       "Staff",
       "Families",
       "Creators"
     ],
     "includes": [
-      "Live, interactive sessions built around real-world scams and attacks",
-      "Role-specific examples for staff, leadership, or creators",
-      "Practical checklists for passwords, MFA, and spotting phishing",
-      "Q&A and follow-up quiz or simulation options"
+      "Short call before the session to tailor examples to your audience",
+      "Live session, on-site or virtual, of about 60\u201390 minutes",
+      "Topics: scam messages, passwords and password managers, multi-factor sign-in, safe browsing and downloads, social media privacy, what to do if hacked",
+      "Live demonstrations of real attack techniques",
+      "Q&A, with optional one-to-one coaching"
     ],
     "deliverables": [
-      "Live virtual or on-site training session",
-      "Take-home quick-reference security guide for attendees",
-      "Completion summary and optional phishing simulation metrics"
+      "Slides and a one-page safety checklist",
+      "Attendance record for compliance",
+      "Optional short quiz to check understanding"
     ],
-    "idealFor": "Companies onboarding staff, teams reducing phishing click rates, and creators or families building safer habits.",
+    "idealFor": "Companies, schools and colleges, housing societies, families and creator teams.",
     "faq": [
       {
-        "q": "Can you tailor the examples to our industry?",
-        "a": "Yes. We customize scenarios to match the tools, emails, and scams your team actually sees."
+        "q": "Which languages do you teach in?",
+        "a": "English and Hindi."
       },
       {
-        "q": "How long is a typical session?",
-        "a": "Most sessions run 60 to 90 minutes including live demos and Q&A."
+        "q": "What group sizes do you take?",
+        "a": "Anything from one-to-one coaching to large groups."
       }
     ],
     "related": [
-      "phishing-awareness-training"
+      "phishing-awareness-training",
+      "social-engineering-phishing-simulations",
+      "shield-home"
     ],
-    "metaDescription": "Engaging sessions on scams, phishing, passwords and safe habits, tailored to your team, family or audience."
+    "metaDescription": "Cyber awareness training and coaching on scams, phishing, passwords and safe habits for staff, families, students and creators."
   },
   "phishing-awareness-training": {
     "slug": "phishing-awareness-training",
@@ -1609,40 +1618,44 @@ window.TD_SERVICES = {
       "line": "rgba(251,191,36,0.40)"
     },
     "title": "Phishing Awareness Training",
-    "tagline": "Academy \u00b7 Training & Awareness",
-    "summary": "Learn to spot lookalike domains, fake urgency and malicious links, using real-world examples.",
-    "overview": "Learn to spot lookalike domains, fake urgency and malicious links, using real-world examples. Our Academy specialists deliver this engagement hands-on with clear scope, reproducible evidence, and practical remediation guidance.",
+    "tagline": "Spot the lookalike, the urgency and the trap before you click.",
+    "summary": "Training to recognise email, SMS and voice scams, built on real examples and hands-on practice.",
+    "overview": "Phishing works because it looks normal. This training teaches staff the warning signs, such as lookalike domains, fake urgency and credential traps, across email, SMS and phone calls. Pair it with our phishing simulations to measure progress.",
     "tags": [
       "Email",
       "SMS",
       "Voice scams"
     ],
     "includes": [
-      "Live, interactive sessions built around real-world scams and attacks",
-      "Role-specific examples for staff, leadership, or creators",
-      "Practical checklists for passwords, MFA, and spotting phishing",
-      "Q&A and follow-up quiz or simulation options"
+      "How a phishing attack works, shown with real examples",
+      "Email, SMS (smishing), voice (vishing) and QR-code scams",
+      "Fake invoices, payment-detail changes and boss impersonation",
+      "Hands-on \u201cspot the phish\u201d exercise",
+      "A clear reporting process: what to do and who to tell"
     ],
     "deliverables": [
-      "Live virtual or on-site training session",
-      "Take-home quick-reference security guide for attendees",
-      "Completion summary and optional phishing simulation metrics"
+      "Live or virtual training session",
+      "Quick-reference card for every attendee",
+      "Template reporting process for your company",
+      "Optional before-and-after phishing simulation"
     ],
-    "idealFor": "Companies onboarding staff, teams reducing phishing click rates, and creators or families building safer habits.",
+    "idealFor": "All staff, especially finance, HR, customer support and executive assistants.",
     "faq": [
       {
-        "q": "Can you tailor the examples to our industry?",
-        "a": "Yes. We customize scenarios to match the tools, emails, and scams your team actually sees."
+        "q": "One-off or recurring?",
+        "a": "Both are possible. Short, regular refreshers stick better than one long annual session."
       },
       {
-        "q": "How long is a typical session?",
-        "a": "Most sessions run 60 to 90 minutes including live demos and Q&A."
+        "q": "How do we know it worked?",
+        "a": "Run a phishing simulation before and after, and compare click and report rates."
       }
     ],
     "related": [
-      "cyber-awareness-coaching"
+      "social-engineering-phishing-simulations",
+      "cyber-awareness-coaching",
+      "shield-office"
     ],
-    "metaDescription": "Learn to spot lookalike domains, fake urgency and malicious links, using real-world examples."
+    "metaDescription": "Phishing awareness training: spot email, SMS, voice and QR scams with real examples, hands-on practice and a clear reporting process."
   },
   "spyware-breach-remediation": {
     "slug": "spyware-breach-remediation",
@@ -1657,43 +1670,43 @@ window.TD_SERVICES = {
       "line": "rgba(45,212,191,0.40)"
     },
     "title": "Spyware & Breach Remediation",
-    "tagline": "Shield \u00b7 Rapid Incident Containment & Recovery",
-    "summary": "Fast, confidential investigation and cleanup when a phone, laptop, or personal/business account has been compromised.",
-    "overview": "If you suspect spyware, account takeover, or unauthorized access, every hour matters. Our Shield specialists help contain the compromise, preserve evidence, evict attackers, and lock down your devices and accounts safely.",
+    "tagline": "Hacked, spied on or locked out? We help you take back control.",
+    "summary": "Find and remove spyware, recover hijacked accounts, and lock everything down after a breach.",
+    "overview": "If your phone acts strangely, someone has taken over an account, or your details have leaked, act quickly. We check devices for spyware and stalkerware, help recover hijacked accounts, and contain the damage. Then we close the gap that let the attacker in.",
     "tags": [
       "Compromise triage",
       "Account recovery",
       "Device cleanup"
     ],
     "includes": [
-      "Rapid triage of suspected compromised phones, laptops, and accounts",
-      "Session revocation, MFA reset, and backdoor/OAuth token removal",
-      "Spyware, stalkerware, and persistence mechanism checks",
-      "Hardening of recovery email, phone SIM/port-out locks, and backups"
+      "Triage call to understand what happened and stop further damage",
+      "Checks for spyware, stalkerware and malware on phones and laptops",
+      "Account recovery support for email, social, messaging and banking",
+      "Password, multi-factor and recovery-option reset across linked accounts",
+      "Finding how the attacker got in, and fixing it",
+      "Guidance on reporting to the platform, your bank or the police (in India: cybercrime.gov.in or helpline 1930)"
     ],
     "deliverables": [
-      "Contained and re-secured devices and primary accounts",
-      "Clear incident summary of what happened and what was closed",
-      "Step-by-step post-incident hardening checklist",
-      "Priority follow-up check to confirm no re-entry"
+      "Short incident summary",
+      "List of cleaned devices and secured accounts",
+      "Prevention checklist so it does not happen again"
     ],
-    "idealFor": "Individuals, executives, creators, and small offices dealing with an active account hijack, suspicious device behavior, or extortion attempt.",
+    "idealFor": "Individuals, families, creators and small businesses dealing with a hack right now.",
     "faq": [
       {
-        "q": "How quickly can you start?",
-        "a": "Use Get Quote on WhatsApp and mark it urgent\u2014we prioritize active compromises immediately."
+        "q": "How fast can you respond?",
+        "a": "Urgent cases are prioritized immediately\u2014message us on WhatsApp and mark it urgent."
       },
       {
-        "q": "Should I wipe my device before talking to you?",
-        "a": "Wait if possible\u2014wiping can destroy clues about how the attacker got in. Contact us first for safe triage steps."
+        "q": "I think someone close to me installed spyware. What should I do?",
+        "a": "Removing it may alert that person. Talk to us first so we can help you plan a safe approach."
       }
     ],
     "related": [
       "shield-home",
-      "shield-office",
-      "shield-executive",
-      "shield-creator"
+      "shield-creator",
+      "shield-executive"
     ],
-    "metaDescription": "Fast, confidential spyware & breach remediation for compromised phones, laptops, and accounts by TrapsDetect Shield."
+    "metaDescription": "Spyware removal and breach recovery: device checks, hijacked account recovery and lockdown after a hack."
   }
 };
