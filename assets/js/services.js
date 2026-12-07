@@ -1695,7 +1695,7 @@ window.TD_SERVICES = {
     "faq": [
       {
         "q": "How fast can you respond?",
-        "a": "Urgent cases are prioritized immediately\u2014message us on WhatsApp and mark it urgent."
+        "a": "Urgent cases are prioritized immediately\u2014submit our contact form marked urgent or email contact@trapsdetect.com."
       },
       {
         "q": "I think someone close to me installed spyware. What should I do?",
