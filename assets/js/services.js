@@ -1540,7 +1540,7 @@ window.TD_SERVICES = {
     "faq": [
       {
         "q": "My channel is already hacked. Can you help?",
-        "a": "Yes. See Spyware & Breach Remediation, or message us now on WhatsApp."
+        "a": "Yes. See Spyware & Breach Remediation, or reach out immediately via our contact form or contact@trapsdetect.com."
       },
       {
         "q": "Can you guarantee recovery of a hacked account?",

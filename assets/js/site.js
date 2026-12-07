@@ -5,18 +5,6 @@
   var D = window.TD_DATA || {};
   var CFG = window.TD_CONFIG || {};
   var TD = (window.TD = window.TD || {});
-  TD.WA_NUMBER = '918918187659';
-  TD.waUrl = function (msg) {
-    return 'https://wa.me/' + TD.WA_NUMBER + '?text=' + encodeURIComponent(msg || 'Hello TrapsDetect Team, I would like to discuss your cybersecurity services.');
-  };
-  TD.waQuoteUrl = function (serviceName, teamName, extra) {
-    var lines = ['Hello TrapsDetect Team,', 'I would like to get a quote for:'];
-    if (serviceName) lines.push('Service: ' + serviceName);
-    if (teamName) lines.push('Team: ' + teamName);
-    if (extra) lines.push('Details: ' + extra);
-    lines.push('Please share scope, timeline, and pricing.');
-    return TD.waUrl(lines.join('\n'));
-  };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -372,20 +360,25 @@
     }
     function setSent(on) { show(root, 'sent', on); show(root, 'notSent', !on); }
 
-    function buildWaMessage() {
-      var fields = form ? formFields(form) : {};
-      var svcs = selected();
-      var lines = ['Hello TrapsDetect Team,', 'I would like to request a quote / consultation.'];
-      lines.push('Team: ' + C.C[cat].label);
-      if (svcs.length) lines.push('Services: ' + svcs.join(', '));
-      if (fields.name) lines.push('Name: ' + fields.name);
-      if (fields.email) lines.push('Email: ' + fields.email);
-      if (fields.phone) lines.push('Phone: ' + fields.phone);
-      if (fields.company) lines.push('Company: ' + fields.company);
-      if (fields.urgency) lines.push('Urgency: ' + fields.urgency);
-      if (fields.message) lines.push('Details: ' + fields.message);
-      return lines.join('\n');
-    }
+    (function preselectFromUrl() {
+      var params = new URLSearchParams(location.search);
+      var qTeam = params.get('team');
+      var qSvc = params.get('service');
+      if (qTeam && C.C[qTeam]) setCat(qTeam);
+      if (qSvc) {
+        var S = window.TD_SERVICES || {};
+        var targetTitle = (S[qSvc] && S[qSvc].title) ? S[qSvc].title : qSvc;
+        var norm = targetTitle.toLowerCase();
+        var items = list();
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].toLowerCase() === norm || norm.indexOf(items[i].toLowerCase().replace(/\s*\([^)]*\)/, '')) !== -1) {
+            picked[cat + ':' + items[i]] = true;
+            break;
+          }
+        }
+        paintServices();
+      }
+    })();
 
     root.addEventListener('click', function (e) {
       var el = e.target.closest('[data-on-click]'); if (!el) return;
@@ -395,8 +388,6 @@
         var key = cat + ':' + list()[+el.getAttribute('data-i')];
         picked[key] = !picked[key];
         paintChip(el, picked[key]);
-      } else if (a === 'wa.send') {
-        window.open(TD.waUrl(buildWaMessage()), '_blank', 'noopener');
       } else if (a === 'reset') {
         picked = {}; if (form) form.reset(); paintServices(); setSent(false);
       }
@@ -408,8 +399,6 @@
       var fields = formFields(form);
       fields.team = C.C[cat].label;
       fields.services = selected();
-      var waLink = $('[data-ba-href="waSent"]', root);
-      if (waLink) waLink.setAttribute('href', TD.waUrl(buildWaMessage()));
       sendLead(CFG.contactEndpoint, 'contact-form', fields).then(function (ok) {
         if (btn) { btn.disabled = false; btn.style.opacity = ''; }
         if (!ok) { if (btn) { btn.innerHTML = 'Could not send. Please try again'; setTimeout(function () { btn.innerHTML = original; }, 4000); } return; }
@@ -418,15 +407,11 @@
         var chosen = fields.services.filter(function (s) { return s !== 'Not sure yet, please advise'; });
         var servicesClause = chosen.length === 0 ? ', and we\u2019ll help you choose the right services'
           : ' for ' + (chosen.length === 1 ? chosen[0] : chosen.slice(0, -1).join(', ') + ' and ' + chosen[chosen.length - 1]);
-        var method = (fields.contact_method || 'email');
-        var methodText = method === 'WhatsApp' ? 'WhatsApp' : method.toLowerCase();
-        var msg = 'Thanks' + (firstName ? ', ' + firstName : '') + '. Your request is with ' + teamLabel + servicesClause + '. A specialist will reply within 24 hours by ' + methodText + '.';
+        var method = (fields.contact_method || 'email').toLowerCase();
+        var msg = 'Thanks' + (firstName ? ', ' + firstName : '') + '. Your request is with ' + teamLabel + servicesClause + '. A specialist will reply within 24 hours by ' + method + '.';
         setText('confirmMsg', msg, root);
         show(root, 'urgent', fields.urgency === 'Urgent: something is happening now');
         setSent(true);
-        if (fields.contact_method === 'WhatsApp') {
-          window.open(TD.waUrl(buildWaMessage()), '_blank', 'noopener');
-        }
         window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.scrollY - 20), behavior: 'smooth' });
       });
     });
@@ -576,8 +561,8 @@
       });
     }
 
-    var waCta = $('#svc-wa-cta', root);
-    if (waCta) waCta.setAttribute('href', TD.waQuoteUrl(svc.title, svc.team));
+    var quoteCta = $('#svc-quote-cta', root);
+    if (quoteCta) quoteCta.setAttribute('href', 'contact.html?team=' + encodeURIComponent(svc.cat) + '&service=' + encodeURIComponent(svc.slug));
 
     var relEl = $('#svc-related', root);
     if (relEl) {
@@ -603,13 +588,22 @@
     if (qForm) {
       qForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        var btn = $('button[type="submit"]', qForm);
+        var orig = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; }
         var f = formFields(qForm);
-        var extraParts = [];
-        if (f.name) extraParts.push('Name: ' + f.name);
-        if (f.company) extraParts.push('Company: ' + f.company);
-        if (f.urgency) extraParts.push('Timeline: ' + f.urgency);
-        if (f.notes) extraParts.push(f.notes);
-        window.open(TD.waQuoteUrl(svc.title, svc.team, extraParts.join(' | ')), '_blank', 'noopener');
+        f.team = svc.team;
+        f.service = svc.title;
+        sendLead(CFG.contactEndpoint, 'service-quote', f).then(function (ok) {
+          if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+          if (!ok) {
+            if (btn) { btn.textContent = 'Could not send. Please try again'; setTimeout(function () { btn.textContent = orig; }, 4000); }
+            return;
+          }
+          var sentEl = $('#svc-quote-sent', root);
+          if (sentEl) sentEl.hidden = false;
+          qForm.reset();
+        });
       });
     }
   }
