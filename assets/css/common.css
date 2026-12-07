@@ -21,12 +21,26 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
 .td-up{animation:td-up .3s ease-out}
 .td-qr:hover{background:rgba(77,141,255,0.16);border-color:#4D8DFF}
 
-/* 3D Service Card Operator Mascot */
+/* 3D Service Card Operator Mascot & Compact X-axis Layout */
 @keyframes td-mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-[data-slot="g.services"]{padding-top:26px;row-gap:44px !important}
-[data-slot="g.services"] > article.td-lift{position:relative;overflow:visible}
-[data-slot="g.services"] > article.td-lift > h3{padding-right:104px}
-.td-svc-mascot{position:absolute;top:-36px;right:12px;width:120px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.68));animation:td-mascot-float 4.5s ease-in-out infinite}
+[data-slot="g.services"]{padding-top:24px;row-gap:38px !important;grid-template-columns:repeat(auto-fit,minmax(255px,1fr)) !important}
+[data-slot="g.services"] > article.td-lift{position:relative;overflow:visible;max-width:340px;width:100%;padding:22px 20px !important}
+[data-slot="g.services"] > article.td-lift > h3{padding-right:84px;font-size:19px !important}
+.td-svc-mascot{position:absolute;top:-26px;right:10px;width:94px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.68));animation:td-mascot-float 4.5s ease-in-out infinite}
+
+/* Service Card Quick-Details Dropdown */
+.td-card-dd{display:flex;flex-direction:column}
+.td-card-dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.03);color:#C3CBD6;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.td-card-dd-btn:hover{background:rgba(255,255,255,0.07);color:#FFFFFF;border-color:rgba(255,255,255,0.20)}
+.td-card-dd-btn svg{transition:transform .24s cubic-bezier(0.22,1,0.36,1);flex:none}
+.td-card-dd-btn[aria-expanded="true"]{color:#FFFFFF;border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.06)}
+.td-card-dd-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.td-card-dd-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s cubic-bezier(0.22,1,0.36,1),opacity .2s ease}
+.td-card-dd-panel.is-open{grid-template-rows:1fr;opacity:1}
+.td-card-dd-inner{overflow:hidden}
+.td-card-dd-body{padding:10px 4px 2px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45;color:#A9B3C1}
+.td-card-dd-list{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.td-card-dd-ideal{margin:0;font-size:12.5px;color:#8C97A6}
 
 /* ==========================================================================
    Tablet & Mobile Navigation (<= 959px) — Desktop >= 960px stays untouched
@@ -352,6 +366,10 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
   [data-slot="g.services"]{
     padding-top:18px !important;
     row-gap:32px !important;
+    grid-template-columns:1fr !important;
+  }
+  [data-slot="g.services"] > article.td-lift{
+    max-width:100% !important;
   }
   [data-slot="g.services"] > article.td-lift > h3{
     padding-right:78px !important;

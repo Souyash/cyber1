@@ -614,11 +614,77 @@
     }
   }
 
+  /* ---------------- Category Service Cards: Quick-Details Dropdown ---------------- */
+  function initServiceCards() {
+    var S = window.TD_SERVICES || {};
+    var cards = $$('[data-slot="g.services"] > article.td-lift');
+    if (!cards.length) return;
+    cards.forEach(function (card) {
+      if ($('.td-card-dd', card)) return;
+      var detailsLink = $('a[href^="service.html?s="]', card);
+      if (!detailsLink) return;
+      var slug = detailsLink.getAttribute('href').split('s=')[1];
+      var svc = S[slug];
+      if (!svc) return;
+      var actions = $('[data-slot="s.actions"]', card);
+      if (!actions) return;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'td-card-dd';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'td-card-dd-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      var btnTxt = document.createElement('span');
+      btnTxt.textContent = 'Quick details';
+      btn.appendChild(btnTxt);
+      btn.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>');
+
+      var panel = document.createElement('div');
+      panel.className = 'td-card-dd-panel';
+      var inner = document.createElement('div');
+      inner.className = 'td-card-dd-inner';
+      var body = document.createElement('div');
+      body.className = 'td-card-dd-body';
+
+      if (svc.includes && svc.includes.length) {
+        var ul = document.createElement('ul');
+        ul.className = 'td-card-dd-list';
+        svc.includes.slice(0, 3).forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      if (svc.idealFor) {
+        var ideal = document.createElement('p');
+        ideal.className = 'td-card-dd-ideal';
+        ideal.textContent = 'Best for: ' + svc.idealFor;
+        body.appendChild(ideal);
+      }
+
+      inner.appendChild(body);
+      panel.appendChild(inner);
+      wrap.appendChild(btn);
+      wrap.appendChild(panel);
+      card.insertBefore(wrap, actions);
+
+      btn.addEventListener('click', function () {
+        var open = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  }
+
   function boot() {
     $$('[data-dc="Header"]').forEach(initHeader);
     var home = $('[data-dc="Main"]'); if (home) initHome(home);
     var contact = $('[data-dc="Contact"]'); if (contact) initContact(contact);
     var svcPage = $('[data-dc="ServicePage"]'); if (svcPage) initServicePage(svcPage);
+    initServiceCards();
     $$('[data-dc="CookieBot"]').forEach(initCookieBot);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
