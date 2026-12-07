@@ -21,6 +21,13 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
 .td-up{animation:td-up .3s ease-out}
 .td-qr:hover{background:rgba(77,141,255,0.16);border-color:#4D8DFF}
 
+/* 3D Service Card Operator Mascot */
+@keyframes td-mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+[data-slot="g.services"]{padding-top:26px;row-gap:44px !important}
+[data-slot="g.services"] > article.td-lift{position:relative;overflow:visible}
+[data-slot="g.services"] > article.td-lift > h3{padding-right:104px}
+.td-svc-mascot{position:absolute;top:-36px;right:12px;width:120px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.68));animation:td-mascot-float 4.5s ease-in-out infinite}
+
 /* ==========================================================================
    Tablet & Mobile Navigation (<= 959px) — Desktop >= 960px stays untouched
    ========================================================================== */
@@ -341,6 +348,18 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
   article.td-lift,
   a.td-lift{
     padding:22px 18px !important;
+  }
+  [data-slot="g.services"]{
+    padding-top:18px !important;
+    row-gap:32px !important;
+  }
+  [data-slot="g.services"] > article.td-lift > h3{
+    padding-right:78px !important;
+  }
+  .td-svc-mascot{
+    width:82px !important;
+    top:-22px !important;
+    right:8px !important;
   }
   [data-dc="Contact"] form[data-on-submit="submit"]{
     padding:20px 16px 24px !important;
