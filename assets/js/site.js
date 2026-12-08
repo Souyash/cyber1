@@ -360,6 +360,31 @@
     }
     function setSent(on) { show(root, 'sent', on); show(root, 'notSent', !on); }
 
+    var wizStep = 0;
+    var wizSteps = $$('[data-wiz-step]', root);
+    var wizPills = $$('[data-wiz-goto]', root);
+    var wizFill = $('.td-wiz-fill', root);
+
+    function goStep(next) {
+      if (!wizSteps.length) return;
+      next = Math.max(0, Math.min(wizSteps.length - 1, next));
+      var dir = next >= wizStep ? 'td-wiz-in-next' : 'td-wiz-in-prev';
+      wizStep = next;
+      wizSteps.forEach(function (fs, i) {
+        fs.hidden = i !== wizStep;
+        fs.classList.remove('td-wiz-in-next', 'td-wiz-in-prev');
+        if (i === wizStep) {
+          void fs.offsetWidth;
+          fs.classList.add(dir);
+        }
+      });
+      wizPills.forEach(function (p, i) {
+        p.classList.toggle('is-active', i === wizStep);
+        p.classList.toggle('is-done', i < wizStep);
+      });
+      if (wizFill) wizFill.style.width = ((wizStep + 1) / wizSteps.length * 100) + '%';
+    }
+
     (function preselectFromUrl() {
       var params = new URLSearchParams(location.search);
       var qTeam = params.get('team');
@@ -377,10 +402,18 @@
           }
         }
         paintServices();
+        goStep(2);
+      } else if (qTeam && C.C[qTeam]) {
+        goStep(1);
       }
     })();
 
     root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-wiz-next]')) { goStep(wizStep + 1); return; }
+      if (e.target.closest('[data-wiz-prev]')) { goStep(wizStep - 1); return; }
+      var gotoBtn = e.target.closest('[data-wiz-goto]');
+      if (gotoBtn) { goStep(+gotoBtn.getAttribute('data-wiz-goto')); return; }
+
       var el = e.target.closest('[data-on-click]'); if (!el) return;
       var a = el.getAttribute('data-on-click');
       if (a === 'c.pick') setCat(C.KEYS[+el.getAttribute('data-i')]);
@@ -389,7 +422,7 @@
         picked[key] = !picked[key];
         paintChip(el, picked[key]);
       } else if (a === 'reset') {
-        picked = {}; if (form) form.reset(); paintServices(); setSent(false);
+        picked = {}; if (form) form.reset(); paintServices(); setSent(false); goStep(0);
       }
     });
     if (form) form.addEventListener('submit', function (e) {

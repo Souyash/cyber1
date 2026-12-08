@@ -42,6 +42,29 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
 .td-card-dd-list{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
 .td-card-dd-ideal{margin:0;font-size:12.5px;color:#8C97A6}
 
+/* Contact Page MCQ Wizard */
+@keyframes td-wiz-next{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes td-wiz-prev{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.td-wiz-head{display:flex;flex-direction:column;gap:12px}
+.td-wiz-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.td-wiz-pill{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:#10151D;color:#8C97A6;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.td-wiz-pill.is-active{border-color:var(--t-line);background:var(--t-soft);color:#FFFFFF}
+.td-wiz-pill.is-done{border-color:rgba(255,255,255,0.16);color:#E8ECF2}
+.td-wiz-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.08);color:#C3CBD6;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .2s ease,color .2s ease}
+.td-wiz-pill.is-active .td-wiz-num,.td-wiz-pill.is-done .td-wiz-num{background:var(--t-btn);color:#FFFFFF}
+.td-wiz-track{height:4px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden}
+.td-wiz-fill{height:100%;width:33.333%;border-radius:999px;background:var(--t-btn);transition:width .35s cubic-bezier(0.22,1,0.36,1)}
+[data-wiz-step][hidden]{display:none !important}
+.td-wiz-in-next{animation:td-wiz-next .32s cubic-bezier(0.22,1,0.36,1) both}
+.td-wiz-in-prev{animation:td-wiz-prev .32s cubic-bezier(0.22,1,0.36,1) both}
+[data-dc="Contact"] [data-slot="cats"] > button,[data-dc="Contact"] [data-slot="services"] > button{transition:transform .16s ease,border-color .16s ease,background .16s ease}
+[data-dc="Contact"] [data-slot="cats"] > button:active,[data-dc="Contact"] [data-slot="services"] > button:active{transform:scale(0.97)}
+.td-wiz-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08)}
+.td-wiz-back{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#C3CBD6;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s ease,color .15s ease}
+.td-wiz-back:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
+.td-wiz-next{min-height:48px;padding:0 24px;border-radius:10px;border:0;background:var(--t-btn);color:#FFFFFF;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:auto;transition:opacity .15s ease,transform .15s ease}
+.td-wiz-next:active{transform:scale(0.98)}
+
 /* ==========================================================================
    Tablet & Mobile Navigation (<= 959px) — Desktop >= 960px stays untouched
    ========================================================================== */
@@ -387,6 +410,9 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
     width:100% !important;
     justify-content:center !important;
   }
+  .td-wiz-pill{padding:8px 8px !important;font-size:12px !important;gap:6px !important}
+  .td-wiz-num{width:20px !important;height:20px !important;font-size:11px !important}
+  .td-wiz-next,.td-wiz-back{flex:1 1 auto;justify-content:center}
 
   /* Hero typography & buttons */
   h1{

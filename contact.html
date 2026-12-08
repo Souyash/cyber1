@@ -18,11 +18,12 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/common.css?v=6">
+<link rel="stylesheet" href="assets/css/common.css?v=7">
 <link rel="stylesheet" href="assets/css/pages/contact.css">
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/data.js" defer></script>
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/services.js" defer></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </head>
 <body data-page="contact">
 <div data-dc="Contact" style="min-height: 100vh; background: #06080C; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; overflow-x: hidden">
@@ -123,10 +124,18 @@
 </div>
 </div>
 <div data-if="notSent">
-<form data-on-submit="submit" style="padding: 32px 36px 36px; display: flex; flex-direction: column; gap: 32px">
+<form data-on-submit="submit" style="padding: 32px 36px 36px; display: flex; flex-direction: column; gap: 28px">
 
+<div class="td-wiz-head">
+<div class="td-wiz-pills" role="tablist" aria-label="Request steps">
+<button type="button" class="td-wiz-pill is-active" data-wiz-goto="0"><span class="td-wiz-num">1</span><span>Team</span></button>
+<button type="button" class="td-wiz-pill" data-wiz-goto="1"><span class="td-wiz-num">2</span><span>Services</span></button>
+<button type="button" class="td-wiz-pill" data-wiz-goto="2"><span class="td-wiz-num">3</span><span>Details</span></button>
+</div>
+<div class="td-wiz-track"><div class="td-wiz-fill"></div></div>
+</div>
 
-<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<fieldset data-wiz-step="0" class="td-wiz-in-next" style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 50%; background: var(--t-btn); color: #FFFFFF; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">1</span>Which team do you need?</legend>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px" data-slot="cats">
 
@@ -161,10 +170,13 @@
 </button>
 
 </div>
+<div class="td-wiz-nav">
+<button type="button" class="td-wiz-next" data-wiz-next>Next: Pick Services →</button>
+</div>
 </fieldset>
 
 
-<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<fieldset data-wiz-step="1" hidden style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 50%; background: var(--t-btn); color: #FFFFFF; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">2</span>Pick the services you're interested in<span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: #8C97A6">(select any)</span></legend>
 <div style="display: flex; flex-wrap: wrap; gap: 10px" data-slot="services">
 
@@ -177,7 +189,7 @@ Network Pentest (Internal &amp; External)</button>
 <button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 API Pentest</button>
 
-<button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<button type="button" data-on-click="s.flip" data-i="3" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 Mobile App Pentest</button>
 
 <button type="button" data-on-click="s.flip" data-i="4" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
@@ -196,10 +208,14 @@ Attack Surface Management</button>
 Not sure yet, please advise</button>
 
 </div>
+<div class="td-wiz-nav">
+<button type="button" class="td-wiz-back" data-wiz-prev>← Back</button>
+<button type="button" class="td-wiz-next" data-wiz-next>Next: Your Details →</button>
+</div>
 </fieldset>
 
 
-<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 18px">
+<fieldset data-wiz-step="2" hidden style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 18px">
 <legend style="padding: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 50%; background: var(--t-btn); color: #FFFFFF; font-size: 14px; display: inline-flex; align-items: center; justify-content: center">3</span>Tell us about you</legend>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C3CBD6">Full name *<input class="td-f" required type="text" autocomplete="name" name="name" placeholder="Your name" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: #10151D; color: #E8ECF2; font-size: 15px; font-weight: 400"></label>
@@ -216,15 +232,15 @@ Not sure yet, please advise</button>
 </select></label>
 </div>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C3CBD6">Anything else we should know?<textarea class="td-f" name="message" rows="4" placeholder="Share a little about your environment, goals or concern." style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: #10151D; color: #E8ECF2; font-size: 15px; font-weight: 400; resize: vertical"></textarea></label>
-</fieldset>
-
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08)">
 <label style="flex: 1 1 300px; display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: #A9B3C1; cursor: pointer"><input type="checkbox" name="consent" value="yes" required style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--t-btn)">I agree to be contacted about this request and accept the <a href="privacy.html" style="color: #E8ECF2; text-decoration: underline">Privacy Policy</a>.</label>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" class="td-wiz-back" data-wiz-prev>← Back</button>
 <button type="submit" style="min-height: 54px; padding: 0 30px; border-radius: 12px; border: 0; background: var(--t-btn); color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">Send to <span data-b="label">Red Team</span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 </div>
 </div>
+</fieldset>
 </form>
 </div>
 </div>
@@ -872,7 +888,7 @@ Network Pentest (Internal &amp; External)</button>
 <button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 API Pentest</button>
 
-<button type="button" data-on-click="s.flip" data-i="2" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<button type="button" data-on-click="s.flip" data-i="3" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
 Mobile App Pentest</button>
 
 <button type="button" data-on-click="s.flip" data-i="4" aria-pressed="false" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.12); background: #10151D; color: #C3CBD6; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
