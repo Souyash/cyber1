@@ -33,8 +33,14 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
 
 /* 3D Service Card Operator Mascot & Compact Organized Card System */
 @keyframes td-mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-[data-slot="g.services"],[data-slot="plans"]{padding-top:26px;row-gap:40px !important;grid-template-columns:repeat(auto-fit,minmax(255px,1fr)) !important;align-items:stretch}
-[data-slot="g.services"] > article.td-lift,[data-slot="plans"] > article.td-lift{position:relative;overflow:visible;max-width:340px;width:100%;padding:24px 20px 20px !important;background:linear-gradient(175deg,rgba(255,255,255,0.03),#0C1017 38%) !important;box-shadow:0 10px 28px rgba(0,0,0,0.35);transition:transform .22s cubic-bezier(0.22,1,0.36,1),border-color .22s ease,box-shadow .22s ease}
+[data-slot="g.services"],[data-slot="plans"]{padding-top:26px;row-gap:40px !important;column-gap:18px !important;grid-template-columns:repeat(auto-fill,274px) !important;justify-content:start;align-items:stretch}
+[data-slot="g.services"] > article.td-lift,[data-slot="plans"] > article.td-lift{position:relative;overflow:visible;width:100%;max-width:274px;padding:24px 20px 20px !important;background:linear-gradient(175deg,rgba(255,255,255,0.03),#0C1017 38%) !important;box-shadow:0 10px 28px rgba(0,0,0,0.35);transition:transform .22s cubic-bezier(0.22,1,0.36,1),border-color .22s ease,box-shadow .22s ease}
+[data-slot="g.services"] > article.td-lift{min-height:360px}
+[data-slot="plans"] > article.td-lift{min-height:480px}
+@media (max-width:1199px){
+  [data-slot="g.services"],[data-slot="plans"]{grid-template-columns:repeat(auto-fit,minmax(255px,1fr)) !important}
+  [data-slot="g.services"] > article.td-lift,[data-slot="plans"] > article.td-lift{max-width:100%}
+}
 [data-slot="g.services"] > article.td-lift::before,[data-slot="plans"] > article.td-lift::before{content:"";position:absolute;top:0;left:18px;right:96px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--card-accent,#4D8DFF),transparent);opacity:.85;transition:opacity .22s ease,right .22s ease}
 [data-slot="g.services"] > article.td-lift:hover,[data-slot="plans"] > article.td-lift:hover{transform:translateY(-4px);border-color:var(--card-border,rgba(255,255,255,0.22)) !important;box-shadow:0 20px 44px rgba(0,0,0,0.6),0 0 28px var(--card-glow,rgba(77,141,255,0.14))}
 [data-slot="g.services"] > article.td-lift:hover::before,[data-slot="plans"] > article.td-lift:hover::before{opacity:1;right:18px}
@@ -411,8 +417,9 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
     row-gap:32px !important;
     grid-template-columns:1fr !important;
   }
-  [data-slot="g.services"] > article.td-lift{
+  [data-slot="g.services"] > article.td-lift,[data-slot="plans"] > article.td-lift{
     max-width:100% !important;
+    min-height:auto !important;
   }
   [data-slot="g.services"] > article.td-lift > h3{
     padding-right:78px !important;
