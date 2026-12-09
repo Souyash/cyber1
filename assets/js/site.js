@@ -644,7 +644,7 @@
   /* ---------------- Category Service Cards: Quick-Details Dropdown ---------------- */
   function initServiceCards() {
     var S = window.TD_SERVICES || {};
-    var cards = $$('[data-slot="g.services"] > article.td-lift');
+    var cards = $$('[data-slot="g.services"] > article.td-lift, [data-slot="plans"] > article.td-lift');
     if (!cards.length) return;
     cards.forEach(function (card) {
       if ($('.td-card-dd', card)) return;
