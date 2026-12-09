@@ -10,6 +10,8 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
 .td-mlink:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
 @keyframes td-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .td-drop{animation:td-drop .18s ease-out}
+.td-drop a[style*="margin-top: 6px"]{white-space:nowrap;padding:0 14px !important;font-size:13.5px !important;gap:6px;transition:filter .15s ease,transform .15s ease}
+.td-drop a[style*="margin-top: 6px"]:hover{filter:brightness(1.12);transform:translateY(-1px)}
 
 /* Mobile navigation button & drawer (hidden on desktop) */
 .td-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:#E8ECF2;cursor:pointer;padding:0;flex:none;transition:background .18s ease,border-color .18s ease,transform .15s ease}
