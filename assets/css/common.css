@@ -26,9 +26,13 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
 /* 3D Service Card Operator Mascot & Compact X-axis Layout */
 @keyframes td-mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 [data-slot="g.services"]{padding-top:24px;row-gap:38px !important;grid-template-columns:repeat(auto-fit,minmax(255px,1fr)) !important}
-[data-slot="g.services"] > article.td-lift{position:relative;overflow:visible;max-width:340px;width:100%;padding:22px 20px !important}
+[data-slot="g.services"] > article.td-lift{position:relative;overflow:visible;max-width:340px;width:100%;padding:22px 20px !important;transition:transform .22s cubic-bezier(0.22,1,0.36,1),border-color .22s ease,box-shadow .22s ease}
+[data-slot="g.services"] > article.td-lift:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.22) !important;box-shadow:0 20px 44px rgba(0,0,0,0.55)}
 [data-slot="g.services"] > article.td-lift > h3{padding-right:84px;font-size:19px !important}
+[data-slot="g.services"] a{transition:filter .15s ease,transform .15s ease,border-color .15s ease}
+[data-slot="g.services"] a:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .td-svc-mascot{position:absolute;top:-26px;right:10px;width:94px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.68));animation:td-mascot-float 4.5s ease-in-out infinite}
+.td-card-emblem{position:absolute;top:-18px;right:14px;width:68px;height:68px;border-radius:18px;background:rgba(12,16,23,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;box-shadow:0 14px 28px rgba(0,0,0,0.6);animation:td-mascot-float 4.5s ease-in-out infinite}
 
 /* Service Card Quick-Details Dropdown */
 .td-card-dd{display:flex;flex-direction:column}
@@ -403,6 +407,13 @@ body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
     width:82px !important;
     top:-22px !important;
     right:8px !important;
+  }
+  .td-card-emblem{
+    width:54px !important;
+    height:54px !important;
+    top:-14px !important;
+    right:10px !important;
+    border-radius:14px !important;
   }
   [data-dc="Contact"] form[data-on-submit="submit"]{
     padding:20px 16px 24px !important;
