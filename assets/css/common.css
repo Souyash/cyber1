@@ -48,6 +48,9 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
 [data-slot="g.services"] a{transition:filter .15s ease,transform .15s ease,border-color .15s ease}
 [data-slot="g.services"] a:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .td-svc-mascot{position:absolute;top:-26px;right:10px;width:94px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.68));animation:td-mascot-float 4.5s ease-in-out infinite}
+.td-home-mascot{position:absolute;top:-32px;right:18px;width:128px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 18px 28px rgba(0,0,0,0.72));animation:td-mascot-float 4.5s ease-in-out infinite}
+.td-home-team-card{position:relative;overflow:visible}
+.td-home-team-card > h3,.td-home-team-card > div{padding-right:112px}
 .td-card-emblem{position:absolute;top:-18px;right:14px;width:68px;height:68px;border-radius:18px;background:rgba(12,16,23,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;box-shadow:0 14px 28px rgba(0,0,0,0.6);animation:td-mascot-float 4.5s ease-in-out infinite}
 
 /* Service Card Quick-Details Dropdown */
@@ -424,6 +427,14 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
     width:82px !important;
     top:-22px !important;
     right:8px !important;
+  }
+  .td-home-mascot{
+    width:84px !important;
+    top:-20px !important;
+    right:10px !important;
+  }
+  .td-home-team-card > h3,.td-home-team-card > div{
+    padding-right:76px !important;
   }
   .td-card-emblem{
     width:54px !important;

@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/common.css?v=13">
+<link rel="stylesheet" href="assets/css/common.css?v=14">
 <link rel="stylesheet" href="assets/css/pages/index.css">
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/data.js" defer></script>
@@ -37,7 +37,7 @@
 <div style="border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(6,8,12,0.96)">
 <nav aria-label="Main" style="max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px">
 <a href="index.html" aria-label="TrapsDetect home" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none; min-height: 68px">
-<img src="assets/img/logo-mark.png" alt="TrapsDetect logo" width="36" height="36" style="display: block; width: 36px; height: 36px; object-fit: contain">
+<img src="assets/img/logo-mark.webp" alt="TrapsDetect logo" width="36" height="36" style="display: block; width: 36px; height: 36px; object-fit: contain">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Traps<span style="color: #9AA4B2">Detect</span></span>
 </a>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: stretch" data-slot="nav">
@@ -317,15 +317,17 @@
 
 <section style="padding: 0 0 112px">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<a href="red-team.html" class="td-lift" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(255,90,100,0.35); background: linear-gradient(160deg, rgba(225,29,46,0.16), #0B0F15 55%)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px 20px; padding-top: 24px">
+<a href="red-team.html" class="td-lift td-home-team-card" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(255,90,100,0.35); background: linear-gradient(160deg, rgba(225,29,46,0.16), #0B0F15 55%)">
+<img src="assets/img/operator-red.webp" alt="" aria-hidden="true" class="td-home-mascot" loading="lazy">
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FF5A64" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16"></circle><circle cx="24" cy="24" r="6"></circle><path d="M24 2v10M24 36v10M2 24h10M36 24h10"></path></svg>
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FF5A64">RED TEAM · WE ATTACK</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Find every way in, before attackers do.</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Penetration testing for networks, web, APIs, mobile, cloud and AI systems, plus phishing simulations and continuous attack surface monitoring.</p>
 <span style="font-weight: 600; color: #FF5A64">See offensive services →</span>
 </a>
-<a href="blue-team.html" class="td-lift" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(77,141,255,0.35); background: linear-gradient(160deg, rgba(29,95,224,0.18), #0B0F15 55%)">
+<a href="blue-team.html" class="td-lift td-home-team-card" style="display: flex; flex-direction: column; gap: 20px; padding: 40px; border-radius: 20px; border: 1px solid rgba(77,141,255,0.35); background: linear-gradient(160deg, rgba(29,95,224,0.18), #0B0F15 55%)">
+<img src="assets/img/operator-blue.webp" alt="" aria-hidden="true" class="td-home-mascot" loading="lazy">
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#4D8DFF" stroke-width="2.5" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V10z"></path><path d="M17 24l5 5 9-10"></path></svg>
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #4D8DFF">BLUE TEAM · WE DEFEND</div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Close the gaps, harden everything, stay ready.</h3>
@@ -350,7 +352,7 @@
 <a href="academy.html" class="td-lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 40px; border-radius: 20px; border: 1px solid rgba(251,191,36,0.35); background: linear-gradient(90deg, rgba(245,158,11,0.14), #0B0F15 70%)">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: #B45309; color: #FFFFFF">TrapsDetect Academy</span>
-<span style="font-size: 18px; color: #E8ECF2">Cyber awareness coaching, phishing awareness training and online safety for families.</span>
+<span style="font-size: 18px; color: #E8ECF2">Cyber awareness coaching and phishing awareness training for teams, creators and families.</span>
 </div>
 <span style="font-weight: 600; color: #FBBF24">Explore training →</span>
 </a>
@@ -482,7 +484,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 18px">
 <a href="index.html" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
-<img src="assets/img/logo-mark.png" alt="TrapsDetect logo" width="36" height="36" style="display: block; width: 36px; height: 36px; object-fit: contain">
+<img src="assets/img/logo-mark.webp" alt="TrapsDetect logo" width="36" height="36" style="display: block; width: 36px; height: 36px; object-fit: contain">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Traps<span style="color: #9AA4B2">Detect</span></span>
 </a>
 <p style="margin: 0; font-size: 15px; line-height: 1.6">Offensive, defensive and personal cybersecurity services. We find the traps before attackers spring them.</p>
