@@ -468,6 +468,21 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
   h2{
     font-size:clamp(26px,7vw,34px) !important;
   }
+  /* Mobile polish across team & roadmap pages */
+  .td-step-btn{
+    padding:16px 14px !important;
+  }
+  .td-step-btn img{
+    width:52px !important;
+    height:46px !important;
+  }
+  #hww-detail{
+    padding:20px 16px !important;
+    gap:16px !important;
+  }
+  [data-slot="g.services"] article.td-lift div[style*="padding-right: 88px"]{
+    padding-right:76px !important;
+  }
   section p[style*="font-size: 19px"],
   section p[style*="font-size: 18px"]{
     font-size:16px !important;
