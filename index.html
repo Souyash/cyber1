@@ -359,7 +359,7 @@
 </div>
 </section>
 
-<section id="coverage-map" style="position: relative; overflow: hidden; padding: 88px 0; background: #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
+<section id="coverage-map" style="position: relative; overflow-x: clip; padding: 64px 0; background: #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
 <style>
   @keyframes td-bg-orbit{
     0%,100%{transform:translate3d(0,0,0) scale(1)}
@@ -410,24 +410,37 @@
   @media (prefers-reduced-motion: reduce){
     #coverage-map .td-bg-glow,#coverage-map .td-bg-grid,#coverage-map .td-scan-line,#coverage-map .td-sc-ring-pulse{animation:none !important}
   }
+  @media (min-width: 961px){
+    #coverage-map{min-height:230vh}
+    #coverage-map .td-sc-sticky{position:sticky;top:72px}
+  }
   @media (max-width: 960px){
     #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     #coverage-map .td-scatter-layout{grid-template-columns:1fr}
+    #coverage-map .td-scroll-hint{display:none !important}
   }
   @media (max-width: 520px){
     #coverage-map .td-kpi-grid{grid-template-columns:1fr}
   }
 </style>
-<div class="td-bg-glow" aria-hidden="true"></div>
-<div class="td-bg-grid" aria-hidden="true"></div>
-<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+  <div class="td-bg-glow"></div>
+  <div class="td-bg-grid"></div>
+</div>
+<div class="td-sc-sticky" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 22px">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
     <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Combined Risk &amp; Control Scatter Map</span>
       <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em">Where threats cluster—and which team stops them.</h2>
       <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Every point maps a real-world attack vector by frequency and blast radius to the exact TrapsDetect service built to close it. Click any node to inspect.</p>
     </div>
-    <a href="how-we-work.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(77,141,255,0.45); color: #4D8DFF; font-weight: 600; text-decoration: none">See how we work →</a>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <div class="td-scroll-hint" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(12,16,23,0.75); border: 1px solid rgba(255,255,255,0.12); font-size: 12px; font-weight: 600; color: #C3CBD6">
+        <span id="td-sc-step-num" style="font-family: 'Space Grotesk', sans-serif; color: #4D8DFF">01 / 06</span>
+        <span>Scroll to step options</span>
+      </div>
+      <a href="how-we-work.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(77,141,255,0.45); color: #4D8DFF; font-weight: 600; text-decoration: none">See how we work →</a>
+    </div>
   </div>
 
   <div class="td-kpi-grid">
@@ -682,6 +695,50 @@
       applyFilter(btn.getAttribute('data-team'));
     });
   });
+
+  var stepOrder = ['all', 'red', 'blue', 'ai', 'infra', 'shield'];
+  var stepBadge = document.getElementById('td-sc-step-num');
+  var secEl = document.getElementById('coverage-map');
+  var lastScrollIdx = -1;
+  var ticking = false;
+
+  function syncStepBadge(team){
+    if (!stepBadge) return;
+    var i = stepOrder.indexOf(team);
+    if (i < 0) i = 0;
+    stepBadge.textContent = '0' + (i + 1) + ' / 0' + stepOrder.length;
+  }
+
+  var origApply = applyFilter;
+  applyFilter = function(team){
+    origApply(team);
+    syncStepBadge(team);
+  };
+
+  function onScrollStep(){
+    ticking = false;
+    if (!secEl || window.innerWidth <= 960) return;
+    var rect = secEl.getBoundingClientRect();
+    var total = secEl.offsetHeight - window.innerHeight;
+    if (total <= 120) return;
+    if (rect.top <= 90 && rect.bottom >= window.innerHeight - 90) {
+      var progress = Math.max(0, Math.min(0.999, (-rect.top + 90) / total));
+      var idx = Math.floor(progress * stepOrder.length);
+      if (idx !== lastScrollIdx) {
+        lastScrollIdx = idx;
+        var t = stepOrder[idx];
+        pills.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-team') === t); });
+        applyFilter(t);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScrollStep);
+    }
+  }, { passive: true });
 
   selectPoint('api');
 })();
