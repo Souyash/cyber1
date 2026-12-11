@@ -512,13 +512,20 @@
             <line x1="450" y1="18" x2="450" y2="372"/>
             <rect x="46" y="18" width="538" height="354" fill="none" stroke="rgba(255,255,255,0.16)" rx="8"/>
           </g>
-          <g font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#7D8998">
+          <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#7D8998">
             <text x="58" y="38">HIGH IMPACT · TARGETED</text>
             <text x="572" y="38" text-anchor="end" fill="#FF7B84">CRITICAL PRIORITY ZONE</text>
             <text x="58" y="358">BASELINE HYGIENE</text>
             <text x="572" y="358" text-anchor="end">HIGH FREQUENCY</text>
-            <text x="315" y="402" text-anchor="middle" fill="#A9B3C1" font-size="12.5">Likelihood / Attack Frequency →</text>
-            <text x="18" y="195" text-anchor="middle" fill="#A9B3C1" font-size="12.5" transform="rotate(-90 18 195)">Business Impact / Blast Radius →</text>
+            <text x="112" y="388" text-anchor="middle" font-size="10" fill="#6B7685">LOW</text>
+            <text x="315" y="388" text-anchor="middle" font-size="10" fill="#6B7685">MEDIUM</text>
+            <text x="518" y="388" text-anchor="middle" font-size="10" fill="#6B7685">HIGH</text>
+            <text x="315" y="408" text-anchor="middle" fill="#A9B3C1" font-size="12">Likelihood / Attack Frequency →</text>
+            <text x="16" y="195" text-anchor="middle" fill="#A9B3C1" font-size="12" transform="rotate(-90 16 195)">Business Impact / Blast Radius →</text>
+          </g>
+          <g id="td-sc-xhair" pointer-events="none" opacity="0.75">
+            <line id="td-xhair-x" x1="526" y1="92" x2="526" y2="372" stroke="#FF5A64" stroke-width="1.25" stroke-dasharray="4 4"/>
+            <line id="td-xhair-y" x1="46" y1="92" x2="526" y2="92" stroke="#FF5A64" stroke-width="1.25" stroke-dasharray="4 4"/>
           </g>
           <g id="td-sc-cloud"></g>
           <g id="td-sc-nodes"></g>
@@ -569,8 +576,8 @@
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: #8C97A6">QUICK JUMP TO VECTOR</span>
-        <div id="td-sc-chips" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"></div>
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: #8C97A6">ALL 12 VECTORS · TAP TO TRACK</span>
+        <div id="td-sc-chips" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"></div>
       </div>
     </div>
   </div>
@@ -645,6 +652,12 @@
     insLink.textContent = 'Explore ' + d.teamName + ' \u2192';
     insLink.style.borderColor = d.color + '66';
     if (insPose && d.pose) insPose.src = d.pose;
+    var xhX = document.getElementById('td-xhair-x');
+    var xhY = document.getElementById('td-xhair-y');
+    if (xhX && xhY) {
+      xhX.setAttribute('x1', d.x); xhX.setAttribute('x2', d.x); xhX.setAttribute('y1', d.y); xhX.setAttribute('stroke', d.color);
+      xhY.setAttribute('y1', d.y); xhY.setAttribute('y2', d.y); xhY.setAttribute('x2', d.x); xhY.setAttribute('stroke', d.color);
+    }
     if (insCard) {
       insCard.classList.remove('is-anim');
       void insCard.offsetWidth;
@@ -670,6 +683,10 @@
       var t = g.getAttribute('data-team');
       g.classList.toggle('is-dim', team !== 'all' && t !== team);
     });
+    chipsEl.querySelectorAll('.td-sc-chip').forEach(function(c){
+      var t = c.getAttribute('data-team');
+      c.style.opacity = (team === 'all' || t === team) ? '1' : '0.35';
+    });
     dockBtns.forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-dock') === team);
     });
@@ -688,25 +705,30 @@
   });
 
   data.forEach(function(d, idx){
+    var num = idx + 1;
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'td-sc-node');
     g.setAttribute('data-id', d.id);
     g.setAttribute('data-team', d.team);
     g.innerHTML =
       '<circle class="td-sc-ring" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r+6)+'" fill="none" stroke="'+d.color+'" stroke-width="2" opacity="0"/>' +
-      '<circle class="td-sc-dot" style="animation-delay:'+(idx*45)+'ms" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="'+d.color+'" fill-opacity="0.88" stroke="#06080C" stroke-width="2"/>' +
-      '<text x="'+d.x+'" y="'+(d.y - d.r - 7)+'" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#E8ECF2">'+d.label+'</text>';
+      '<circle class="td-sc-dot" style="animation-delay:'+(idx*45)+'ms" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="'+d.color+'" fill-opacity="0.92" stroke="#06080C" stroke-width="2"/>' +
+      '<text x="'+d.x+'" y="'+(d.y + 4)+'" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#06080C" pointer-events="none">'+num+'</text>' +
+      '<text x="'+d.x+'" y="'+(d.y - d.r - 6)+'" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#E8ECF2">'+d.label+'</text>';
     g.addEventListener('click', function(){ selectPoint(d.id); });
     g.addEventListener('mouseenter', function(){ selectPoint(d.id); });
     nodesG.appendChild(g);
   });
 
-  data.slice(0, 6).forEach(function(d){
+  data.forEach(function(d, idx){
+    var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'td-sc-chip';
     btn.setAttribute('data-id', d.id);
-    btn.innerHTML = '<span style="font-size:12.5px;font-weight:600;color:#E8ECF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.label + '</span><span style="width:8px;height:8px;border-radius:999px;background:' + d.color + ';flex:none"></span>';
+    btn.setAttribute('data-team', d.team);
+    btn.style.padding = '7px 10px';
+    btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:7px;min-width:0"><span style="font-family:Space Grotesk,sans-serif;font-size:11px;font-weight:700;color:#06080C;background:'+d.color+';border-radius:6px;padding:1px 5px;flex:none">'+num+'</span><span style="font-size:12px;font-weight:600;color:#E8ECF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.label + '</span></span><span style="font-size:10.5px;font-weight:600;color:'+d.color+';flex:none">→</span>';
     btn.addEventListener('click', function(){
       applyFilter('all');
       pills.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-team') === 'all'); });
