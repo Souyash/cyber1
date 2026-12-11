@@ -388,8 +388,9 @@
     0%{opacity:.45;transform:translateY(5px)}
     100%{opacity:1;transform:translateY(0)}
   }
-  #coverage-map .td-bg-glow{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(620px 340px at 82% 18%, rgba(77,141,255,0.14), transparent 65%), radial-gradient(560px 320px at 16% 82%, rgba(225,29,46,0.12), transparent 65%), radial-gradient(460px 260px at 50% 50%, rgba(192,38,211,0.07), transparent 70%);animation:td-bg-orbit 14s ease-in-out infinite}
-  #coverage-map .td-bg-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;animation:td-grid-drift 18s linear infinite;mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.9) 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.9) 35%,transparent 85%)}
+  #coverage-map .td-bg-glow{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(680px 380px at 82% 22%, rgba(225,29,46,0.16), transparent 65%), radial-gradient(640px 360px at 18% 78%, rgba(77,141,255,0.16), transparent 65%), radial-gradient(500px 300px at 52% 48%, rgba(192,38,211,0.09), transparent 70%);animation:td-bg-orbit 14s ease-in-out infinite}
+  #coverage-map .td-bg-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.045) 1px,transparent 1px);background-size:48px 48px;animation:td-grid-drift 18s linear infinite}
+  #coverage-map .td-glass{background:rgba(9,13,20,0.58) !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   #coverage-map .td-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   #coverage-map .td-kpi-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
   #coverage-map .td-kpi-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.45)}
@@ -430,28 +431,28 @@
   </div>
 
   <div class="td-kpi-grid">
-    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(255,90,100,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div class="td-kpi-card td-glass" style="padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,90,100,0.28); display: flex; align-items: center; justify-content: space-between; gap: 12px">
       <div style="display: flex; flex-direction: column; gap: 3px">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #FF5A64">SERVICES</span>
         <span style="font-size: 13px; color: #A9B3C1">Across 6 teams</span>
       </div>
       <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">33</span>
     </div>
-    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(77,141,255,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div class="td-kpi-card td-glass" style="padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(77,141,255,0.28); display: flex; align-items: center; justify-content: space-between; gap: 12px">
       <div style="display: flex; flex-direction: column; gap: 3px">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #4D8DFF">VERIFICATION</span>
         <span style="font-size: 13px; color: #A9B3C1">Manual PoC proof</span>
       </div>
       <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">100%</span>
     </div>
-    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(232,121,249,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div class="td-kpi-card td-glass" style="padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(232,121,249,0.28); display: flex; align-items: center; justify-content: space-between; gap: 12px">
       <div style="display: flex; flex-direction: column; gap: 3px">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #E879F9">SCOPING</span>
         <span style="font-size: 13px; color: #A9B3C1">Fixed quote SLA</span>
       </div>
       <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">&lt;24h</span>
     </div>
-    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(74,222,128,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div class="td-kpi-card td-glass" style="padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(74,222,128,0.28); display: flex; align-items: center; justify-content: space-between; gap: 12px">
       <div style="display: flex; flex-direction: column; gap: 3px">
         <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #4ADE80">ASSURANCE</span>
         <span style="font-size: 13px; color: #A9B3C1">Fix verification</span>
@@ -461,7 +462,7 @@
   </div>
 
   <div class="td-scatter-layout">
-    <div style="padding: 24px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
+    <div class="td-glass" style="padding: 24px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
         <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">EXPOSURE FREQUENCY × BUSINESS IMPACT</span>
         <div id="td-sc-pills" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -474,7 +475,7 @@
         </div>
       </div>
 
-      <div style="width: 100%; overflow: hidden; border-radius: 12px; background: #070A10; border: 1px solid rgba(255,255,255,0.06); padding: 8px">
+      <div style="width: 100%; overflow: hidden; border-radius: 12px; background: rgba(6,8,12,0.45); border: 1px solid rgba(255,255,255,0.08); padding: 8px">
         <svg id="td-scatter-svg" viewBox="0 0 640 360" style="width: 100%; height: auto; display: block" role="img" aria-label="Combined risk and control scatter chart">
           <defs>
             <radialGradient id="td-crit-zone" cx="85%" cy="18%" r="55%">
@@ -508,8 +509,8 @@
       </div>
     </div>
 
-    <div style="padding: 24px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
-      <div id="td-ins-card" class="td-ins-card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #080C12; border: 1px solid rgba(255,255,255,0.10)">
+    <div class="td-glass" style="padding: 24px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; gap: 16px">
+      <div id="td-ins-card" class="td-ins-card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: rgba(6,8,12,0.55); border: 1px solid rgba(255,255,255,0.12)">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
           <span id="td-ins-team" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">RED TEAM</span>
           <span id="td-ins-zone" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,90,100,0.14); color: #FF9EA4">Critical Priority</span>
