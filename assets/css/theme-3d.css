@@ -1,0 +1,88 @@
+/* Experimental 3D Theme Layer — easily reversible */
+
+/* 1. Perspective containers */
+[data-slot="g.services"],
+[data-slot="teams"],
+[data-slot="plans"],
+[data-slot="steps"],
+[data-slot="shield"],
+#coverage-map .td-kpi-grid,
+#coverage-map .td-scatter-layout {
+  perspective: 1200px;
+}
+
+/* 2. 3D Beveled Surface Cards */
+.td-lift,
+#coverage-map .td-glass,
+#coverage-map .td-kpi-card,
+.td-step-btn,
+#hww-detail,
+[data-slot="steps"] > li {
+  transform-style: preserve-3d;
+  border-bottom-width: 3px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 14px 28px -8px rgba(0, 0, 0, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .td-lift:hover,
+  #coverage-map .td-kpi-card:hover,
+  .td-step-btn:hover {
+    transform: translateY(-6px) rotateX(2.2deg) rotateY(-1.2deg) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 24px 44px -10px rgba(0, 0, 0, 0.78),
+      0 0 24px rgba(77, 141, 255, 0.14);
+  }
+}
+
+/* 3. Pop-out 3D Mascots */
+.td-svc-mascot,
+.td-home-mascot {
+  transform: translateZ(24px);
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.78)) !important;
+}
+
+/* 4. 3D Tactile Push-Buttons & Pills */
+[data-slot="s.actions"] a,
+#coverage-map .td-map-pill,
+#coverage-map .td-sc-chip,
+#td-ins-link {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 rgba(0, 0, 0, 0.5),
+    0 8px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+[data-slot="s.actions"] a:active,
+#coverage-map .td-map-pill:active,
+#coverage-map .td-sc-chip:active,
+#td-ins-link:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 0 rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. 3D Isometric Perspective Cyber Floor on Coverage Map */
+#coverage-map .td-bg-grid {
+  transform: perspective(680px) rotateX(26deg) scale(1.28);
+  transform-origin: center 68%;
+  opacity: 0.85;
+}
+
+/* 6. 3D Depth on Scatter Dots */
+#td-scatter-svg .td-sc-dot {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+}
+
+/* 7. 3D Hero Radar Glow */
+[data-dc="Main"] section:first-of-type div[style*="aspect-ratio: 1 / 1"] > svg {
+  filter: drop-shadow(0 20px 40px rgba(225, 29, 46, 0.22));
+}
