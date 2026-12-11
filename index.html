@@ -359,18 +359,56 @@
 </div>
 </section>
 
-<section id="coverage-map" style="padding: 88px 0; background: radial-gradient(900px 420px at 80% 10%, rgba(77,141,255,0.08), transparent 65%), radial-gradient(700px 380px at 15% 85%, rgba(225,29,46,0.08), transparent 65%), #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
+<section id="coverage-map" style="position: relative; overflow: hidden; padding: 88px 0; background: #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
 <style>
+  @keyframes td-bg-orbit{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-3%,2%,0) scale(1.06)}
+  }
+  @keyframes td-grid-drift{
+    0%{background-position:0 0,0 0}
+    100%{background-position:48px 48px,48px 48px}
+  }
+  @keyframes td-scan-sweep{
+    0%{transform:translateX(0);opacity:0}
+    10%{opacity:.55}
+    90%{opacity:.55}
+    100%{transform:translateX(552px);opacity:0}
+  }
+  @keyframes td-ring-pulse{
+    0%{transform:scale(1);opacity:.85}
+    70%{transform:scale(1.55);opacity:0}
+    100%{transform:scale(1.55);opacity:0}
+  }
+  @keyframes td-dot-pop{
+    0%{opacity:0;transform:scale(.4)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  @keyframes td-ins-swap{
+    0%{opacity:.45;transform:translateY(5px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  #coverage-map .td-bg-glow{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(620px 340px at 82% 18%, rgba(77,141,255,0.14), transparent 65%), radial-gradient(560px 320px at 16% 82%, rgba(225,29,46,0.12), transparent 65%), radial-gradient(460px 260px at 50% 50%, rgba(192,38,211,0.07), transparent 70%);animation:td-bg-orbit 14s ease-in-out infinite}
+  #coverage-map .td-bg-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;animation:td-grid-drift 18s linear infinite;mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.9) 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.9) 35%,transparent 85%)}
   #coverage-map .td-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  #coverage-map .td-kpi-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  #coverage-map .td-kpi-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.45)}
   #coverage-map .td-scatter-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,0.95fr);gap:22px;align-items:stretch}
   #coverage-map .td-map-pill{cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:#090D14;color:#C3CBD6;font-size:12.5px;font-weight:600;font-family:Inter,sans-serif;transition:all .2s ease}
   #coverage-map .td-map-pill:hover{border-color:rgba(255,255,255,0.32);color:#FFFFFF}
   #coverage-map .td-map-pill.active{background:rgba(255,255,255,0.1);border-color:var(--pill-c,#4D8DFF);color:#FFFFFF;box-shadow:0 0 16px rgba(77,141,255,0.18)}
-  #coverage-map .td-sc-node{cursor:pointer;transition:opacity .25s ease,transform .25s ease}
-  #coverage-map .td-sc-node:hover .td-sc-dot{r:11}
+  #coverage-map .td-sc-node{cursor:pointer;transition:opacity .25s ease}
+  #coverage-map .td-sc-dot{transition:r .2s ease,filter .2s ease;transform-box:fill-box;transform-origin:center;animation:td-dot-pop .5s cubic-bezier(.22,1,.36,1) both}
+  #coverage-map .td-sc-node:hover .td-sc-dot{r:11.5;filter:drop-shadow(0 0 8px currentColor)}
   #coverage-map .td-sc-node.is-dim{opacity:.18}
-  #coverage-map .td-sc-chip{cursor:pointer;padding:9px 12px;border-radius:10px;background:#090D14;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-family:Inter,sans-serif;transition:border-color .2s ease,background .2s ease}
-  #coverage-map .td-sc-chip:hover,#coverage-map .td-sc-chip.active{border-color:rgba(255,255,255,0.28);background:#101622}
+  #coverage-map .td-sc-ring-pulse{transform-box:fill-box;transform-origin:center;animation:td-ring-pulse 2s cubic-bezier(0.22,1,0.36,1) infinite}
+  #coverage-map .td-scan-line{animation:td-scan-sweep 6.5s linear infinite}
+  #coverage-map .td-ins-card.is-anim{animation:td-ins-swap .28s ease}
+  #coverage-map .td-sc-chip{cursor:pointer;padding:9px 12px;border-radius:10px;background:#090D14;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-family:Inter,sans-serif;transition:border-color .2s ease,background .2s ease,transform .18s ease}
+  #coverage-map .td-sc-chip:hover,#coverage-map .td-sc-chip.active{border-color:rgba(255,255,255,0.28);background:#101622;transform:translateY(-1px)}
+  @media (prefers-reduced-motion: reduce){
+    #coverage-map .td-bg-glow,#coverage-map .td-bg-grid,#coverage-map .td-scan-line,#coverage-map .td-sc-ring-pulse{animation:none !important}
+  }
   @media (max-width: 960px){
     #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     #coverage-map .td-scatter-layout{grid-template-columns:1fr}
@@ -379,7 +417,9 @@
     #coverage-map .td-kpi-grid{grid-template-columns:1fr}
   }
 </style>
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<div class="td-bg-glow" aria-hidden="true"></div>
+<div class="td-bg-grid" aria-hidden="true"></div>
+<div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
     <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
       <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Combined Risk &amp; Control Scatter Map</span>
@@ -443,6 +483,9 @@
             </radialGradient>
           </defs>
           <rect x="64" y="20" width="552" height="292" fill="url(#td-crit-zone)" rx="6"/>
+          <g class="td-scan-line">
+            <line x1="64" y1="20" x2="64" y2="312" stroke="rgba(77,141,255,0.45)" stroke-width="1.5"/>
+          </g>
           <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
             <line x1="64" y1="93" x2="616" y2="93"/>
             <line x1="64" y1="166" x2="616" y2="166" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.14)"/>
@@ -466,7 +509,7 @@
     </div>
 
     <div style="padding: 24px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #080C12; border: 1px solid rgba(255,255,255,0.10)">
+      <div id="td-ins-card" class="td-ins-card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #080C12; border: 1px solid rgba(255,255,255,0.10)">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
           <span id="td-ins-team" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">RED TEAM</span>
           <span id="td-ins-zone" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,90,100,0.14); color: #FF9EA4">Critical Priority</span>
@@ -507,6 +550,7 @@
   var nodesG = document.getElementById('td-sc-nodes');
   var chipsEl = document.getElementById('td-sc-chips');
   var pills = document.querySelectorAll('#td-sc-pills .td-map-pill');
+  var insCard = document.getElementById('td-ins-card');
   var insTeam = document.getElementById('td-ins-team');
   var insZone = document.getElementById('td-ins-zone');
   var insTitle = document.getElementById('td-ins-title');
@@ -530,11 +574,19 @@
     insLink.href = d.href;
     insLink.textContent = 'Explore ' + d.teamName + ' \u2192';
     insLink.style.borderColor = d.color + '66';
+    if (insCard) {
+      insCard.classList.remove('is-anim');
+      void insCard.offsetWidth;
+      insCard.classList.add('is-anim');
+    }
 
     nodesG.querySelectorAll('.td-sc-node').forEach(function(g){
       var isAct = g.getAttribute('data-id') === id;
       var ring = g.querySelector('.td-sc-ring');
-      if (ring) ring.setAttribute('opacity', isAct ? '0.9' : '0');
+      if (ring) {
+        ring.setAttribute('opacity', isAct ? '0.9' : '0');
+        ring.classList.toggle('td-sc-ring-pulse', isAct);
+      }
     });
     chipsEl.querySelectorAll('.td-sc-chip').forEach(function(c){
       c.classList.toggle('active', c.getAttribute('data-id') === id);
@@ -553,14 +605,14 @@
     }
   }
 
-  data.forEach(function(d){
+  data.forEach(function(d, idx){
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'td-sc-node');
     g.setAttribute('data-id', d.id);
     g.setAttribute('data-team', d.team);
     g.innerHTML =
       '<circle class="td-sc-ring" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r+6)+'" fill="none" stroke="'+d.color+'" stroke-width="2" opacity="0"/>' +
-      '<circle class="td-sc-dot" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="'+d.color+'" fill-opacity="0.88" stroke="#06080C" stroke-width="2"/>' +
+      '<circle class="td-sc-dot" style="animation-delay:'+(idx*45)+'ms" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="'+d.color+'" fill-opacity="0.88" stroke="#06080C" stroke-width="2"/>' +
       '<text x="'+d.x+'" y="'+(d.y - d.r - 6)+'" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#E8ECF2">'+d.label+'</text>';
     g.addEventListener('click', function(){ selectPoint(d.id); });
     g.addEventListener('mouseenter', function(){ selectPoint(d.id); });
