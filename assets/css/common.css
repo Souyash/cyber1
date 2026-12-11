@@ -94,6 +94,19 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
    Tablet & Mobile Navigation (<= 959px) — Desktop >= 960px stays untouched
    ========================================================================== */
 @media (max-width:959px){
+  body > div[data-dc]{
+    overflow-x:clip !important;
+  }
+  header[data-dc="Header"]{
+    position:sticky !important;
+    top:0;
+    z-index:60;
+    transition:transform .28s cubic-bezier(0.22,1,0.36,1);
+    will-change:transform;
+  }
+  header[data-dc="Header"].td-hdr-hidden{
+    transform:translateY(-100%);
+  }
   header[data-dc="Header"] > div:first-child > div{
     padding:7px 16px !important;
     font-size:12.5px !important;

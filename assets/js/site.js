@@ -290,6 +290,20 @@
       });
       nav.appendChild(burger);
     }
+
+    var lastY = window.scrollY || 0, hdrTick = false;
+    window.addEventListener('scroll', function () {
+      if (hdrTick) return;
+      hdrTick = true;
+      window.requestAnimationFrame(function () {
+        hdrTick = false;
+        if (window.innerWidth > 959 || mobileOpen) { h.classList.remove('td-hdr-hidden'); return; }
+        var y = window.scrollY || 0;
+        if (y > 90 && y > lastY + 6) h.classList.add('td-hdr-hidden');
+        else if (y < lastY - 4 || y <= 40) h.classList.remove('td-hdr-hidden');
+        lastY = y;
+      });
+    }, { passive: true });
   }
 
   /* ---------------- Home: team switching ---------------- */
