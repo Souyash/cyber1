@@ -18,14 +18,14 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/common.css?v=14">
+<link rel="stylesheet" href="assets/css/common.css?v=15">
 <link rel="stylesheet" href="assets/css/pages/index.css">
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/site.js?v=7" defer></script>
 </head>
 <body data-page="home">
-<div data-dc="Main" style="min-height: 100vh; background: #06080C; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; overflow-x: hidden">
+<div data-dc="Main" style="min-height: 100vh; background: #06080C; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
 
 <header data-dc="Header" data-props="{&quot;active&quot;:&quot;home&quot;,&quot;strip&quot;:&quot;red&quot;}" data-on-mouseleave="close" style="position: relative; z-index: 60; font-family: Inter, system-ui, sans-serif; color: #E8ECF2; background: #06080C">
 <div style="background: var(--t-btn); color: #FFFFFF">
@@ -411,8 +411,8 @@
     #coverage-map .td-bg-glow,#coverage-map .td-bg-grid,#coverage-map .td-scan-line,#coverage-map .td-sc-ring-pulse{animation:none !important}
   }
   @media (min-width: 961px){
-    #coverage-map{min-height:230vh}
-    #coverage-map .td-sc-sticky{position:sticky;top:72px}
+    #coverage-map{min-height:280vh}
+    #coverage-map .td-sc-sticky{position:sticky;top:68px}
   }
   @media (max-width: 960px){
     #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

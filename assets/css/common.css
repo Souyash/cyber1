@@ -1,6 +1,6 @@
 /* TrapsDetect shared styles */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}
-body{margin:0;background:#06080C;overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;max-width:100%}
+body{margin:0;background:#06080C;overflow-x:clip;max-width:100%}
 *,*::before,*::after{box-sizing:border-box}
 [data-if]{display:contents}
 [data-if][hidden]{display:none}
