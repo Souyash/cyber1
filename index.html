@@ -507,15 +507,42 @@
           <g id="td-sc-nodes"></g>
         </svg>
       </div>
+      <div id="td-sc-dock" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <button type="button" class="td-sc-chip" data-dock="red" style="flex-direction: column; align-items: center; text-align: center; padding: 8px 6px; gap: 4px">
+          <img src="assets/img/pose-red-kick.webp" alt="" aria-hidden="true" style="width: 46px; height: 42px; object-fit: contain; display: block" loading="lazy">
+          <span style="font-size: 11px; font-weight: 700; color: #FF5A64">Red Team</span>
+        </button>
+        <button type="button" class="td-sc-chip" data-dock="blue" style="flex-direction: column; align-items: center; text-align: center; padding: 8px 6px; gap: 4px">
+          <img src="assets/img/pose-blue-typing.webp" alt="" aria-hidden="true" style="width: 46px; height: 42px; object-fit: contain; display: block" loading="lazy">
+          <span style="font-size: 11px; font-weight: 700; color: #4D8DFF">Blue Team</span>
+        </button>
+        <button type="button" class="td-sc-chip" data-dock="ai" style="flex-direction: column; align-items: center; text-align: center; padding: 8px 6px; gap: 4px">
+          <img src="assets/img/pose-purple-skate.webp" alt="" aria-hidden="true" style="width: 46px; height: 42px; object-fit: contain; display: block" loading="lazy">
+          <span style="font-size: 11px; font-weight: 700; color: #E879F9">AI Security</span>
+        </button>
+        <button type="button" class="td-sc-chip" data-dock="infra" style="flex-direction: column; align-items: center; text-align: center; padding: 8px 6px; gap: 4px">
+          <img src="assets/img/pose-green-jump.webp" alt="" aria-hidden="true" style="width: 46px; height: 42px; object-fit: contain; display: block" loading="lazy">
+          <span style="font-size: 11px; font-weight: 700; color: #4ADE80">Infra</span>
+        </button>
+        <button type="button" class="td-sc-chip" data-dock="shield" style="flex-direction: column; align-items: center; text-align: center; padding: 8px 6px; gap: 4px">
+          <img src="assets/img/pose-amber-street.webp" alt="" aria-hidden="true" style="width: 46px; height: 42px; object-fit: contain; display: block" loading="lazy">
+          <span style="font-size: 11px; font-weight: 700; color: #2DD4BF">Shield</span>
+        </button>
+      </div>
     </div>
 
     <div class="td-glass" style="padding: 24px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); display: flex; flex-direction: column; gap: 16px">
       <div id="td-ins-card" class="td-ins-card" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: rgba(6,8,12,0.55); border: 1px solid rgba(255,255,255,0.12)">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-          <span id="td-ins-team" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">RED TEAM</span>
-          <span id="td-ins-zone" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,90,100,0.14); color: #FF9EA4">Critical Priority</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <span id="td-ins-team" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">RED TEAM</span>
+              <span id="td-ins-zone" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,90,100,0.14); color: #FF9EA4">Critical Priority</span>
+            </div>
+            <h3 id="td-ins-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.25; color: #FFFFFF">Broken APIs &amp; Auth (BOLA)</h3>
+          </div>
+          <img id="td-ins-pose" src="assets/img/pose-red-kick.webp" alt="" aria-hidden="true" style="flex: none; width: 72px; height: 64px; object-fit: contain; object-position: center bottom; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6))" loading="lazy">
         </div>
-        <h3 id="td-ins-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.25; color: #FFFFFF">Broken APIs &amp; Auth (BOLA)</h3>
         <p id="td-ins-desc" style="margin: 0; font-size: 14px; line-height: 1.55; color: #A9B3C1">Attackers bypass UI checks to hit REST &amp; GraphQL endpoints directly, reading or altering other users' records.</p>
         <div style="padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 6px">
           <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #8C97A6">MAPPED SERVICES</span>
@@ -534,24 +561,26 @@
 <script>
 (function(){
   var data = [
-    { id:'api',    team:'red',    label:'API / BOLA',       title:'Broken APIs & Auth (BOLA)',        x:555, y:58,  r:10, color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'Attackers bypass UI checks to hit REST & GraphQL endpoints directly, reading or altering other users\u2019 records.', svc:'API Penetration Testing · VAPT · Mobile App Pentest', href:'red-team.html' },
-    { id:'ad',     team:'red',    label:'Lateral AD',       title:'Internal Network & AD Escalation', x:455, y:74,  r:9,  color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'One phished laptop lets an attacker pivot across flat segments toward domain admin.', svc:'Network Penetration Testing · Attack Surface Management', href:'red-team.html' },
-    { id:'llm',    team:'red',    label:'Prompt Inject',    title:'LLM Prompt Injection & Jailbreak', x:495, y:122, r:8,  color:'#FF5A64', teamName:'Red Team',        zone:'High Frequency',    desc:'Crafted prompts trick chatbots or agents into leaking system prompts, user data, or calling unsafe tools.', svc:'AI & LLM Security Assessments · Runtime Guardrails', href:'red-team.html' },
-    { id:'iam',    team:'blue',   label:'IAM / MFA',        title:'Over-Privileged IAM & Weak MFA',   x:535, y:92,  r:10, color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Stolen credentials and standing admin privileges sit behind most serious cloud and office breaches.', svc:'Identity & Access Management · CIS Hardening', href:'blue-team.html' },
-    { id:'cloud',  team:'blue',   label:'Cloud Drift',      title:'Cloud Misconfig & Unpatched Hosts',x:430, y:108, r:9,  color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Public storage buckets, permissive roles, and configuration drift expose workloads between audits.', svc:'Cloud Security · Vulnerability & Exposure Management', href:'blue-team.html' },
-    { id:'guard',  team:'ai',     label:'Agent Abuse',      title:'Unsafe AI Agent Tool Access',      x:410, y:56,  r:9,  color:'#E879F9', teamName:'AI Security',     zone:'Critical Priority', desc:'Agents with broad API or MCP credentials can delete data or send external messages without approval.', svc:'Agentic Privilege & IAM · Runtime AI Guardrails', href:'ai-security.html' },
-    { id:'shadow', team:'ai',     label:'Shadow AI',        title:'Shadow AI & Data Leakage',         x:515, y:155, r:8,  color:'#E879F9', teamName:'AI Security',     zone:'High Frequency',    desc:'Staff paste confidential client files and source code into unapproved public AI tools.', svc:'Enterprise AI & SaaS Security · Self-Hosted LLM', href:'ai-security.html' },
-    { id:'net',    team:'infra',  label:'Flat Network',     title:'Unsegmented Networks & Firewalls', x:365, y:132, r:9,  color:'#4ADE80', teamName:'Infrastructure',  zone:'High Impact',       desc:'Legacy any-any firewall rules and flat VLANs let one infected device reach servers and backups.', svc:'Network Design · Firewall Configuration · Security Architecture', href:'infrastructure.html' },
-    { id:'srv',    team:'infra',  label:'Server Patch',     title:'Unmonitored & Unpatched Servers',  x:295, y:198, r:8,  color:'#4ADE80', teamName:'Infrastructure',  zone:'Baseline Hygiene',  desc:'Servers without tested backups or monthly patch baselines fail silently when an incident hits.', svc:'Server Administration · Datacentre Design', href:'infrastructure.html' },
-    { id:'phish',  team:'shield', label:'Phishing/UPI',     title:'Phishing, UPI & Social Scams',     x:575, y:186, r:10, color:'#FBBF24', teamName:'Academy',         zone:'High Frequency',    desc:'Lookalike domains, fake invoices, and urgent payment traps target finance, ops, and families.', svc:'Phishing Awareness Training · Cyber Awareness & Coaching', href:'academy.html' },
-    { id:'creat',  team:'shield', label:'Account Hijack',   title:'Creator & Executive Takeover',     x:465, y:214, r:9,  color:'#2DD4BF', teamName:'Shield',          zone:'Targeted Risk',     desc:'Session-stealing malware, SIM swaps, and fake brand deals hijack channels and executive accounts.', svc:'Shield Creator · Shield Executive · Breach Remediation', href:'shield.html' },
-    { id:'home',   team:'shield', label:'Home / Office',    title:'Unsecured Home & Office Wi-Fi',    x:240, y:248, r:8,  color:'#2DD4BF', teamName:'Shield',          zone:'Baseline Hygiene',  desc:'Default router passwords, shared Wi-Fi, and unprotected staff laptops leave small teams exposed.', svc:'Shield Home · Shield Office', href:'shield.html' }
+    { id:'api',    team:'red',    pose:'assets/img/pose-red-kick.webp',     label:'API / BOLA',       title:'Broken APIs & Auth (BOLA)',        x:555, y:58,  r:10, color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'Attackers bypass UI checks to hit REST & GraphQL endpoints directly, reading or altering other users\u2019 records.', svc:'API Penetration Testing · VAPT · Mobile App Pentest', href:'red-team.html' },
+    { id:'ad',     team:'red',    pose:'assets/img/pose-red-sprint.webp',   label:'Lateral AD',       title:'Internal Network & AD Escalation', x:455, y:74,  r:9,  color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'One phished laptop lets an attacker pivot across flat segments toward domain admin.', svc:'Network Penetration Testing · Attack Surface Management', href:'red-team.html' },
+    { id:'llm',    team:'red',    pose:'assets/img/pose-red-typing.webp',   label:'Prompt Inject',    title:'LLM Prompt Injection & Jailbreak', x:495, y:122, r:8,  color:'#FF5A64', teamName:'Red Team',        zone:'High Frequency',    desc:'Crafted prompts trick chatbots or agents into leaking system prompts, user data, or calling unsafe tools.', svc:'AI & LLM Security Assessments · Runtime Guardrails', href:'red-team.html' },
+    { id:'iam',    team:'blue',   pose:'assets/img/pose-blue-street.webp',  label:'IAM / MFA',        title:'Over-Privileged IAM & Weak MFA',   x:535, y:92,  r:10, color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Stolen credentials and standing admin privileges sit behind most serious cloud and office breaches.', svc:'Identity & Access Management · CIS Hardening', href:'blue-team.html' },
+    { id:'cloud',  team:'blue',   pose:'assets/img/pose-blue-jump.webp',    label:'Cloud Drift',      title:'Cloud Misconfig & Unpatched Hosts',x:430, y:108, r:9,  color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Public storage buckets, permissive roles, and configuration drift expose workloads between audits.', svc:'Cloud Security · Vulnerability & Exposure Management', href:'blue-team.html' },
+    { id:'guard',  team:'ai',     pose:'assets/img/pose-purple-typing.webp',label:'Agent Abuse',      title:'Unsafe AI Agent Tool Access',      x:410, y:56,  r:9,  color:'#E879F9', teamName:'AI Security',     zone:'Critical Priority', desc:'Agents with broad API or MCP credentials can delete data or send external messages without approval.', svc:'Agentic Privilege & IAM · Runtime AI Guardrails', href:'ai-security.html' },
+    { id:'shadow', team:'ai',     pose:'assets/img/pose-purple-skate.webp', label:'Shadow AI',        title:'Shadow AI & Data Leakage',         x:515, y:155, r:8,  color:'#E879F9', teamName:'AI Security',     zone:'High Frequency',    desc:'Staff paste confidential client files and source code into unapproved public AI tools.', svc:'Enterprise AI & SaaS Security · Self-Hosted LLM', href:'ai-security.html' },
+    { id:'net',    team:'infra',  pose:'assets/img/pose-green-typing.webp', label:'Flat Network',     title:'Unsegmented Networks & Firewalls', x:365, y:132, r:9,  color:'#4ADE80', teamName:'Infrastructure',  zone:'High Impact',       desc:'Legacy any-any firewall rules and flat VLANs let one infected device reach servers and backups.', svc:'Network Design · Firewall Configuration · Security Architecture', href:'infrastructure.html' },
+    { id:'srv',    team:'infra',  pose:'assets/img/pose-green-street.webp', label:'Server Patch',     title:'Unmonitored & Unpatched Servers',  x:295, y:198, r:8,  color:'#4ADE80', teamName:'Infrastructure',  zone:'Baseline Hygiene',  desc:'Servers without tested backups or monthly patch baselines fail silently when an incident hits.', svc:'Server Administration · Datacentre Design', href:'infrastructure.html' },
+    { id:'phish',  team:'shield', pose:'assets/img/pose-amber-typing.webp', label:'Phishing/UPI',     title:'Phishing, UPI & Social Scams',     x:575, y:186, r:10, color:'#FBBF24', teamName:'Academy',         zone:'High Frequency',    desc:'Lookalike domains, fake invoices, and urgent payment traps target finance, ops, and families.', svc:'Phishing Awareness Training · Cyber Awareness & Coaching', href:'academy.html' },
+    { id:'creat',  team:'shield', pose:'assets/img/pose-amber-kick.webp',   label:'Account Hijack',   title:'Creator & Executive Takeover',     x:465, y:214, r:9,  color:'#2DD4BF', teamName:'Shield',          zone:'Targeted Risk',     desc:'Session-stealing malware, SIM swaps, and fake brand deals hijack channels and executive accounts.', svc:'Shield Creator · Shield Executive · Breach Remediation', href:'shield.html' },
+    { id:'home',   team:'shield', pose:'assets/img/pose-green-skate.webp',  label:'Home / Office',    title:'Unsecured Home & Office Wi-Fi',    x:240, y:248, r:8,  color:'#2DD4BF', teamName:'Shield',          zone:'Baseline Hygiene',  desc:'Default router passwords, shared Wi-Fi, and unprotected staff laptops leave small teams exposed.', svc:'Shield Home · Shield Office', href:'shield.html' }
   ];
 
   var nodesG = document.getElementById('td-sc-nodes');
   var chipsEl = document.getElementById('td-sc-chips');
   var pills = document.querySelectorAll('#td-sc-pills .td-map-pill');
+  var dockBtns = document.querySelectorAll('#td-sc-dock [data-dock]');
   var insCard = document.getElementById('td-ins-card');
+  var insPose = document.getElementById('td-ins-pose');
   var insTeam = document.getElementById('td-ins-team');
   var insZone = document.getElementById('td-ins-zone');
   var insTitle = document.getElementById('td-ins-title');
@@ -575,6 +604,7 @@
     insLink.href = d.href;
     insLink.textContent = 'Explore ' + d.teamName + ' \u2192';
     insLink.style.borderColor = d.color + '66';
+    if (insPose && d.pose) insPose.src = d.pose;
     if (insCard) {
       insCard.classList.remove('is-anim');
       void insCard.offsetWidth;
@@ -600,11 +630,22 @@
       var t = g.getAttribute('data-team');
       g.classList.toggle('is-dim', team !== 'all' && t !== team);
     });
+    dockBtns.forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-dock') === team);
+    });
     if (team !== 'all') {
       var first = data.find(function(x){ return x.team === team; });
       if (first) selectPoint(first.id);
     }
   }
+  dockBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-dock');
+      var next = (activeTeam === t) ? 'all' : t;
+      pills.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-team') === next); });
+      applyFilter(next);
+    });
+  });
 
   data.forEach(function(d, idx){
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
