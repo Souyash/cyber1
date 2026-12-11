@@ -428,7 +428,7 @@ body[data-page="academy"]{--card-accent:#FBBF24;--card-glow:rgba(217,119,6,0.18)
     top:-22px !important;
     right:8px !important;
   }
-  img.td-svc-mascot[src*="cyber-spark"]{
+  img.td-svc-mascot[src*="pose-"]{
     width:52px !important;
     top:-16px !important;
     right:10px !important;
