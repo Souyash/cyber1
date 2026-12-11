@@ -359,6 +359,191 @@
 </div>
 </section>
 
+<section id="coverage-map" style="padding: 96px 0; background: radial-gradient(900px 420px at 80% 10%, rgba(77,141,255,0.08), transparent 65%), radial-gradient(700px 380px at 15% 85%, rgba(225,29,46,0.08), transparent 65%), #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
+<style>
+  #coverage-map .td-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  #coverage-map .td-map-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr);gap:24px;align-items:stretch}
+  #coverage-map .td-map-pill{cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:#0C1017;color:#C3CBD6;font-size:12.5px;font-weight:600;font-family:Inter,sans-serif;transition:all .2s ease}
+  #coverage-map .td-map-pill:hover{border-color:rgba(255,255,255,0.3);color:#FFFFFF}
+  #coverage-map .td-map-pill.active{background:rgba(255,255,255,0.1);border-color:var(--pill-c,#4D8DFF);color:#FFFFFF;box-shadow:0 0 16px rgba(77,141,255,0.18)}
+  #coverage-map .td-bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden;position:relative}
+  #coverage-map .td-bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+  #coverage-map.is-visible .td-bar-fill{width:var(--w,80%)}
+  #coverage-map .td-map-row{padding:14px 16px;border-radius:12px;background:#090D14;border:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+  #coverage-map .td-map-row:hover{border-color:rgba(255,255,255,0.22);transform:translateY(-2px)}
+  @media (max-width: 900px){
+    #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #coverage-map .td-map-grid{grid-template-columns:1fr}
+  }
+  @media (max-width: 520px){
+    #coverage-map .td-kpi-grid{grid-template-columns:1fr}
+  }
+</style>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Mapped Security Coverage</span>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.02em">Every attack path mapped to a verified defense.</h2>
+      <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #A9B3C1">Explore how our six practitioner teams cover your web apps, networks, cloud, AI systems, and people—with zero blind spots.</p>
+    </div>
+    <a href="how-we-work.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(77,141,255,0.45); color: #4D8DFF; font-weight: 600; text-decoration: none">See how we work →</a>
+  </div>
+
+  <div class="td-kpi-grid">
+    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(255,90,100,0.28); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #FF5A64">SERVICE DEPTH</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">33</span>
+      <span style="font-size: 13.5px; color: #A9B3C1">Specialized services across Red, Blue, AI, Infra, Shield &amp; Academy</span>
+    </div>
+    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(77,141,255,0.28); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4D8DFF">FALSE-POSITIVE FILTER</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">100%</span>
+      <span style="font-size: 13.5px; color: #A9B3C1">Findings manually verified with proof-of-concept before reporting</span>
+    </div>
+    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(232,121,249,0.28); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #E879F9">SCOPING TURNAROUND</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">&lt; 24h</span>
+      <span style="font-size: 13.5px; color: #A9B3C1">Fixed-scope proposal and clear quote after your initial call</span>
+    </div>
+    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(74,222,128,0.28); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4ADE80">CLOSED-LOOP FIX</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">Retest</span>
+      <span style="font-size: 13.5px; color: #A9B3C1">Included verification retesting to confirm every gap is closed</span>
+    </div>
+  </div>
+
+  <div class="td-map-grid">
+    <div style="padding: 26px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">COVERAGE RADAR BY PRACTICE</span>
+        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Select a team to inspect its footprint</h3>
+      </div>
+      <div id="td-radar-pills" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" class="td-map-pill active" data-team="all" style="--pill-c:#4D8DFF">Full Stack</button>
+        <button type="button" class="td-map-pill" data-team="red" style="--pill-c:#FF5A64">Red Team</button>
+        <button type="button" class="td-map-pill" data-team="blue" style="--pill-c:#4D8DFF">Blue Team</button>
+        <button type="button" class="td-map-pill" data-team="ai" style="--pill-c:#E879F9">AI Security</button>
+        <button type="button" class="td-map-pill" data-team="infra" style="--pill-c:#4ADE80">Infrastructure</button>
+        <button type="button" class="td-map-pill" data-team="shield" style="--pill-c:#2DD4BF">Shield &amp; Academy</button>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; padding: 8px 0">
+        <svg id="td-radar-svg" viewBox="0 0 340 280" style="width: 100%; max-width: 340px; height: auto" role="img" aria-label="6-axis security coverage radar chart">
+          <g stroke="rgba(255,255,255,0.10)" fill="none" stroke-width="1">
+            <polygon points="170,40 257,90 257,190 170,240 83,190 83,90"/>
+            <polygon points="170,73 228,107 228,173 170,207 112,173 112,107"/>
+            <polygon points="170,107 199,123 199,157 170,173 141,157 141,123"/>
+            <line x1="170" y1="140" x2="170" y2="40"/>
+            <line x1="170" y1="140" x2="257" y2="90"/>
+            <line x1="170" y1="140" x2="257" y2="190"/>
+            <line x1="170" y1="140" x2="170" y2="240"/>
+            <line x1="170" y1="140" x2="83" y2="190"/>
+            <line x1="170" y1="140" x2="83" y2="90"/>
+          </g>
+          <polygon id="td-radar-poly" points="170,48 250,94 248,185 170,232 92,185 90,94" fill="rgba(77,141,255,0.22)" stroke="#4D8DFF" stroke-width="2.5" style="transition: all .35s ease"/>
+          <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#C3CBD6" text-anchor="middle">
+            <text x="170" y="26">Apps &amp; APIs</text>
+            <text x="294" y="88">Cloud &amp; IAM</text>
+            <text x="294" y="200">AI &amp; LLMs</text>
+            <text x="170" y="264">Networks &amp; Infra</text>
+            <text x="44" y="200">Devices &amp; Home</text>
+            <text x="46" y="88">Human Layer</text>
+          </g>
+        </svg>
+      </div>
+      <p id="td-radar-caption" style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #A9B3C1; text-align: center">Combined 360° coverage across offensive testing, defensive hardening, AI guardrails, infrastructure, and human training.</p>
+    </div>
+
+    <div style="padding: 26px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">ATTACK-TO-CONTROL MAPPING</span>
+        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Common exposure vectors &amp; how we close them</h3>
+      </div>
+
+      <a href="red-team.html" class="td-map-row">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Web, API &amp; Auth Flaws (BOLA / OWASP Top 10)</span>
+          <span style="font-size: 12px; font-weight: 700; color: #FF5A64">Red Team →</span>
+        </div>
+        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 94%; background: linear-gradient(90deg, #E11D2E, #FF5A64)"></div></div>
+        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: VAPT · API Penetration Testing · Mobile App Pentest</span>
+      </a>
+
+      <a href="blue-team.html" class="td-map-row">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Over-Privileged IAM, Endpoints &amp; Cloud Drift</span>
+          <span style="font-size: 12px; font-weight: 700; color: #4D8DFF">Blue Team →</span>
+        </div>
+        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 90%; background: linear-gradient(90deg, #1D5FE0, #4D8DFF)"></div></div>
+        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: IAM · CIS Hardening · Exposure Management · Cloud Security</span>
+      </a>
+
+      <a href="ai-security.html" class="td-map-row">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Prompt Injection, Agent Abuse &amp; Shadow AI Leaks</span>
+          <span style="font-size: 12px; font-weight: 700; color: #E879F9">AI Security →</span>
+        </div>
+        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 88%; background: linear-gradient(90deg, #C026D3, #E879F9)"></div></div>
+        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Runtime AI Guardrails · Agentic IAM · Self-Hosted LLMs</span>
+      </a>
+
+      <a href="infrastructure.html" class="td-map-row">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Flat Networks, Legacy Firewalls &amp; Unpatched Servers</span>
+          <span style="font-size: 12px; font-weight: 700; color: #4ADE80">Infrastructure →</span>
+        </div>
+        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 85%; background: linear-gradient(90deg, #16A34A, #4ADE80)"></div></div>
+        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Security Architecture · Network &amp; Firewall Design · Server Admin</span>
+      </a>
+
+      <a href="shield.html" class="td-map-row">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Phishing, UPI Scams, Creator Takeovers &amp; Spyware</span>
+          <span style="font-size: 12px; font-weight: 700; color: #2DD4BF">Shield &amp; Academy →</span>
+        </div>
+        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 92%; background: linear-gradient(90deg, #0D9488, #FBBF24)"></div></div>
+        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Shield Home/Office/Creator · Breach Remediation · Phishing Training</span>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sec = document.getElementById('coverage-map');
+  if (!sec) return;
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.15 });
+    obs.observe(sec);
+  } else { sec.classList.add('is-visible'); }
+
+  var presets = {
+    all:    { pts: '170,48 250,94 248,185 170,232 92,185 90,94', fill: 'rgba(77,141,255,0.22)', stroke: '#4D8DFF', text: 'Combined 360° coverage across offensive testing, defensive hardening, AI guardrails, infrastructure, and human training.' },
+    red:    { pts: '170,44 244,98 232,176 170,206 122,168 96,97', fill: 'rgba(225,29,46,0.24)', stroke: '#FF5A64', text: 'Red Team: deep offensive testing across web/API/mobile, cloud IAM paths, LLM apps, and phishing simulations.' },
+    blue:   { pts: '170,68 252,92 214,165 170,224 106,177 120,111', fill: 'rgba(29,95,224,0.24)', stroke: '#4D8DFF', text: 'Blue Team: continuous exposure management, CIS hardening, IAM, cloud guardrails, and network segmentation.' },
+    ai:     { pts: '170,64 226,108 255,189 170,188 128,164 118,110', fill: 'rgba(192,38,211,0.24)', stroke: '#E879F9', text: 'AI Security: runtime prompt/output guardrails, agentic MCP permissions, stack reviews, and private self-hosted LLMs.' },
+    infra:  { pts: '170,88 232,104 198,156 170,236 108,176 138,122', fill: 'rgba(22,163,74,0.24)', stroke: '#4ADE80', text: 'Infrastructure: zero-trust architecture, segmented LAN/WAN/SD-WAN, datacentre design, firewalls, and server admin.' },
+    shield: { pts: '170,96 208,118 202,158 170,192 88,187 88,93', fill: 'rgba(45,212,191,0.24)', stroke: '#2DD4BF', text: 'Shield & Academy: personal/office/creator device & account lockdown, spyware recovery, and hands-on scam training.' }
+  };
+  var poly = document.getElementById('td-radar-poly');
+  var cap = document.getElementById('td-radar-caption');
+  var pills = sec.querySelectorAll('.td-map-pill');
+  pills.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.getAttribute('data-team');
+      var p = presets[k] || presets.all;
+      pills.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      poly.setAttribute('points', p.pts);
+      poly.setAttribute('fill', p.fill);
+      poly.setAttribute('stroke', p.stroke);
+      cap.textContent = p.text;
+    });
+  });
+})();
+</script>
+</section>
+
 
 <section style="padding: 112px 0; background: #080B10; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 48px">
