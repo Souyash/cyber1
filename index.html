@@ -395,6 +395,7 @@
   #coverage-map .td-kpi-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
   #coverage-map .td-kpi-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.5)}
   #coverage-map .td-scatter-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,0.95fr);gap:20px;align-items:stretch}
+  #coverage-map .td-scatter-layout > *{min-width:0}
   #coverage-map .td-map-pill{cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:#090D14;color:#C3CBD6;font-size:12.5px;font-weight:600;font-family:Inter,sans-serif;transition:all .2s ease}
   #coverage-map .td-map-pill:hover{border-color:rgba(255,255,255,0.32);color:#FFFFFF}
   #coverage-map .td-map-pill.active{background:rgba(255,255,255,0.1);border-color:var(--pill-c,#4D8DFF);color:#FFFFFF;box-shadow:0 0 16px rgba(77,141,255,0.18)}
@@ -415,13 +416,14 @@
     #coverage-map .td-scatter-layout{grid-template-columns:1fr}
   }
   @media (max-width: 768px){
-    #coverage-map{padding:48px 0 !important}
-    #coverage-map .td-sc-sticky{padding:0 14px !important;gap:16px !important}
-    #coverage-map .td-glass{padding:16px 14px !important;border-radius:16px !important}
+    #coverage-map{padding:44px 0 !important}
+    #coverage-map .td-sc-sticky{padding:0 14px !important;gap:14px !important}
+    #coverage-map .td-glass{padding:14px 12px !important;border-radius:16px !important;min-width:0}
     #coverage-map #td-sc-pills{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;max-width:100%}
-    #coverage-map #td-sc-pills .td-map-pill{flex:none;white-space:nowrap}
-    #coverage-map #td-scatter-svg{min-height:270px}
-    #coverage-map #td-sc-dock{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+    #coverage-map #td-sc-pills .td-map-pill{flex:none;white-space:nowrap;font-size:12px;padding:6px 11px}
+    #coverage-map #td-scatter-svg{width:100%;max-width:100%;height:auto}
+    #coverage-map #td-sc-dock{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important}
+    #coverage-map #td-sc-chips{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   }
   @media (max-width: 420px){
     #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -488,34 +490,36 @@
       </div>
 
       <div style="width: 100%; overflow: hidden">
-        <svg id="td-scatter-svg" viewBox="0 0 600 380" style="width: 100%; height: auto; display: block" role="img" aria-label="Combined risk and control scatter chart">
+        <svg id="td-scatter-svg" viewBox="0 0 600 420" style="width: 100%; max-width: 100%; height: auto; display: block" role="img" aria-label="Combined risk and control scatter chart">
           <defs>
-            <radialGradient id="td-crit-zone" cx="85%" cy="18%" r="55%">
-              <stop offset="0%" stop-color="#E11D2E" stop-opacity="0.18"/>
+            <radialGradient id="td-crit-zone" cx="78%" cy="24%" r="58%">
+              <stop offset="0%" stop-color="#E11D2E" stop-opacity="0.20"/>
+              <stop offset="55%" stop-color="#4D8DFF" stop-opacity="0.08"/>
               <stop offset="100%" stop-color="#E11D2E" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <rect x="46" y="18" width="538" height="314" fill="url(#td-crit-zone)" rx="8"/>
+          <rect x="46" y="18" width="538" height="354" fill="url(#td-crit-zone)" rx="8"/>
           <g class="td-scan-line">
-            <line x1="46" y1="18" x2="46" y2="332" stroke="rgba(77,141,255,0.45)" stroke-width="1.5"/>
+            <line x1="46" y1="18" x2="46" y2="372" stroke="rgba(77,141,255,0.45)" stroke-width="1.5"/>
           </g>
           <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
-            <line x1="46" y1="96" x2="584" y2="96"/>
-            <line x1="46" y1="175" x2="584" y2="175" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.16)"/>
-            <line x1="46" y1="254" x2="584" y2="254"/>
-            <line x1="180" y1="18" x2="180" y2="332"/>
-            <line x1="315" y1="18" x2="315" y2="332" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.16)"/>
-            <line x1="450" y1="18" x2="450" y2="332"/>
-            <rect x="46" y="18" width="538" height="314" fill="none" stroke="rgba(255,255,255,0.16)" rx="8"/>
+            <line x1="46" y1="106" x2="584" y2="106"/>
+            <line x1="46" y1="195" x2="584" y2="195" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.16)"/>
+            <line x1="46" y1="284" x2="584" y2="284"/>
+            <line x1="180" y1="18" x2="180" y2="372"/>
+            <line x1="315" y1="18" x2="315" y2="372" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.16)"/>
+            <line x1="450" y1="18" x2="450" y2="372"/>
+            <rect x="46" y="18" width="538" height="354" fill="none" stroke="rgba(255,255,255,0.16)" rx="8"/>
           </g>
           <g font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#7D8998">
             <text x="58" y="38">HIGH IMPACT · TARGETED</text>
             <text x="572" y="38" text-anchor="end" fill="#FF7B84">CRITICAL PRIORITY ZONE</text>
-            <text x="58" y="318">BASELINE HYGIENE</text>
-            <text x="572" y="318" text-anchor="end">HIGH FREQUENCY</text>
-            <text x="315" y="362" text-anchor="middle" fill="#A9B3C1" font-size="12.5">Likelihood / Attack Frequency →</text>
-            <text x="18" y="175" text-anchor="middle" fill="#A9B3C1" font-size="12.5" transform="rotate(-90 18 175)">Business Impact / Blast Radius →</text>
+            <text x="58" y="358">BASELINE HYGIENE</text>
+            <text x="572" y="358" text-anchor="end">HIGH FREQUENCY</text>
+            <text x="315" y="402" text-anchor="middle" fill="#A9B3C1" font-size="12.5">Likelihood / Attack Frequency →</text>
+            <text x="18" y="195" text-anchor="middle" fill="#A9B3C1" font-size="12.5" transform="rotate(-90 18 195)">Business Impact / Blast Radius →</text>
           </g>
+          <g id="td-sc-cloud"></g>
           <g id="td-sc-nodes"></g>
         </svg>
       </div>
@@ -587,7 +591,30 @@
     { id:'home',   team:'shield', pose:'assets/img/pose-green-skate.webp',  label:'Home / Office',    title:'Unsecured Home & Office Wi-Fi',    x:196, y:266, r:11, color:'#2DD4BF', teamName:'Shield',          zone:'Baseline Hygiene',  desc:'Default router passwords, shared Wi-Fi, and unprotected staff laptops leave small teams exposed.', svc:'Shield Home · Shield Office', href:'shield.html' }
   ];
 
+  var cloudG = document.getElementById('td-sc-cloud');
   var nodesG = document.getElementById('td-sc-nodes');
+  if (cloudG) {
+    var cloudPts = [
+      [510,72,'#FF5A64',4],[492,86,'#FF5A64',3.5],[534,94,'#FF5A64',3],[462,64,'#FF5A64',4.5],[444,98,'#FF5A64',3],
+      [482,118,'#4D8DFF',4],[518,128,'#4D8DFF',3.5],[412,92,'#4D8DFF',3],[436,144,'#4D8DFF',4],[372,112,'#4D8DFF',3.5],
+      [392,72,'#E879F9',4],[456,158,'#E879F9',3.5],[504,154,'#E879F9',3],[352,96,'#E879F9',3.5],[428,176,'#E879F9',3],
+      [348,162,'#4ADE80',4],[298,178,'#4ADE80',3.5],[316,204,'#4ADE80',3],[274,232,'#4ADE80',3.5],[228,196,'#4ADE80',3],
+      [528,192,'#FBBF24',4],[548,224,'#FBBF24',3.5],[492,218,'#FBBF24',3],[452,248,'#2DD4BF',4],[408,226,'#2DD4BF',3.5],
+      [376,262,'#2DD4BF',3],[244,274,'#2DD4BF',3.5],[172,252,'#2DD4BF',3],[144,296,'#4ADE80',3],[198,312,'#2DD4BF',3.5],
+      [288,288,'#4D8DFF',3],[338,242,'#4ADE80',3.5],[468,286,'#FBBF24',3],[544,148,'#FF5A64',3],[124,132,'#E879F9',3.5]
+    ];
+    cloudPts.forEach(function(pt, i){
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', pt[0]);
+      c.setAttribute('cy', pt[1]);
+      c.setAttribute('r', pt[3]);
+      c.setAttribute('fill', pt[2]);
+      c.setAttribute('fill-opacity', '0.32');
+      c.setAttribute('class', 'td-sc-dot');
+      c.style.animationDelay = (i * 22) + 'ms';
+      cloudG.appendChild(c);
+    });
+  }
   var chipsEl = document.getElementById('td-sc-chips');
   var pills = document.querySelectorAll('#td-sc-pills .td-map-pill');
   var dockBtns = document.querySelectorAll('#td-sc-dock [data-dock]');
