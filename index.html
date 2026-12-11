@@ -359,187 +359,237 @@
 </div>
 </section>
 
-<section id="coverage-map" style="padding: 96px 0; background: radial-gradient(900px 420px at 80% 10%, rgba(77,141,255,0.08), transparent 65%), radial-gradient(700px 380px at 15% 85%, rgba(225,29,46,0.08), transparent 65%), #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
+<section id="coverage-map" style="padding: 88px 0; background: radial-gradient(900px 420px at 80% 10%, rgba(77,141,255,0.08), transparent 65%), radial-gradient(700px 380px at 15% 85%, rgba(225,29,46,0.08), transparent 65%), #06080C; border-top: 1px solid rgba(255,255,255,0.06)">
 <style>
-  #coverage-map .td-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  #coverage-map .td-map-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr);gap:24px;align-items:stretch}
-  #coverage-map .td-map-pill{cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:#0C1017;color:#C3CBD6;font-size:12.5px;font-weight:600;font-family:Inter,sans-serif;transition:all .2s ease}
-  #coverage-map .td-map-pill:hover{border-color:rgba(255,255,255,0.3);color:#FFFFFF}
+  #coverage-map .td-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  #coverage-map .td-scatter-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,0.95fr);gap:22px;align-items:stretch}
+  #coverage-map .td-map-pill{cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:#090D14;color:#C3CBD6;font-size:12.5px;font-weight:600;font-family:Inter,sans-serif;transition:all .2s ease}
+  #coverage-map .td-map-pill:hover{border-color:rgba(255,255,255,0.32);color:#FFFFFF}
   #coverage-map .td-map-pill.active{background:rgba(255,255,255,0.1);border-color:var(--pill-c,#4D8DFF);color:#FFFFFF;box-shadow:0 0 16px rgba(77,141,255,0.18)}
-  #coverage-map .td-bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden;position:relative}
-  #coverage-map .td-bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
-  #coverage-map.is-visible .td-bar-fill{width:var(--w,80%)}
-  #coverage-map .td-map-row{padding:14px 16px;border-radius:12px;background:#090D14;border:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
-  #coverage-map .td-map-row:hover{border-color:rgba(255,255,255,0.22);transform:translateY(-2px)}
-  @media (max-width: 900px){
+  #coverage-map .td-sc-node{cursor:pointer;transition:opacity .25s ease,transform .25s ease}
+  #coverage-map .td-sc-node:hover .td-sc-dot{r:11}
+  #coverage-map .td-sc-node.is-dim{opacity:.18}
+  #coverage-map .td-sc-chip{cursor:pointer;padding:9px 12px;border-radius:10px;background:#090D14;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-family:Inter,sans-serif;transition:border-color .2s ease,background .2s ease}
+  #coverage-map .td-sc-chip:hover,#coverage-map .td-sc-chip.active{border-color:rgba(255,255,255,0.28);background:#101622}
+  @media (max-width: 960px){
     #coverage-map .td-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    #coverage-map .td-map-grid{grid-template-columns:1fr}
+    #coverage-map .td-scatter-layout{grid-template-columns:1fr}
   }
   @media (max-width: 520px){
     #coverage-map .td-kpi-grid{grid-template-columns:1fr}
   }
 </style>
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 14px">
-      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Mapped Security Coverage</span>
-      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.02em">Every attack path mapped to a verified defense.</h2>
-      <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #A9B3C1">Explore how our six practitioner teams cover your web apps, networks, cloud, AI systems, and people—with zero blind spots.</p>
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DFF">Combined Risk &amp; Control Scatter Map</span>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em">Where threats cluster—and which team stops them.</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B3C1">Every point maps a real-world attack vector by frequency and blast radius to the exact TrapsDetect service built to close it. Click any node to inspect.</p>
     </div>
-    <a href="how-we-work.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(77,141,255,0.45); color: #4D8DFF; font-weight: 600; text-decoration: none">See how we work →</a>
+    <a href="how-we-work.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(77,141,255,0.45); color: #4D8DFF; font-weight: 600; text-decoration: none">See how we work →</a>
   </div>
 
   <div class="td-kpi-grid">
-    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(255,90,100,0.28); display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #FF5A64">SERVICE DEPTH</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">33</span>
-      <span style="font-size: 13.5px; color: #A9B3C1">Specialized services across Red, Blue, AI, Infra, Shield &amp; Academy</span>
+    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(255,90,100,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #FF5A64">SERVICES</span>
+        <span style="font-size: 13px; color: #A9B3C1">Across 6 teams</span>
+      </div>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">33</span>
     </div>
-    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(77,141,255,0.28); display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4D8DFF">FALSE-POSITIVE FILTER</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">100%</span>
-      <span style="font-size: 13.5px; color: #A9B3C1">Findings manually verified with proof-of-concept before reporting</span>
+    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(77,141,255,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #4D8DFF">VERIFICATION</span>
+        <span style="font-size: 13px; color: #A9B3C1">Manual PoC proof</span>
+      </div>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">100%</span>
     </div>
-    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(232,121,249,0.28); display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #E879F9">SCOPING TURNAROUND</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">&lt; 24h</span>
-      <span style="font-size: 13.5px; color: #A9B3C1">Fixed-scope proposal and clear quote after your initial call</span>
+    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(232,121,249,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #E879F9">SCOPING</span>
+        <span style="font-size: 13px; color: #A9B3C1">Fixed quote SLA</span>
+      </div>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">&lt;24h</span>
     </div>
-    <div style="padding: 22px; border-radius: 16px; background: #0C1017; border: 1px solid rgba(74,222,128,0.28); display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4ADE80">CLOSED-LOOP FIX</span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; color: #FFFFFF">Retest</span>
-      <span style="font-size: 13.5px; color: #A9B3C1">Included verification retesting to confirm every gap is closed</span>
+    <div style="padding: 16px 18px; border-radius: 14px; background: #0C1017; border: 1px solid rgba(74,222,128,0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #4ADE80">ASSURANCE</span>
+        <span style="font-size: 13px; color: #A9B3C1">Fix verification</span>
+      </div>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #FFFFFF">Retest</span>
     </div>
   </div>
 
-  <div class="td-map-grid">
-    <div style="padding: 26px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 18px">
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">COVERAGE RADAR BY PRACTICE</span>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Select a team to inspect its footprint</h3>
+  <div class="td-scatter-layout">
+    <div style="padding: 24px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">EXPOSURE FREQUENCY × BUSINESS IMPACT</span>
+        <div id="td-sc-pills" style="display: flex; flex-wrap: wrap; gap: 6px">
+          <button type="button" class="td-map-pill active" data-team="all" style="--pill-c:#4D8DFF">All (12)</button>
+          <button type="button" class="td-map-pill" data-team="red" style="--pill-c:#FF5A64">Red Team</button>
+          <button type="button" class="td-map-pill" data-team="blue" style="--pill-c:#4D8DFF">Blue Team</button>
+          <button type="button" class="td-map-pill" data-team="ai" style="--pill-c:#E879F9">AI Security</button>
+          <button type="button" class="td-map-pill" data-team="infra" style="--pill-c:#4ADE80">Infra</button>
+          <button type="button" class="td-map-pill" data-team="shield" style="--pill-c:#2DD4BF">Shield &amp; Academy</button>
+        </div>
       </div>
-      <div id="td-radar-pills" style="display: flex; flex-wrap: wrap; gap: 8px">
-        <button type="button" class="td-map-pill active" data-team="all" style="--pill-c:#4D8DFF">Full Stack</button>
-        <button type="button" class="td-map-pill" data-team="red" style="--pill-c:#FF5A64">Red Team</button>
-        <button type="button" class="td-map-pill" data-team="blue" style="--pill-c:#4D8DFF">Blue Team</button>
-        <button type="button" class="td-map-pill" data-team="ai" style="--pill-c:#E879F9">AI Security</button>
-        <button type="button" class="td-map-pill" data-team="infra" style="--pill-c:#4ADE80">Infrastructure</button>
-        <button type="button" class="td-map-pill" data-team="shield" style="--pill-c:#2DD4BF">Shield &amp; Academy</button>
-      </div>
-      <div style="display: flex; align-items: center; justify-content: center; padding: 8px 0">
-        <svg id="td-radar-svg" viewBox="0 0 340 280" style="width: 100%; max-width: 340px; height: auto" role="img" aria-label="6-axis security coverage radar chart">
-          <g stroke="rgba(255,255,255,0.10)" fill="none" stroke-width="1">
-            <polygon points="170,40 257,90 257,190 170,240 83,190 83,90"/>
-            <polygon points="170,73 228,107 228,173 170,207 112,173 112,107"/>
-            <polygon points="170,107 199,123 199,157 170,173 141,157 141,123"/>
-            <line x1="170" y1="140" x2="170" y2="40"/>
-            <line x1="170" y1="140" x2="257" y2="90"/>
-            <line x1="170" y1="140" x2="257" y2="190"/>
-            <line x1="170" y1="140" x2="170" y2="240"/>
-            <line x1="170" y1="140" x2="83" y2="190"/>
-            <line x1="170" y1="140" x2="83" y2="90"/>
+
+      <div style="width: 100%; overflow: hidden; border-radius: 12px; background: #070A10; border: 1px solid rgba(255,255,255,0.06); padding: 8px">
+        <svg id="td-scatter-svg" viewBox="0 0 640 360" style="width: 100%; height: auto; display: block" role="img" aria-label="Combined risk and control scatter chart">
+          <defs>
+            <radialGradient id="td-crit-zone" cx="85%" cy="18%" r="55%">
+              <stop offset="0%" stop-color="#E11D2E" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#E11D2E" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="64" y="20" width="552" height="292" fill="url(#td-crit-zone)" rx="6"/>
+          <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+            <line x1="64" y1="93" x2="616" y2="93"/>
+            <line x1="64" y1="166" x2="616" y2="166" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.14)"/>
+            <line x1="64" y1="239" x2="616" y2="239"/>
+            <line x1="202" y1="20" x2="202" y2="312"/>
+            <line x1="340" y1="20" x2="340" y2="312" stroke-dasharray="4 4" stroke="rgba(255,255,255,0.14)"/>
+            <line x1="478" y1="20" x2="478" y2="312"/>
+            <rect x="64" y="20" width="552" height="292" fill="none" stroke="rgba(255,255,255,0.14)" rx="6"/>
           </g>
-          <polygon id="td-radar-poly" points="170,48 250,94 248,185 170,232 92,185 90,94" fill="rgba(77,141,255,0.22)" stroke="#4D8DFF" stroke-width="2.5" style="transition: all .35s ease"/>
-          <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#C3CBD6" text-anchor="middle">
-            <text x="170" y="26">Apps &amp; APIs</text>
-            <text x="294" y="88">Cloud &amp; IAM</text>
-            <text x="294" y="200">AI &amp; LLMs</text>
-            <text x="170" y="264">Networks &amp; Infra</text>
-            <text x="44" y="200">Devices &amp; Home</text>
-            <text x="46" y="88">Human Layer</text>
+          <g font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6F7B8A">
+            <text x="76" y="38">HIGH IMPACT · TARGETED</text>
+            <text x="604" y="38" text-anchor="end" fill="#FF7B84">CRITICAL PRIORITY ZONE</text>
+            <text x="76" y="300">BASELINE HYGIENE</text>
+            <text x="604" y="300" text-anchor="end">HIGH FREQUENCY</text>
+            <text x="340" y="344" text-anchor="middle" fill="#9AA5B4" font-size="11.5">Likelihood / Attack Frequency →</text>
+            <text x="20" y="166" text-anchor="middle" fill="#9AA5B4" font-size="11.5" transform="rotate(-90 20 166)">Business Impact / Blast Radius →</text>
           </g>
+          <g id="td-sc-nodes"></g>
         </svg>
       </div>
-      <p id="td-radar-caption" style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #A9B3C1; text-align: center">Combined 360° coverage across offensive testing, defensive hardening, AI guardrails, infrastructure, and human training.</p>
     </div>
 
-    <div style="padding: 26px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 14px">
-      <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #8C97A6">ATTACK-TO-CONTROL MAPPING</span>
-        <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Common exposure vectors &amp; how we close them</h3>
+    <div style="padding: 24px; border-radius: 18px; background: #0C1017; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #080C12; border: 1px solid rgba(255,255,255,0.10)">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <span id="td-ins-team" style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF5A64">RED TEAM</span>
+          <span id="td-ins-zone" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255,90,100,0.14); color: #FF9EA4">Critical Priority</span>
+        </div>
+        <h3 id="td-ins-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.25; color: #FFFFFF">Broken APIs &amp; Auth (BOLA)</h3>
+        <p id="td-ins-desc" style="margin: 0; font-size: 14px; line-height: 1.55; color: #A9B3C1">Attackers bypass UI checks to hit REST &amp; GraphQL endpoints directly, reading or altering other users' records.</p>
+        <div style="padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #8C97A6">MAPPED SERVICES</span>
+          <span id="td-ins-svc" style="font-size: 13.5px; font-weight: 600; color: #E8ECF2">API Penetration Testing · VAPT · Mobile App Pentest</span>
+        </div>
+        <a id="td-ins-link" href="red-team.html" style="margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 9px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none">Explore Red Team →</a>
       </div>
 
-      <a href="red-team.html" class="td-map-row">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Web, API &amp; Auth Flaws (BOLA / OWASP Top 10)</span>
-          <span style="font-size: 12px; font-weight: 700; color: #FF5A64">Red Team →</span>
-        </div>
-        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 94%; background: linear-gradient(90deg, #E11D2E, #FF5A64)"></div></div>
-        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: VAPT · API Penetration Testing · Mobile App Pentest</span>
-      </a>
-
-      <a href="blue-team.html" class="td-map-row">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Over-Privileged IAM, Endpoints &amp; Cloud Drift</span>
-          <span style="font-size: 12px; font-weight: 700; color: #4D8DFF">Blue Team →</span>
-        </div>
-        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 90%; background: linear-gradient(90deg, #1D5FE0, #4D8DFF)"></div></div>
-        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: IAM · CIS Hardening · Exposure Management · Cloud Security</span>
-      </a>
-
-      <a href="ai-security.html" class="td-map-row">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Prompt Injection, Agent Abuse &amp; Shadow AI Leaks</span>
-          <span style="font-size: 12px; font-weight: 700; color: #E879F9">AI Security →</span>
-        </div>
-        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 88%; background: linear-gradient(90deg, #C026D3, #E879F9)"></div></div>
-        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Runtime AI Guardrails · Agentic IAM · Self-Hosted LLMs</span>
-      </a>
-
-      <a href="infrastructure.html" class="td-map-row">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Flat Networks, Legacy Firewalls &amp; Unpatched Servers</span>
-          <span style="font-size: 12px; font-weight: 700; color: #4ADE80">Infrastructure →</span>
-        </div>
-        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 85%; background: linear-gradient(90deg, #16A34A, #4ADE80)"></div></div>
-        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Security Architecture · Network &amp; Firewall Design · Server Admin</span>
-      </a>
-
-      <a href="shield.html" class="td-map-row">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-          <span style="font-size: 14.5px; font-weight: 600; color: #FFFFFF">Phishing, UPI Scams, Creator Takeovers &amp; Spyware</span>
-          <span style="font-size: 12px; font-weight: 700; color: #2DD4BF">Shield &amp; Academy →</span>
-        </div>
-        <div class="td-bar-track"><div class="td-bar-fill" style="--w: 92%; background: linear-gradient(90deg, #0D9488, #FBBF24)"></div></div>
-        <span style="font-size: 12.5px; color: #A9B3C1">Mapped to: Shield Home/Office/Creator · Breach Remediation · Phishing Training</span>
-      </a>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: #8C97A6">QUICK JUMP TO VECTOR</span>
+        <div id="td-sc-chips" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"></div>
+      </div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var sec = document.getElementById('coverage-map');
-  if (!sec) return;
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } });
-    }, { threshold: 0.15 });
-    obs.observe(sec);
-  } else { sec.classList.add('is-visible'); }
+  var data = [
+    { id:'api',    team:'red',    label:'API / BOLA',       title:'Broken APIs & Auth (BOLA)',        x:555, y:58,  r:10, color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'Attackers bypass UI checks to hit REST & GraphQL endpoints directly, reading or altering other users\u2019 records.', svc:'API Penetration Testing · VAPT · Mobile App Pentest', href:'red-team.html' },
+    { id:'ad',     team:'red',    label:'Lateral AD',       title:'Internal Network & AD Escalation', x:455, y:74,  r:9,  color:'#FF5A64', teamName:'Red Team',        zone:'Critical Priority', desc:'One phished laptop lets an attacker pivot across flat segments toward domain admin.', svc:'Network Penetration Testing · Attack Surface Management', href:'red-team.html' },
+    { id:'llm',    team:'red',    label:'Prompt Inject',    title:'LLM Prompt Injection & Jailbreak', x:495, y:122, r:8,  color:'#FF5A64', teamName:'Red Team',        zone:'High Frequency',    desc:'Crafted prompts trick chatbots or agents into leaking system prompts, user data, or calling unsafe tools.', svc:'AI & LLM Security Assessments · Runtime Guardrails', href:'red-team.html' },
+    { id:'iam',    team:'blue',   label:'IAM / MFA',        title:'Over-Privileged IAM & Weak MFA',   x:535, y:92,  r:10, color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Stolen credentials and standing admin privileges sit behind most serious cloud and office breaches.', svc:'Identity & Access Management · CIS Hardening', href:'blue-team.html' },
+    { id:'cloud',  team:'blue',   label:'Cloud Drift',      title:'Cloud Misconfig & Unpatched Hosts',x:430, y:108, r:9,  color:'#4D8DFF', teamName:'Blue Team',       zone:'Critical Priority', desc:'Public storage buckets, permissive roles, and configuration drift expose workloads between audits.', svc:'Cloud Security · Vulnerability & Exposure Management', href:'blue-team.html' },
+    { id:'guard',  team:'ai',     label:'Agent Abuse',      title:'Unsafe AI Agent Tool Access',      x:410, y:56,  r:9,  color:'#E879F9', teamName:'AI Security',     zone:'Critical Priority', desc:'Agents with broad API or MCP credentials can delete data or send external messages without approval.', svc:'Agentic Privilege & IAM · Runtime AI Guardrails', href:'ai-security.html' },
+    { id:'shadow', team:'ai',     label:'Shadow AI',        title:'Shadow AI & Data Leakage',         x:515, y:155, r:8,  color:'#E879F9', teamName:'AI Security',     zone:'High Frequency',    desc:'Staff paste confidential client files and source code into unapproved public AI tools.', svc:'Enterprise AI & SaaS Security · Self-Hosted LLM', href:'ai-security.html' },
+    { id:'net',    team:'infra',  label:'Flat Network',     title:'Unsegmented Networks & Firewalls', x:365, y:132, r:9,  color:'#4ADE80', teamName:'Infrastructure',  zone:'High Impact',       desc:'Legacy any-any firewall rules and flat VLANs let one infected device reach servers and backups.', svc:'Network Design · Firewall Configuration · Security Architecture', href:'infrastructure.html' },
+    { id:'srv',    team:'infra',  label:'Server Patch',     title:'Unmonitored & Unpatched Servers',  x:295, y:198, r:8,  color:'#4ADE80', teamName:'Infrastructure',  zone:'Baseline Hygiene',  desc:'Servers without tested backups or monthly patch baselines fail silently when an incident hits.', svc:'Server Administration · Datacentre Design', href:'infrastructure.html' },
+    { id:'phish',  team:'shield', label:'Phishing/UPI',     title:'Phishing, UPI & Social Scams',     x:575, y:186, r:10, color:'#FBBF24', teamName:'Academy',         zone:'High Frequency',    desc:'Lookalike domains, fake invoices, and urgent payment traps target finance, ops, and families.', svc:'Phishing Awareness Training · Cyber Awareness & Coaching', href:'academy.html' },
+    { id:'creat',  team:'shield', label:'Account Hijack',   title:'Creator & Executive Takeover',     x:465, y:214, r:9,  color:'#2DD4BF', teamName:'Shield',          zone:'Targeted Risk',     desc:'Session-stealing malware, SIM swaps, and fake brand deals hijack channels and executive accounts.', svc:'Shield Creator · Shield Executive · Breach Remediation', href:'shield.html' },
+    { id:'home',   team:'shield', label:'Home / Office',    title:'Unsecured Home & Office Wi-Fi',    x:240, y:248, r:8,  color:'#2DD4BF', teamName:'Shield',          zone:'Baseline Hygiene',  desc:'Default router passwords, shared Wi-Fi, and unprotected staff laptops leave small teams exposed.', svc:'Shield Home · Shield Office', href:'shield.html' }
+  ];
 
-  var presets = {
-    all:    { pts: '170,48 250,94 248,185 170,232 92,185 90,94', fill: 'rgba(77,141,255,0.22)', stroke: '#4D8DFF', text: 'Combined 360° coverage across offensive testing, defensive hardening, AI guardrails, infrastructure, and human training.' },
-    red:    { pts: '170,44 244,98 232,176 170,206 122,168 96,97', fill: 'rgba(225,29,46,0.24)', stroke: '#FF5A64', text: 'Red Team: deep offensive testing across web/API/mobile, cloud IAM paths, LLM apps, and phishing simulations.' },
-    blue:   { pts: '170,68 252,92 214,165 170,224 106,177 120,111', fill: 'rgba(29,95,224,0.24)', stroke: '#4D8DFF', text: 'Blue Team: continuous exposure management, CIS hardening, IAM, cloud guardrails, and network segmentation.' },
-    ai:     { pts: '170,64 226,108 255,189 170,188 128,164 118,110', fill: 'rgba(192,38,211,0.24)', stroke: '#E879F9', text: 'AI Security: runtime prompt/output guardrails, agentic MCP permissions, stack reviews, and private self-hosted LLMs.' },
-    infra:  { pts: '170,88 232,104 198,156 170,236 108,176 138,122', fill: 'rgba(22,163,74,0.24)', stroke: '#4ADE80', text: 'Infrastructure: zero-trust architecture, segmented LAN/WAN/SD-WAN, datacentre design, firewalls, and server admin.' },
-    shield: { pts: '170,96 208,118 202,158 170,192 88,187 88,93', fill: 'rgba(45,212,191,0.24)', stroke: '#2DD4BF', text: 'Shield & Academy: personal/office/creator device & account lockdown, spyware recovery, and hands-on scam training.' }
-  };
-  var poly = document.getElementById('td-radar-poly');
-  var cap = document.getElementById('td-radar-caption');
-  var pills = sec.querySelectorAll('.td-map-pill');
+  var nodesG = document.getElementById('td-sc-nodes');
+  var chipsEl = document.getElementById('td-sc-chips');
+  var pills = document.querySelectorAll('#td-sc-pills .td-map-pill');
+  var insTeam = document.getElementById('td-ins-team');
+  var insZone = document.getElementById('td-ins-zone');
+  var insTitle = document.getElementById('td-ins-title');
+  var insDesc = document.getElementById('td-ins-desc');
+  var insSvc = document.getElementById('td-ins-svc');
+  var insLink = document.getElementById('td-ins-link');
+  var activeId = 'api';
+  var activeTeam = 'all';
+
+  function selectPoint(id){
+    activeId = id;
+    var d = data.find(function(x){ return x.id === id; }) || data[0];
+    insTeam.textContent = d.teamName;
+    insTeam.style.color = d.color;
+    insZone.textContent = d.zone;
+    insZone.style.color = d.color;
+    insZone.style.background = d.color + '22';
+    insTitle.textContent = d.title;
+    insDesc.textContent = d.desc;
+    insSvc.textContent = d.svc;
+    insLink.href = d.href;
+    insLink.textContent = 'Explore ' + d.teamName + ' \u2192';
+    insLink.style.borderColor = d.color + '66';
+
+    nodesG.querySelectorAll('.td-sc-node').forEach(function(g){
+      var isAct = g.getAttribute('data-id') === id;
+      var ring = g.querySelector('.td-sc-ring');
+      if (ring) ring.setAttribute('opacity', isAct ? '0.9' : '0');
+    });
+    chipsEl.querySelectorAll('.td-sc-chip').forEach(function(c){
+      c.classList.toggle('active', c.getAttribute('data-id') === id);
+    });
+  }
+
+  function applyFilter(team){
+    activeTeam = team;
+    nodesG.querySelectorAll('.td-sc-node').forEach(function(g){
+      var t = g.getAttribute('data-team');
+      g.classList.toggle('is-dim', team !== 'all' && t !== team);
+    });
+    if (team !== 'all') {
+      var first = data.find(function(x){ return x.team === team; });
+      if (first) selectPoint(first.id);
+    }
+  }
+
+  data.forEach(function(d){
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'td-sc-node');
+    g.setAttribute('data-id', d.id);
+    g.setAttribute('data-team', d.team);
+    g.innerHTML =
+      '<circle class="td-sc-ring" cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r+6)+'" fill="none" stroke="'+d.color+'" stroke-width="2" opacity="0"/>' +
+      '<circle class="td-sc-dot" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="'+d.color+'" fill-opacity="0.88" stroke="#06080C" stroke-width="2"/>' +
+      '<text x="'+d.x+'" y="'+(d.y - d.r - 6)+'" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#E8ECF2">'+d.label+'</text>';
+    g.addEventListener('click', function(){ selectPoint(d.id); });
+    g.addEventListener('mouseenter', function(){ selectPoint(d.id); });
+    nodesG.appendChild(g);
+  });
+
+  data.slice(0, 6).forEach(function(d){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'td-sc-chip';
+    btn.setAttribute('data-id', d.id);
+    btn.innerHTML = '<span style="font-size:12.5px;font-weight:600;color:#E8ECF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.label + '</span><span style="width:8px;height:8px;border-radius:999px;background:' + d.color + ';flex:none"></span>';
+    btn.addEventListener('click', function(){
+      applyFilter('all');
+      pills.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-team') === 'all'); });
+      selectPoint(d.id);
+    });
+    chipsEl.appendChild(btn);
+  });
+
   pills.forEach(function(btn){
     btn.addEventListener('click', function(){
-      var k = btn.getAttribute('data-team');
-      var p = presets[k] || presets.all;
       pills.forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
-      poly.setAttribute('points', p.pts);
-      poly.setAttribute('fill', p.fill);
-      poly.setAttribute('stroke', p.stroke);
-      cap.textContent = p.text;
+      applyFilter(btn.getAttribute('data-team'));
     });
   });
+
+  selectPoint('api');
 })();
 </script>
 </section>
