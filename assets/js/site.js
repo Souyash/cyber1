@@ -468,9 +468,46 @@
   function initCookieBot(root) {
     var K = D.cookie; if (!K) return;
     var KEY = K.KEY || 'td-cookie-consent';
-    var s = { consent: storage(function (ls) { return ls.getItem(KEY); }), settingsOpen: false, chatOpen: false, teaser: false, topic: null, done: false };
+    var s = { consent: storage(function (ls) { return ls.getItem(KEY); }), settingsOpen: false, chatOpen: false, teaser: false, topic: null, done: false, mode: 'all' };
     s.teaser = !!s.consent;
     var prefKeys = [null, 'functional', 'analytics', 'marketing'];
+    var topicsBox = $('[data-slot="topics"]', root);
+    var defaultTopicsHTML = topicsBox ? topicsBox.innerHTML : '';
+
+    var MODE_TOPICS = {
+      offense: [
+        { type: 'pick', i: 0, color: '#FF5A64', label: 'Start an offense / pentest chat' },
+        { type: 'link', href: 'service.html?s=vulnerability-assessment-penetration-testing-vapt', color: '#FF5A64', label: 'VAPT · Web & Host Exploitation' },
+        { type: 'link', href: 'service.html?s=api-penetration-testing', color: '#FF5A64', label: 'API Penetration Testing' },
+        { type: 'link', href: 'service.html?s=network-penetration-testing-internal-external', color: '#FF5A64', label: 'Network & Active Directory Pentest' },
+        { type: 'link', href: 'service.html?s=ai-llm-security-assessments', color: '#E879F9', label: 'AI & LLM Red Teaming' },
+        { type: 'link', href: 'red-team.html', color: '#4D8DFF', label: 'Explore all Red Team services →' }
+      ],
+      defense: [
+        { type: 'pick', i: 2, color: '#4D8DFF', label: 'Improve our defenses (Chat)' },
+        { type: 'pick', i: 1, color: '#F87171', label: 'I think I have been hacked (Urgent)' },
+        { type: 'link', href: 'service.html?s=vulnerability-exposure-management', color: '#4D8DFF', label: 'Exposure & Vulnerability Management' },
+        { type: 'link', href: 'service.html?s=identity-access-management-iam', color: '#4D8DFF', label: 'IAM, Cloud & Endpoint Hardening' },
+        { type: 'link', href: 'service.html?s=runtime-ai-guardrails-anomaly-detection', color: '#E879F9', label: 'Runtime AI Guardrails' },
+        { type: 'link', href: 'shield.html', color: '#2DD4BF', label: 'Shield Home / Office / Creator →' }
+      ]
+    };
+
+    function renderTopics() {
+      if (!topicsBox) return;
+      if (s.mode !== 'offense' && s.mode !== 'defense') {
+        topicsBox.innerHTML = defaultTopicsHTML;
+        return;
+      }
+      var list = MODE_TOPICS[s.mode];
+      topicsBox.innerHTML = list.map(function (item) {
+        var dot = '<span style="width:8px;height:8px;border-radius:50%;background:' + item.color + ';flex:none"></span>';
+        if (item.type === 'pick') {
+          return '<button type="button" data-on-click="q.pick" data-i="' + item.i + '" class="td-qr" style="text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:transparent;color:#E8ECF2;font:500 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px">' + dot + esc(item.label) + '</button>';
+        }
+        return '<a href="' + item.href + '" class="td-qr" style="text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:transparent;color:#E8ECF2;font:500 14px Inter,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px">' + dot + esc(item.label) + '</a>';
+      }).join('');
+    }
 
     function paint() {
       show(root, 'showCookie', !s.consent);
@@ -483,6 +520,7 @@
       show(root, 'notDone', !s.done);
       show(root, 'done', s.done);
       setAttr('aria-expanded', 'chatExp', s.chatOpen ? 'true' : 'false', root);
+      renderTopics();
       var topic = s.topic ? K.TOPICS.filter(function (x) { return x.k === s.topic; })[0] : null;
       setText('topicText', topic ? topic.t : '', root);
       setText('reply', topic ? topic.r : '', root);
@@ -515,9 +553,17 @@
         case 'accept': return decide('all');
         case 'reject': return decide('essential');
         case 'save': return decide('custom');
-        case 'openChat': s.chatOpen = true; s.teaser = false; break;
+        case 'openChat': s.mode = 'all'; s.chatOpen = true; s.teaser = false; break;
         case 'closeChat': s.chatOpen = false; break;
-        case 'toggleChat': s.chatOpen = !s.chatOpen; s.teaser = false; break;
+        case 'toggleChat': s.mode = 'all'; s.chatOpen = !s.chatOpen; s.teaser = false; break;
+        case 'toggleOffense':
+          if (s.chatOpen && s.mode === 'offense') { s.chatOpen = false; }
+          else { s.mode = 'offense'; s.topic = null; s.done = false; s.chatOpen = true; s.teaser = false; }
+          break;
+        case 'toggleDefense':
+          if (s.chatOpen && s.mode === 'defense') { s.chatOpen = false; }
+          else { s.mode = 'defense'; s.topic = null; s.done = false; s.chatOpen = true; s.teaser = false; }
+          break;
         case 'q.pick': s.topic = K.TOPICS[+el.getAttribute('data-i')].k; s.done = false; break;
         case 'back': s.topic = null; s.done = false; break;
         default: return;
