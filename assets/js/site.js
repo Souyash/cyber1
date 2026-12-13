@@ -520,6 +520,11 @@
       show(root, 'notDone', !s.done);
       show(root, 'done', s.done);
       setAttr('aria-expanded', 'chatExp', s.chatOpen ? 'true' : 'false', root);
+      var dialog = $('[data-if="chatOpen"] > [role="dialog"]', root);
+      if (dialog) {
+        dialog.style.left = s.mode === 'defense' ? '20px' : 'auto';
+        dialog.style.right = s.mode === 'defense' ? 'auto' : '20px';
+      }
       renderTopics();
       var topic = s.topic ? K.TOPICS.filter(function (x) { return x.k === s.topic; })[0] : null;
       setText('topicText', topic ? topic.t : '', root);
